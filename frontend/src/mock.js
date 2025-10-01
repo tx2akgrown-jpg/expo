@@ -100,6 +100,200 @@ export const mockGoals = [
   }
 ];
 
+export const mockEstimates = [
+  {
+    id: 1,
+    clientName: 'New Office Complex',
+    address: '123 Business Plaza',
+    services: ['Office cleaning', 'Window cleaning', 'Carpet cleaning'],
+    estimatedHours: 4,
+    estimatedCost: 480,
+    status: 'pending',
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+    validUntil: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 2,
+    clientName: 'Smith Residence',
+    address: '456 Maple Drive',
+    services: ['Deep cleaning', 'Kitchen cleaning'],
+    estimatedHours: 3,
+    estimatedCost: 180,
+    status: 'accepted',
+    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+    validUntil: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000)
+  }
+];
+
+export const mockInvoices = [
+  {
+    id: 1,
+    invoiceNumber: 'INV-001',
+    clientName: 'Johnson Family',
+    amount: 120,
+    status: 'paid',
+    dueDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+    paidDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+    services: ['Weekly cleaning'],
+    paymentMethod: 'auto_payment'
+  },
+  {
+    id: 2,
+    invoiceNumber: 'INV-002',
+    clientName: 'Green Office Building',
+    amount: 300,
+    status: 'overdue',
+    dueDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+    services: ['Bi-weekly cleaning', 'Window cleaning'],
+    paymentMethod: 'manual'
+  },
+  {
+    id: 3,
+    invoiceNumber: 'INV-003',
+    clientName: 'Miller Residence',
+    amount: 150,
+    status: 'pending',
+    dueDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+    services: ['Monthly deep clean'],
+    paymentMethod: 'auto_payment'
+  }
+];
+
+export const mockSchedule = [
+  {
+    id: 1,
+    clientName: 'Johnson Family',
+    address: '123 Oak Street',
+    date: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000),
+    time: '09:00',
+    duration: 2,
+    assignedEmployee: 'Sarah Johnson',
+    services: ['Regular cleaning'],
+    status: 'scheduled'
+  },
+  {
+    id: 2,
+    clientName: 'Green Office Building',
+    address: '456 Business Ave',
+    date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000),
+    time: '14:00',
+    duration: 4,
+    assignedEmployee: 'Mike Rodriguez',
+    services: ['Office cleaning', 'Window cleaning'],
+    status: 'scheduled'
+  },
+  {
+    id: 3,
+    clientName: 'Miller Residence',
+    address: '789 Pine Road',
+    date: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+    time: '10:30',
+    duration: 3,
+    assignedEmployee: 'Sarah Johnson',
+    services: ['Deep cleaning'],
+    status: 'scheduled'
+  }
+];
+
+export const mockEmployees = [
+  {
+    id: 1,
+    name: 'Sarah Johnson',
+    email: 'sarah@sparkle.com',
+    role: 'owner',
+    permissions: ['all'],
+    hourlyRate: 25,
+    phone: '(555) 123-4567',
+    hireDate: new Date('2024-01-15'),
+    status: 'active'
+  },
+  {
+    id: 2,
+    name: 'Mike Rodriguez',
+    email: 'mike@sparkle.com',
+    role: 'cleaner',
+    permissions: ['view_schedule', 'update_job_status', 'view_clients'],
+    hourlyRate: 18,
+    phone: '(555) 234-5678',
+    hireDate: new Date('2024-06-01'),
+    status: 'active'
+  },
+  {
+    id: 3,
+    name: 'Lisa Chen',
+    email: 'lisa@sparkle.com',
+    role: 'supervisor',
+    permissions: ['view_schedule', 'update_job_status', 'view_clients', 'manage_employees', 'view_invoices'],
+    hourlyRate: 22,
+    phone: '(555) 345-6789',
+    hireDate: new Date('2024-03-20'),
+    status: 'active'
+  }
+];
+
+export const mockUserTips = [
+  {
+    id: 1,
+    title: 'My Square Footage Estimation Method',
+    category: 'Estimates',
+    content: 'I always measure each room and multiply length x width. For bathrooms, I add 15 minutes extra for detail work. Kitchen gets 20 minutes extra for appliances.',
+    author: 'Sarah Johnson',
+    createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+    likes: 23,
+    isPublic: true
+  },
+  {
+    id: 2,
+    title: 'Pricing Strategy That Works',
+    category: 'Business',
+    content: 'I charge $35/hour minimum, but quote flat rates based on time estimates. Always add 10% buffer for unexpected issues. Weekly clients get 15% discount.',
+    author: 'Sarah Johnson',
+    createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+    likes: 34,
+    isPublic: true
+  },
+  {
+    id: 3,
+    title: 'Employee Management Tips',
+    category: 'Team',
+    content: 'I give my team access to schedules and client notes, but not financial info. Daily check-ins via app work better than weekly meetings.',
+    author: 'Sarah Johnson',
+    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+    likes: 18,
+    isPublic: false
+  }
+];
+
+export const mockPaymentMethods = [
+  {
+    id: 1,
+    clientName: 'Johnson Family',
+    type: 'auto_payment',
+    cardLast4: '4532',
+    cardType: 'Visa',
+    billingCycle: 'weekly',
+    isActive: true,
+    nextPayment: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 2,
+    clientName: 'Miller Residence', 
+    type: 'auto_payment',
+    cardLast4: '8765',
+    cardType: 'Mastercard',
+    billingCycle: 'monthly',
+    isActive: true,
+    nextPayment: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 3,
+    clientName: 'Green Office Building',
+    type: 'manual',
+    paymentTerms: 'Net 15',
+    isActive: true
+  }
+];
+
 export const mockPricingPlans = [
   {
     id: 'free',
