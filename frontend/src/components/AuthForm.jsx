@@ -56,15 +56,15 @@ const AuthForm = ({ onSuccess, onBack }) => {
             </CardTitle>
             {!isLogin && (
               <div className="space-y-2 mt-4">
-                <div className="flex items-center justify-center space-x-2 text-sm text-emerald-600">
+                <div className="flex items-center justify-center space-x-2 text-sm text-emerald-500">
                   <CheckCircle className="w-4 h-4" />
                   <span>14 days completely free</span>
                 </div>
-                <div className="flex items-center justify-center space-x-2 text-sm text-emerald-600">
+                <div className="flex items-center justify-center space-x-2 text-sm text-emerald-500">
                   <CheckCircle className="w-4 h-4" />
                   <span>No credit card required</span>
                 </div>
-                <div className="flex items-center justify-center space-x-2 text-sm text-emerald-600">
+                <div className="flex items-center justify-center space-x-2 text-sm text-emerald-500">
                   <CheckCircle className="w-4 h-4" />
                   <span>Cancel anytime</span>
                 </div>
