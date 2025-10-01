@@ -324,10 +324,10 @@ export const mockPricingPlans = [
     clientLimit: 10,
     features: [
       'All coaching content',
-      'Unlimited goal tracking',
+      'Client & estimate management',
       'Up to 10 clients',
-      'Advanced analytics',
-      'Route optimization',
+      'Invoice generation',
+      'Basic scheduling',
       'Email support',
       'Business templates'
     ],
