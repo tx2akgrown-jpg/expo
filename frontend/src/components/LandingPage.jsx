@@ -99,8 +99,8 @@ const LandingPage = ({ onGetStarted }) => {
 
           <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
             <CardHeader>
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <Users className="w-6 h-6 text-blue-600" />
+              <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
+                <Users className="w-6 h-6 text-emerald-600" />
               </div>
               <CardTitle className="text-xl">Client Management</CardTitle>
             </CardHeader>
