@@ -1,0 +1,241 @@
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+import { Badge } from './ui/badge';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Textarea } from './ui/textarea';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { 
+  Plus,
+  FileText, 
+  Clock,
+  DollarSign,
+  CheckCircle,
+  AlertCircle,
+  Send
+} from 'lucide-react';
+import { mockEstimates } from '../mock';
+
+const EstimatesTab = () => {
+  const [estimates] = useState(mockEstimates);
+  const [isNewEstimateOpen, setIsNewEstimateOpen] = useState(false);
+  const [newEstimate, setNewEstimate] = useState({
+    clientName: '',
+    address: '',
+    services: [],
+    estimatedHours: 0,
+    hourlyRate: 35,
+    estimatedCost: 0
+  });
+
+  const formatCurrency = (amount) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD'
+    }).format(amount);
+  };
+
+  const formatDate = (date) => {
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    }).format(new Date(date));
+  };
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'pending': return 'bg-yellow-100 text-yellow-800';
+      case 'accepted': return 'bg-green-100 text-green-800';
+      case 'rejected': return 'bg-red-100 text-red-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const getStatusIcon = (status) => {
+    switch (status) {
+      case 'pending': return <Clock className="w-4 h-4" />;
+      case 'accepted': return <CheckCircle className="w-4 h-4" />;
+      case 'rejected': return <AlertCircle className="w-4 h-4" />;
+      default: return <FileText className="w-4 h-4" />;
+    }
+  };
+
+  const handleInputChange = (field, value) => {
+    setNewEstimate(prev => {
+      const updated = { ...prev, [field]: value };
+      if (field === 'estimatedHours' || field === 'hourlyRate') {
+        updated.estimatedCost = updated.estimatedHours * updated.hourlyRate;
+      }
+      return updated;
+    });
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900">Estimates</h2>
+          <p className="text-gray-600">Create and manage job estimates for potential clients</p>
+        </div>
+        <Dialog open={isNewEstimateOpen} onOpenChange={setIsNewEstimateOpen}>
+          <DialogTrigger asChild>
+            <Button className="bg-purple-600 hover:bg-purple-700">
+              <Plus className="mr-2 h-4 w-4" />
+              New Estimate
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Create New Estimate</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="clientName">Client Name</Label>
+                <Input
+                  id="clientName"
+                  value={newEstimate.clientName}
+                  onChange={(e) => handleInputChange('clientName', e.target.value)}
+                  placeholder="Enter client name"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="address">Address</Label>
+                <Input
+                  id="address"
+                  value={newEstimate.address}
+                  onChange={(e) => handleInputChange('address', e.target.value)}
+                  placeholder="Enter property address"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="services">Services</Label>
+                <Textarea
+                  id="services"
+                  placeholder="List services (e.g., Regular cleaning, Window cleaning, Deep clean)"
+                  rows={3}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="hours">Estimated Hours</Label>
+                  <Input
+                    id="hours"
+                    type="number"
+                    value={newEstimate.estimatedHours}
+                    onChange={(e) => handleInputChange('estimatedHours', parseFloat(e.target.value) || 0)}
+                    placeholder="0"
+                    step="0.5"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="rate">Hourly Rate</Label>
+                  <Input
+                    id="rate"
+                    type="number"
+                    value={newEstimate.hourlyRate}
+                    onChange={(e) => handleInputChange('hourlyRate', parseFloat(e.target.value) || 0)}
+                    placeholder="35"
+                  />
+                </div>
+              </div>
+              <div className="p-4 bg-purple-50 rounded-lg">
+                <div className="flex items-center justify-between">
+                  <span className="font-medium">Total Estimate:</span>
+                  <span className="text-xl font-bold text-purple-600">
+                    {formatCurrency(newEstimate.estimatedCost)}
+                  </span>
+                </div>
+              </div>
+              <div className="flex gap-2 pt-4">
+                <Button 
+                  className="flex-1 bg-purple-600 hover:bg-purple-700"
+                  onClick={() => setIsNewEstimateOpen(false)}
+                >
+                  <Send className="mr-2 h-4 w-4" />
+                  Send Estimate
+                </Button>
+                <Button variant="outline" onClick={() => setIsNewEstimateOpen(false)}>
+                  Save Draft
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <div className="grid gap-4">
+        {estimates.map((estimate) => (
+          <Card key={estimate.id}>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-lg">{estimate.clientName}</CardTitle>
+                  <p className="text-gray-600">{estimate.address}</p>
+                </div>
+                <Badge className={getStatusColor(estimate.status)}>
+                  <div className="flex items-center space-x-1">
+                    {getStatusIcon(estimate.status)}
+                    <span className="capitalize">{estimate.status}</span>
+                  </div>
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-3 gap-4">
+                <div>
+                  <h4 className="font-medium text-gray-900 mb-2">Services</h4>
+                  <ul className="text-sm text-gray-600 space-y-1">
+                    {estimate.services.map((service, index) => (
+                      <li key={index}>• {service}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-medium text-gray-900 mb-2">Details</h4>
+                  <div className="text-sm text-gray-600 space-y-1">
+                    <p>Estimated: {estimate.estimatedHours}h</p>
+                    <p>Created: {formatDate(estimate.createdAt)}</p>
+                    <p>Valid until: {formatDate(estimate.validUntil)}</p>
+                  </div>
+                </div>
+                <div>
+                  <h4 className="font-medium text-gray-900 mb-2">Amount</h4>
+                  <p className="text-2xl font-bold text-purple-600">
+                    {formatCurrency(estimate.estimatedCost)}
+                  </p>
+                  <div className="flex gap-2 mt-3">
+                    <Button size="sm" variant="outline">
+                      Edit
+                    </Button>
+                    <Button size="sm" className="bg-purple-600 hover:bg-purple-700">
+                      Resend
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {estimates.length === 0 && (
+        <Card>
+          <CardContent className="text-center py-12">
+            <FileText className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No estimates yet</h3>
+            <p className="text-gray-500 mb-4">Create your first estimate to get started</p>
+            <Button className="bg-purple-600 hover:bg-purple-700">
+              <Plus className="mr-2 h-4 w-4" />
+              Create Estimate
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+};
+
+export default EstimatesTab;
