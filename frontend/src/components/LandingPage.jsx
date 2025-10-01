@@ -247,17 +247,17 @@ const LandingPage = ({ onGetStarted }) => {
             <h2 className="text-3xl font-bold mb-4">
               Ready to Transform Your Cleaning Business?
             </h2>
-            <p className="text-xl mb-8 text-emerald-100">
+            <p className="text-xl mb-8 text-purple-100">
               Join thousands of successful cleaning entrepreneurs who trust our proven system.
             </p>
             <Button 
               onClick={onGetStarted}
               size="lg" 
-              className="bg-white text-emerald-600 hover:bg-gray-100 text-lg px-8 py-4"
+              className="bg-white text-purple-600 hover:bg-gray-100 text-lg px-8 py-4"
             >
               Start Your 14-Day Free Trial
             </Button>
-            <p className="text-sm text-emerald-100 mt-4">
+            <p className="text-sm text-purple-100 mt-4">
               No commitment required • Full access to all features
             </p>
           </CardContent>
