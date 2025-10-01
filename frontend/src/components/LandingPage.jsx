@@ -113,8 +113,8 @@ const LandingPage = ({ onGetStarted }) => {
 
           <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
             <CardHeader>
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                <Clock className="w-6 h-6 text-purple-600" />
+              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                <Clock className="w-6 h-6 text-green-600" />
               </div>
               <CardTitle className="text-xl">Operational Excellence</CardTitle>
             </CardHeader>
