@@ -107,11 +107,13 @@ export const mockPricingPlans = [
     price: 0,
     period: 'month',
     description: 'Perfect for getting started',
+    clientLimit: 5,
     features: [
       'Basic coaching tips',
       'Goal tracking (up to 3)',
-      'Client list (up to 10)',
-      'Monthly revenue tracking'
+      'Up to 5 clients',
+      'Monthly revenue tracking',
+      'Basic support'
     ],
     limitations: [
       'Limited premium content',
@@ -120,37 +122,70 @@ export const mockPricingPlans = [
     ]
   },
   {
-    id: 'pro',
-    name: 'Professional',
-    price: 29,
+    id: 'bronze',
+    name: 'Bronze',
+    price: 9.99,
     period: 'month',
-    description: 'Everything you need to grow',
+    description: 'Great for small operations',
+    clientLimit: 10,
     features: [
       'All coaching content',
-      'Unlimited goals & tracking',
-      'Unlimited clients',
+      'Unlimited goal tracking',
+      'Up to 10 clients',
       'Advanced analytics',
       'Route optimization',
-      'Priority support',
-      'Video coaching sessions',
+      'Email support',
       'Business templates'
     ],
     popular: true
   },
   {
-    id: 'enterprise',
-    name: 'Business',
-    price: 99,
+    id: 'silver',
+    name: 'Silver',
+    price: 19.99,
     period: 'month',
-    description: 'For growing cleaning businesses',
+    description: 'Perfect for growing businesses',
+    clientLimit: 20,
     features: [
-      'Everything in Professional',
+      'Everything in Bronze',
+      'Up to 20 clients',
+      'Priority support',
+      'Video coaching sessions',
+      'Automated scheduling',
+      'Client communication tools'
+    ]
+  },
+  {
+    id: 'gold',
+    name: 'Gold',
+    price: 26.99,
+    period: 'month',
+    description: 'For established businesses',
+    clientLimit: 25,
+    features: [
+      'Everything in Silver',
+      'Up to 25 clients',
       'Team management tools',
+      'Advanced reporting',
+      'Invoice generation',
+      'Phone support'
+    ]
+  },
+  {
+    id: 'platinum',
+    name: 'Platinum',
+    price: 32.99,
+    period: 'month',
+    description: 'Unlimited growth potential',
+    clientLimit: 'unlimited',
+    features: [
+      'Everything in Gold',
+      'Unlimited clients',
       'Multi-location support',
       'Custom integrations',
       'Dedicated account manager',
-      'White-label options',
-      '1-on-1 coaching calls'
+      '1-on-1 coaching calls',
+      'White-label options'
     ]
   }
 ];
