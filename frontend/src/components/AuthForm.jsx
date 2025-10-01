@@ -48,7 +48,7 @@ const AuthForm = ({ onSuccess, onBack }) => {
 
         <Card className="border-gray-200 shadow-lg">
           <CardHeader className="text-center">
-            <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-teal-700 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-violet-700 rounded-lg flex items-center justify-center mx-auto mb-4">
               <span className="text-white font-bold text-lg">CH</span>
             </div>
             <CardTitle className="text-2xl">
