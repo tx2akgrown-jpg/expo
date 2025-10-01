@@ -169,7 +169,7 @@ const LandingPage = ({ onGetStarted }) => {
                 <ul className="space-y-2">
                   {plan.features.slice(0, 4).map((feature, index) => (
                     <li key={index} className="flex items-start space-x-2">
-                      <CheckCircle className="w-3 h-3 text-emerald-600 flex-shrink-0 mt-0.5" />
+                      <CheckCircle className="w-3 h-3 text-emerald-500 flex-shrink-0 mt-0.5" />
                       <span className="text-xs text-gray-700">{feature}</span>
                     </li>
                   ))}
