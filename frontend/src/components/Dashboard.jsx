@@ -283,7 +283,7 @@ const Dashboard = ({ onUpgrade, onSignOut }) => {
                 <h2 className="text-2xl font-bold text-gray-900">Business Goals</h2>
                 <p className="text-gray-600">Track your progress towards business objectives</p>
               </div>
-              <Button className="bg-emerald-600 hover:bg-emerald-700">
+              <Button className="bg-purple-600 hover:bg-purple-700">
                 <Target className="mr-2 h-4 w-4" />
                 Set New Goal
               </Button>
