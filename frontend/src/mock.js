@@ -360,9 +360,9 @@ export const mockPricingPlans = [
     features: [
       'Everything in Silver',
       'Up to 25 clients',
-      'Team management tools',
-      'Advanced reporting',
-      'Invoice generation',
+      'Advanced team permissions',
+      'Financial reporting',
+      'Custom tip sharing',
       'Phone support'
     ]
   },
