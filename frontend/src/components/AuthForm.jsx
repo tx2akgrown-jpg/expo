@@ -158,15 +158,15 @@ const AuthForm = ({ onSuccess, onBack }) => {
                   </p>
                   <div className="space-y-2 text-xs text-gray-500">
                     <div className="flex items-center space-x-2">
-                      <div className="w-2 h-2 bg-emerald-600 rounded-full"></div>
+                      <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
                       <span>Instant access to all premium features</span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <div className="w-2 h-2 bg-emerald-600 rounded-full"></div>
+                      <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
                       <span>Personalized business coaching content</span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <div className="w-2 h-2 bg-emerald-600 rounded-full"></div>
+                      <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
                       <span>Client management and goal tracking tools</span>
                     </div>
                   </div>
