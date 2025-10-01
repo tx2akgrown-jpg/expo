@@ -343,10 +343,11 @@ export const mockPricingPlans = [
     features: [
       'Everything in Bronze',
       'Up to 20 clients',
-      'Priority support',
+      'Advanced scheduling',
+      'Employee management',
+      'Auto payment setup',
       'Video coaching sessions',
-      'Automated scheduling',
-      'Client communication tools'
+      'Priority support'
     ]
   },
   {
