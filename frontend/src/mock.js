@@ -375,9 +375,9 @@ export const mockPricingPlans = [
     clientLimit: 'unlimited',
     features: [
       'Everything in Gold',
-      'Unlimited clients',
-      'Multi-location support',
-      'Custom integrations',
+      'Unlimited clients & employees',
+      'Multi-location management',
+      'Advanced payment automation',
       'Dedicated account manager',
       '1-on-1 coaching calls',
       'White-label options'
