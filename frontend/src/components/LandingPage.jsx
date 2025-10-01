@@ -21,7 +21,7 @@ const LandingPage = ({ onGetStarted }) => {
             <Button variant="outline" className="border-gray-300">
               Sign In
             </Button>
-            <Button onClick={onGetStarted} className="bg-emerald-600 hover:bg-emerald-700">
+            <Button onClick={onGetStarted} className="bg-purple-600 hover:bg-purple-700">
               Get Started Free
             </Button>
           </div>
