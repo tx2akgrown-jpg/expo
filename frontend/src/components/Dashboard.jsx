@@ -47,7 +47,7 @@ const Dashboard = ({ onUpgrade, onSignOut }) => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between py-4">
             <div className="flex items-center space-x-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-emerald-600 to-teal-700 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-violet-700 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">CH</span>
               </div>
               <div>
