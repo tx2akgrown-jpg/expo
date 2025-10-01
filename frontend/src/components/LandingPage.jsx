@@ -33,7 +33,7 @@ const LandingPage = ({ onGetStarted }) => {
         <div className="max-w-4xl mx-auto">
           <h1 className="text-5xl font-bold text-gray-900 mb-6 leading-tight">
             Transform Your Cleaning Business into a
-            <span className="text-emerald-600"> Thriving Empire</span>
+            <span className="text-purple-600"> Thriving Empire</span>
           </h1>
           <p className="text-xl text-gray-600 mb-8 leading-relaxed">
             Get expert coaching, proven strategies, and the tools you need to scale your cleaning business from startup to success.
