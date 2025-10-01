@@ -193,7 +193,7 @@ const Dashboard = ({ onUpgrade, onSignOut }) => {
                 <p className="text-gray-600">Learn proven strategies to grow your cleaning business</p>
               </div>
               {!isPremiumUser && (
-                <Button onClick={onUpgrade} className="bg-emerald-600 hover:bg-emerald-700">
+                <Button onClick={onUpgrade} className="bg-purple-600 hover:bg-purple-700">
                   <Crown className="mr-2 h-4 w-4" />
                   Upgrade for Full Access
                 </Button>
