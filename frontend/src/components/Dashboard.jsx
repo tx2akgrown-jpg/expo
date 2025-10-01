@@ -62,7 +62,7 @@ const Dashboard = ({ onUpgrade, onSignOut }) => {
                   <span className="text-sm text-orange-600">
                     {trialDaysLeft} days left in trial
                   </span>
-                  <Button onClick={onUpgrade} size="sm" className="bg-emerald-600 hover:bg-emerald-700">
+                  <Button onClick={onUpgrade} size="sm" className="bg-purple-600 hover:bg-purple-700">
                     Upgrade Now
                   </Button>
                 </div>
