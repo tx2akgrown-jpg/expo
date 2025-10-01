@@ -285,6 +285,31 @@ const Dashboard = ({ onUpgrade, onSignOut }) => {
             </Card>
           </TabsContent>
 
+          {/* Estimates Tab */}
+          <TabsContent value="estimates">
+            <EstimatesTab />
+          </TabsContent>
+
+          {/* Invoices Tab */}
+          <TabsContent value="invoices">
+            <InvoicesTab />
+          </TabsContent>
+
+          {/* Schedule Tab */}
+          <TabsContent value="schedule">
+            <ScheduleTab />
+          </TabsContent>
+
+          {/* Employees Tab */}
+          <TabsContent value="employees">
+            <EmployeesTab />
+          </TabsContent>
+
+          {/* Tips Tab */}
+          <TabsContent value="tips">
+            <TipsTab />
+          </TabsContent>
+
           {/* Goals Tab */}
           <TabsContent value="goals" className="space-y-6">
             <div className="flex items-center justify-between">
