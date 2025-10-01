@@ -162,7 +162,7 @@ const LandingPage = ({ onGetStarted }) => {
               <CardContent className="pt-0">
                 <Button 
                   onClick={onGetStarted}
-                  className={`w-full mb-4 text-sm ${plan.popular ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-gray-900 hover:bg-gray-800'}`}
+                  className={`w-full mb-4 text-sm ${plan.popular ? 'bg-purple-600 hover:bg-purple-700' : 'bg-gray-900 hover:bg-gray-800'}`}
                 >
                   {plan.price === 0 ? 'Start Free' : 'Start Free Trial'}
                 </Button>
