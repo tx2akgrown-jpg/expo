@@ -180,7 +180,7 @@ const AuthForm = ({ onSuccess, onBack }) => {
               <Button 
                 variant="ghost" 
                 onClick={() => setIsLogin(!isLogin)}
-                className="text-emerald-600 hover:text-emerald-700"
+                className="text-purple-600 hover:text-purple-700"
               >
                 {isLogin 
                   ? "Don't have an account? Start your free trial" 
