@@ -17,6 +17,11 @@ import {
   Lock
 } from 'lucide-react';
 import { mockUser, mockCoachingTips, mockClients, mockGoals } from '../mock';
+import EstimatesTab from './EstimatesTab';
+import InvoicesTab from './InvoicesTab';
+import ScheduleTab from './ScheduleTab';
+import EmployeesTab from './EmployeesTab';
+import TipsTab from './TipsTab';
 
 const Dashboard = ({ onUpgrade, onSignOut }) => {
   const [activeTab, setActiveTab] = useState('overview');
