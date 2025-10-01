@@ -242,7 +242,7 @@ const LandingPage = ({ onGetStarted }) => {
 
       {/* CTA Section */}
       <section className="container mx-auto px-4 py-16">
-        <Card className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white">
+        <Card className="bg-gradient-to-r from-purple-600 to-violet-700 text-white">
           <CardContent className="p-12 text-center">
             <h2 className="text-3xl font-bold mb-4">
               Ready to Transform Your Cleaning Business?
