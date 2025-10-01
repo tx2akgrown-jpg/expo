@@ -140,9 +140,9 @@ const LandingPage = ({ onGetStarted }) => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
           {mockPricingPlans.map((plan) => (
-            <Card key={plan.id} className={`relative ${plan.popular ? 'border-emerald-500 shadow-lg scale-105' : 'border-gray-200'} ${plan.id === 'free' ? 'lg:col-span-1' : ''}`}>
+            <Card key={plan.id} className={`relative ${plan.popular ? 'border-purple-500 shadow-lg scale-105' : 'border-gray-200'} ${plan.id === 'free' ? 'lg:col-span-1' : ''}`}>
               {plan.popular && (
-                <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-emerald-600">
+                <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-purple-600">
                   Most Popular
                 </Badge>
               )}
