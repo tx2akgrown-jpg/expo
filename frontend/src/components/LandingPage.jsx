@@ -85,8 +85,8 @@ const LandingPage = ({ onGetStarted }) => {
         <div className="grid md:grid-cols-3 gap-8">
           <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
             <CardHeader>
-              <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
-                <TrendingUp className="w-6 h-6 text-emerald-600" />
+              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                <TrendingUp className="w-6 h-6 text-purple-600" />
               </div>
               <CardTitle className="text-xl">Business Growth Strategies</CardTitle>
             </CardHeader>
