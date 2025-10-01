@@ -240,7 +240,7 @@ const Dashboard = ({ onUpgrade, onSignOut }) => {
                 <h2 className="text-2xl font-bold text-gray-900">Client Management</h2>
                 <p className="text-gray-600">Manage your clients and track their cleaning schedules</p>
               </div>
-              <Button className="bg-emerald-600 hover:bg-emerald-700">
+              <Button className="bg-purple-600 hover:bg-purple-700">
                 <Users className="mr-2 h-4 w-4" />
                 Add New Client
               </Button>
