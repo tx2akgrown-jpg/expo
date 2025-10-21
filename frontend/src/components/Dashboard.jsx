@@ -196,51 +196,11 @@ const Dashboard = ({ onUpgrade, onSignOut }) => {
           </TabsContent>
 
           {/* Coaching Tab */}
-          <TabsContent value="coaching" className="space-y-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">Coaching Content</h2>
-                <p className="text-gray-600">Learn proven strategies to grow your cleaning business</p>
-              </div>
-              {!isPremiumUser && (
-                <Button onClick={onUpgrade} className="bg-purple-600 hover:bg-purple-700">
-                  <Crown className="mr-2 h-4 w-4" />
-                  Upgrade for Full Access
-                </Button>
-              )}
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              {mockCoachingTips.map((tip) => (
-                <Card key={tip.id} className={`${tip.isPremium && !isPremiumUser ? 'opacity-75' : ''}`}>
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <Badge variant="secondary">{tip.category}</Badge>
-                      {tip.isPremium && (
-                        <div className="flex items-center space-x-1">
-                          {!isPremiumUser && <Lock className="h-3 w-3 text-gray-400" />}
-                          <Crown className="h-3 w-3 text-yellow-500" />
-                        </div>
-                      )}
-                    </div>
-                    <CardTitle className="text-lg">{tip.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-gray-600 mb-4">{tip.content}</p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-500">{tip.duration}</span>
-                      <Button 
-                        size="sm" 
-                        disabled={tip.isPremium && !isPremiumUser}
-                        className={tip.isPremium && !isPremiumUser ? 'cursor-not-allowed' : ''}
-                      >
-                        {tip.isPremium && !isPremiumUser ? 'Upgrade to Read' : 'Read Article'}
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+          <TabsContent value="coaching">
+            <CoachingTab 
+              isPremiumUser={isPremiumUser} 
+              onUpgrade={onUpgrade} 
+            />
           </TabsContent>
 
           {/* Clients Tab */}
