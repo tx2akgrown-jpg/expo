@@ -221,9 +221,10 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
       </div>
 
       <Tabs value={activeCoachingTab} onValueChange={setActiveCoachingTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="overview">Learning Path</TabsTrigger>
           <TabsTrigger value="modules">All Modules</TabsTrigger>
+          <TabsTrigger value="my-tips">My Tips & Tools</TabsTrigger>
           <TabsTrigger value="community">Community Tips</TabsTrigger>
         </TabsList>
 
