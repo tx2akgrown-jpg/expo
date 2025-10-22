@@ -414,6 +414,74 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
           })}
         </TabsContent>
 
+        {/* My Tips & Tools */}
+        <TabsContent value="my-tips" className="space-y-6">
+          <div className="grid gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <FileText className="w-5 h-5 text-blue-600" />
+                  <span>Personal Tools & Resources</span>
+                </CardTitle>
+                <p className="text-gray-600">Your personalized collection of business tools and templates</p>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="p-4 border border-gray-200 rounded-lg">
+                    <h3 className="font-semibold text-gray-900 mb-2">Pricing Calculator</h3>
+                    <p className="text-sm text-gray-600 mb-3">Calculate estimates using your preferred pricing method</p>
+                    <Button size="sm" className="w-full">
+                      <Target className="mr-2 h-4 w-4" />
+                      Open Calculator
+                    </Button>
+                  </div>
+                  <div className="p-4 border border-gray-200 rounded-lg">
+                    <h3 className="font-semibold text-gray-900 mb-2">Client Templates</h3>
+                    <p className="text-sm text-gray-600 mb-3">Email templates and communication scripts</p>
+                    <Button size="sm" className="w-full" variant="outline">
+                      <Download className="mr-2 h-4 w-4" />
+                      Download Templates
+                    </Button>
+                  </div>
+                  <div className="p-4 border border-gray-200 rounded-lg">
+                    <h3 className="font-semibold text-gray-900 mb-2">Business Checklist</h3>
+                    <p className="text-sm text-gray-600 mb-3">Track your business setup progress</p>
+                    <Button size="sm" className="w-full" variant="outline">
+                      <CheckCircle2 className="mr-2 h-4 w-4" />
+                      View Checklist
+                    </Button>
+                  </div>
+                  <div className="p-4 border border-gray-200 rounded-lg">
+                    <h3 className="font-semibold text-gray-900 mb-2">Quick Notes</h3>
+                    <p className="text-sm text-gray-600 mb-3">Save your personal tips and reminders</p>
+                    <Button size="sm" className="w-full" variant="outline">
+                      <BookOpen className="mr-2 h-4 w-4" />
+                      Open Notes
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Star className="w-5 h-5 text-yellow-600" />
+                  <span>My Saved Tips</span>
+                </CardTitle>
+                <p className="text-gray-600">Tips you've bookmarked from the community and coaching modules</p>
+              </CardHeader>
+              <CardContent>
+                <div className="text-center py-8 text-gray-500">
+                  <BookOpen className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+                  <p>No saved tips yet</p>
+                  <p className="text-sm">Start exploring modules and community tips to build your collection</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+
         {/* Community Tips */}
         <TabsContent value="community" className="space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
