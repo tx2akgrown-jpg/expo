@@ -1,0 +1,367 @@
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Textarea } from './ui/textarea';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Badge } from './ui/badge';
+import { 
+  Plus,
+  DollarSign,
+  Globe,
+  Calculator,
+  Lightbulb,
+  Save,
+  Eye,
+  Edit,
+  Trash2
+} from 'lucide-react';
+
+const AddCoachingTip = () => {
+  const [isAddTipOpen, setIsAddTipOpen] = useState(false);
+  const [myTips, setMyTips] = useState([
+    {
+      id: 1,
+      title: 'Square Footage Pricing Method',
+      category: 'pricing',
+      type: 'method',
+      content: 'I always measure each room and multiply length x width. For bathrooms, I add 15 minutes extra for detail work. Kitchen gets 20 minutes extra for appliances. My base rate is $0.10-0.15 per sq ft for regular cleaning.',
+      createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)
+    }
+  ]);
+  
+  const [websites, setWebsites] = useState([
+    {
+      id: 1,
+      name: 'HomeAdvisor Cost Guide',
+      url: 'https://www.homeadvisor.com/cost/cleaning-services/',
+      description: 'Great for checking average cleaning rates in your area',
+      category: 'pricing'
+    },
+    {
+      id: 2,
+      name: 'Thumbtack Local Rates',
+      url: 'https://www.thumbtack.com/how-it-works/cost/house-cleaning-cost/',
+      description: 'Shows what other cleaners charge by location and service type',
+      category: 'pricing'
+    }
+  ]);
+
+  const [newTip, setNewTip] = useState({
+    title: '',
+    category: '',
+    type: '',
+    content: ''
+  });
+
+  const [newWebsite, setNewWebsite] = useState({
+    name: '',
+    url: '',
+    description: '',
+    category: 'pricing'
+  });
+
+  const [activeForm, setActiveForm] = useState('tip');
+
+  const handleInputChange = (field, value, isWebsite = false) => {
+    if (isWebsite) {
+      setNewWebsite(prev => ({ ...prev, [field]: value }));
+    } else {
+      setNewTip(prev => ({ ...prev, [field]: value }));
+    }
+  };
+
+  const handleSubmitTip = () => {
+    if (newTip.title && newTip.content && newTip.category && newTip.type) {
+      const tip = {
+        id: Date.now(),
+        ...newTip,
+        createdAt: new Date()
+      };
+      setMyTips([tip, ...myTips]);
+      setNewTip({ title: '', category: '', type: '', content: '' });
+      setIsAddTipOpen(false);
+    }
+  };
+
+  const handleSubmitWebsite = () => {
+    if (newWebsite.name && newWebsite.url && newWebsite.description) {
+      const website = {
+        id: Date.now(),
+        ...newWebsite
+      };
+      setWebsites([website, ...websites]);
+      setNewWebsite({ name: '', url: '', description: '', category: 'pricing' });
+      setIsAddTipOpen(false);
+    }
+  };
+
+  const getCategoryColor = (category) => {
+    switch (category) {
+      case 'pricing': return 'bg-green-100 text-green-800';
+      case 'estimation': return 'bg-blue-100 text-blue-800';
+      case 'tools': return 'bg-purple-100 text-purple-800';
+      case 'negotiation': return 'bg-orange-100 text-orange-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const getTypeIcon = (type) => {
+    switch (type) {
+      case 'method': return <Calculator className="w-4 h-4" />;
+      case 'tool': return <Globe className="w-4 h-4" />;
+      case 'strategy': return <DollarSign className="w-4 h-4" />;
+      default: return <Lightbulb className="w-4 h-4" />;
+    }
+  };
+
+  const formatDate = (date) => {
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    }).format(new Date(date));
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900">My Pricing Tips & Tools</h2>
+          <p className="text-gray-600">Share your personal experience and helpful resources</p>
+        </div>
+        <Dialog open={isAddTipOpen} onOpenChange={setIsAddTipOpen}>
+          <DialogTrigger asChild>
+            <Button className="bg-purple-600 hover:bg-purple-700">
+              <Plus className="mr-2 h-4 w-4" />
+              Add Tip or Tool
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Share Your Knowledge</DialogTitle>
+            </DialogHeader>
+            
+            <div className="flex space-x-2 mb-6">
+              <Button 
+                variant={activeForm === 'tip' ? 'default' : 'outline'}
+                onClick={() => setActiveForm('tip')}
+                className="flex-1"
+              >
+                <Lightbulb className="mr-2 h-4 w-4" />
+                Add Tip/Method
+              </Button>
+              <Button 
+                variant={activeForm === 'website' ? 'default' : 'outline'}
+                onClick={() => setActiveForm('website')}
+                className="flex-1"
+              >
+                <Globe className="mr-2 h-4 w-4" />
+                Add Helpful Website
+              </Button>
+            </div>
+
+            {activeForm === 'tip' ? (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="title">Tip Title</Label>
+                    <Input
+                      id="title"
+                      value={newTip.title}
+                      onChange={(e) => handleInputChange('title', e.target.value)}
+                      placeholder="e.g., My Room Measurement Method"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="category">Category</Label>
+                    <Select value={newTip.category} onValueChange={(value) => handleInputChange('category', value)}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select category" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="pricing">Pricing Strategy</SelectItem>
+                        <SelectItem value="estimation">Estimation Methods</SelectItem>
+                        <SelectItem value="negotiation">Client Negotiation</SelectItem>
+                        <SelectItem value="tools">Tools & Resources</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="type">Type</Label>
+                  <Select value={newTip.type} onValueChange={(value) => handleInputChange('type', value)}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="method">Step-by-Step Method</SelectItem>
+                      <SelectItem value="strategy">Business Strategy</SelectItem>
+                      <SelectItem value="tool">Tool/Resource</SelectItem>
+                      <SelectItem value="lesson">Lesson Learned</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="content">Your Experience & Method</Label>
+                  <Textarea
+                    id="content"
+                    value={newTip.content}
+                    onChange={(e) => handleInputChange('content', e.target.value)}
+                    placeholder="Share your specific method, including exact steps, rates, timing, or any formulas you use. Be as detailed as possible - this will help other cleaning business owners succeed!"
+                    rows={6}
+                  />
+                </div>
+                
+                <div className="flex gap-2 pt-4">
+                  <Button 
+                    className="flex-1 bg-purple-600 hover:bg-purple-700"
+                    onClick={handleSubmitTip}
+                  >
+                    <Save className="mr-2 h-4 w-4" />
+                    Save Tip
+                  </Button>
+                  <Button variant="outline" onClick={() => setIsAddTipOpen(false)}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="websiteName">Website Name</Label>
+                  <Input
+                    id="websiteName"
+                    value={newWebsite.name}
+                    onChange={(e) => handleInputChange('name', e.target.value, true)}
+                    placeholder="e.g., HomeAdvisor Cost Guide"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="websiteUrl">Website URL</Label>
+                  <Input
+                    id="websiteUrl"
+                    value={newWebsite.url}
+                    onChange={(e) => handleInputChange('url', e.target.value, true)}
+                    placeholder="https://..."
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="websiteDescription">How You Use It</Label>
+                  <Textarea
+                    id="websiteDescription"
+                    value={newWebsite.description}
+                    onChange={(e) => handleInputChange('description', e.target.value, true)}
+                    placeholder="Explain how this website helps with pricing, what specific features you use, and why it's valuable for estimation..."
+                    rows={4}
+                  />
+                </div>
+                
+                <div className="flex gap-2 pt-4">
+                  <Button 
+                    className="flex-1 bg-purple-600 hover:bg-purple-700"
+                    onClick={handleSubmitWebsite}
+                  >
+                    <Save className="mr-2 h-4 w-4" />
+                    Save Website
+                  </Button>
+                  <Button variant="outline" onClick={() => setIsAddTipOpen(false)}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Lightbulb className="w-5 h-5 text-purple-600" />
+            <span>My Personal Tips & Methods</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {myTips.map((tip) => (
+              <div key={tip.id} className="border border-gray-200 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                      {getTypeIcon(tip.type)}
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900">{tip.title}</h3>
+                      <div className="flex items-center space-x-2">
+                        <Badge className={getCategoryColor(tip.category)}>
+                          {tip.category}
+                        </Badge>
+                        <span className="text-sm text-gray-500">{formatDate(tip.createdAt)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Button size="sm" variant="outline">
+                      <Edit className="h-3 w-3" />
+                    </Button>
+                    <Button size="sm" variant="outline" className="text-red-600 hover:text-red-700">
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
+                <p className="text-gray-700 leading-relaxed">{tip.content}</p>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Globe className="w-5 h-5 text-emerald-600" />
+            <span>Helpful Websites & Tools</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid md:grid-cols-2 gap-4">
+            {websites.map((website) => (
+              <div key={website.id} className="border border-gray-200 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <h3 className="font-semibold text-gray-900">{website.name}</h3>
+                    <Badge className={getCategoryColor(website.category)}>
+                      {website.category}
+                    </Badge>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Button size="sm" variant="outline">
+                      <Eye className="mr-1 h-3 w-3" />
+                      Visit
+                    </Button>
+                    <Button size="sm" variant="outline">
+                      <Edit className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
+                <p className="text-gray-700 text-sm mb-3">{website.description}</p>
+                <div className="text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded">
+                  {website.url}
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default AddCoachingTip;
