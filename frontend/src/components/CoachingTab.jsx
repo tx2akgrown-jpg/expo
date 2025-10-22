@@ -21,7 +21,8 @@ import {
   Download,
   Award
 } from 'lucide-react';
-import { mockCoachingTips } from '../mock';
+import { mockUser, mockCoachingTips, mockClients, mockGoals } from '../mock';
+import AddCoachingTip from './AddCoachingTip';
 
 const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
   const [activeCoachingTab, setActiveCoachingTab] = useState('overview');
