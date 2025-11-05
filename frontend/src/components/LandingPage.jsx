@@ -5,7 +5,7 @@ import { Badge } from './ui/badge';
 import { CheckCircle, Star, Users, TrendingUp, Clock, Shield } from 'lucide-react';
 import { mockPricingPlans } from '../mock';
 
-const LandingPage = ({ onGetStarted }) => {
+const LandingPage = ({ onGetStarted, onSignIn }) => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-gray-100">
       {/* Header */}
