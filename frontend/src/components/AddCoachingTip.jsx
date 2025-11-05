@@ -364,7 +364,9 @@ const AddCoachingTip = () => {
                   </Button>
                 </div>
               </div>
-            ) : (
+            )}
+            
+            {activeForm === 'website' && (
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="questionText">Client Question</Label>
