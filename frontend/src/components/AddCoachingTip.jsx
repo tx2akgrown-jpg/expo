@@ -307,7 +307,7 @@ const AddCoachingTip = () => {
                   <Input
                     id="websiteName"
                     value={newWebsite.name}
-                    onChange={(e) => handleInputChange('name', e.target.value, true)}
+                    onChange={(e) => handleInputChange('name', e.target.value, 'website')}
                     placeholder="e.g., HomeAdvisor Cost Guide"
                   />
                 </div>
