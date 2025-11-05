@@ -141,7 +141,7 @@ const AddCoachingTip = () => {
       question: 'When was the house last professionally cleaned?',
       category: 'Condition Assessment',
       importance: 'high',
-      note: 'Determines if deep clean pricing needed for first visit'
+      note: 'Determines if first-time cleaning fee applies. Always charge extra for first clean as it\'s the hardest!'
     },
     {
       id: 5,
