@@ -86,17 +86,31 @@ const AddCoachingTip = () => {
   const [websites, setWebsites] = useState([
     {
       id: 1,
-      name: 'HomeAdvisor Cost Guide',
-      url: 'https://www.homeadvisor.com/cost/cleaning-services/',
-      description: 'Great for checking average cleaning rates in your area',
-      category: 'pricing'
+      name: 'County Tax Appraisal Districts',
+      url: 'https://www.your-county-appraisal.com',
+      description: 'Essential for remote estimates! Shows exact square footage, house age, bedrooms, bathrooms, construction type (slab vs pier/beam), and desirability ratings. I use this when I can\'t see the house in person.',
+      category: 'estimation'
     },
     {
       id: 2,
+      name: 'HomeAdvisor Cost Guide',
+      url: 'https://www.homeadvisor.com/cost/cleaning-services/',
+      description: 'Great for checking average cleaning rates in your area to stay competitive',
+      category: 'pricing'
+    },
+    {
+      id: 3,
       name: 'Thumbtack Local Rates',
       url: 'https://www.thumbtack.com/how-it-works/cost/house-cleaning-cost/',
       description: 'Shows what other cleaners charge by location and service type',
       category: 'pricing'
+    },
+    {
+      id: 4,
+      name: 'Zillow Property Details',
+      url: 'https://www.zillow.com',
+      description: 'Good backup for property information when county sites are down. Shows square footage, year built, and property photos for better estimates.',
+      category: 'estimation'
     }
   ]);
 
