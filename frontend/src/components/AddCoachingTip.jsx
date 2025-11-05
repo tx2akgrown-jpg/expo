@@ -346,6 +346,74 @@ const AddCoachingTip = () => {
                   </Button>
                 </div>
               </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="questionText">Client Question</Label>
+                  <Textarea
+                    id="questionText"
+                    value={newQuestion.question}
+                    onChange={(e) => handleInputChange('question', e.target.value, 'question')}
+                    placeholder="e.g., How many square feet is the house?"
+                    rows={2}
+                  />
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="questionCategory">Category</Label>
+                    <Select value={newQuestion.category} onValueChange={(value) => handleInputChange('category', value, 'question')}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select category" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Size & Layout">Size & Layout</SelectItem>
+                        <SelectItem value="Condition Assessment">Condition Assessment</SelectItem>
+                        <SelectItem value="Special Conditions">Special Conditions</SelectItem>
+                        <SelectItem value="Client Preferences">Client Preferences</SelectItem>
+                        <SelectItem value="Logistics">Logistics</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="questionImportance">Importance</Label>
+                    <Select value={newQuestion.importance} onValueChange={(value) => handleInputChange('importance', value, 'question')}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select importance" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="high">High - Must Ask</SelectItem>
+                        <SelectItem value="medium">Medium - Important</SelectItem>
+                        <SelectItem value="low">Low - Nice to Know</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="questionNote">Why This Question Matters</Label>
+                  <Textarea
+                    id="questionNote"
+                    value={newQuestion.note}
+                    onChange={(e) => handleInputChange('note', e.target.value, 'question')}
+                    placeholder="Explain why this question is important for accurate estimation..."
+                    rows={3}
+                  />
+                </div>
+                
+                <div className="flex gap-2 pt-4">
+                  <Button 
+                    className="flex-1 bg-purple-600 hover:bg-purple-700"
+                    onClick={handleSubmitQuestion}
+                  >
+                    <Save className="mr-2 h-4 w-4" />
+                    Save Question
+                  </Button>
+                  <Button variant="outline" onClick={() => setIsAddTipOpen(false)}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
             )}
           </DialogContent>
         </Dialog>
