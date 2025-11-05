@@ -364,6 +364,24 @@ const AddCoachingTip = () => {
     }
   };
 
+  const getEffectivenessIcon = (effectiveness) => {
+    switch (effectiveness) {
+      case 'high': return <TrendingUp className="w-4 h-4 text-green-600" />;
+      case 'medium': return <Star className="w-4 h-4 text-orange-600" />;
+      case 'low': return <TrendingDown className="w-4 h-4 text-gray-600" />;
+      default: return <Star className="w-4 h-4 text-gray-600" />;
+    }
+  };
+
+  const getEffectivenessColor = (effectiveness) => {
+    switch (effectiveness) {
+      case 'high': return 'bg-green-100 text-green-800';
+      case 'medium': return 'bg-orange-100 text-orange-800';
+      case 'low': return 'bg-gray-100 text-gray-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
   const formatDate = (date) => {
     return new Intl.DateTimeFormat('en-US', {
       month: 'short',
