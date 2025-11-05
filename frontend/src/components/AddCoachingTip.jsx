@@ -194,6 +194,72 @@ const AddCoachingTip = () => {
     note: ''
   });
 
+  const [marketingPlatforms, setMarketingPlatforms] = useState([
+    {
+      id: 1,
+      name: 'Word of Mouth',
+      cost: 'Free',
+      effectiveness: 'high',
+      description: 'Ask satisfied clients to refer you to friends and family. This is the most effective method for building trust and getting quality clients.',
+      category: 'Referrals',
+      tips: 'Always do excellent work, ask for reviews, and offer small incentives for referrals.'
+    },
+    {
+      id: 2,
+      name: 'Business Cards to Family & Friends',
+      cost: 'Very Low ($10-20)',
+      effectiveness: 'high',
+      description: 'Give business cards to everyone you know. Family and friends are your first network and often need cleaning services or know someone who does.',
+      category: 'Network Marketing',
+      tips: 'Print quality cards with clear contact info. Include your services and a tagline.'
+    },
+    {
+      id: 3,
+      name: 'Nextdoor App',
+      cost: 'Free',
+      effectiveness: 'high',
+      description: 'Neighborhood-focused social platform where locals recommend services. Perfect for building local reputation and getting nearby clients.',
+      category: 'Social Media',
+      tips: 'Be active in your neighborhood discussions, offer seasonal tips, and ask for reviews after good jobs.'
+    },
+    {
+      id: 4,
+      name: 'Facebook Local Groups',
+      cost: 'Free',
+      effectiveness: 'medium',
+      description: 'Join local community Facebook groups where people ask for service recommendations. Follow group rules about promoting services.',
+      category: 'Social Media',
+      tips: 'Build relationships first, help with cleaning tips, then promote services when appropriate.'
+    },
+    {
+      id: 5,
+      name: 'Google My Business',
+      cost: 'Free',
+      effectiveness: 'medium',
+      description: 'Free business listing that shows up in local Google searches. Essential for online visibility.',
+      category: 'Online Listings',
+      tips: 'Complete your profile, get reviews, post regular updates, and respond to all reviews.'
+    },
+    {
+      id: 6,
+      name: 'Door Hangers',
+      cost: 'Low ($50-100)',
+      effectiveness: 'medium',
+      description: 'Physical marketing materials left on doors in target neighborhoods. Good for reaching specific areas.',
+      category: 'Print Marketing',
+      tips: 'Target middle to upper-middle class neighborhoods. Include a first-time discount.'
+    }
+  ]);
+
+  const [newPlatform, setNewPlatform] = useState({
+    name: '',
+    cost: '',
+    effectiveness: 'medium',
+    description: '',
+    category: '',
+    tips: ''
+  });
+
   const [activeForm, setActiveForm] = useState('tip');
 
   const handleInputChange = (field, value, type = 'tip') => {
