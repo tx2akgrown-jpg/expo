@@ -18,7 +18,7 @@ const LandingPage = ({ onGetStarted, onSignIn }) => {
             <span className="text-xl font-bold text-gray-900">Cleaning Hustle Coach</span>
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="outline" className="border-gray-300">
+            <Button onClick={onSignIn} variant="outline" className="border-gray-300">
               Sign In
             </Button>
             <Button onClick={onGetStarted} className="bg-purple-600 hover:bg-purple-700">
