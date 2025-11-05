@@ -49,6 +49,44 @@ const AddCoachingTip = () => {
     }
   ]);
 
+  const [questions, setQuestions] = useState([
+    {
+      id: 1,
+      question: 'How many square feet is the house?',
+      category: 'Size & Layout',
+      importance: 'high',
+      note: 'Essential for base pricing calculation'
+    },
+    {
+      id: 2,
+      question: 'How many bedrooms and bathrooms?',
+      category: 'Size & Layout',
+      importance: 'high',
+      note: 'Affects cleaning time significantly'
+    },
+    {
+      id: 3,
+      question: 'Do you have pets? What kind and how many?',
+      category: 'Special Conditions',
+      importance: 'medium',
+      note: 'Pet hair adds time, may need special equipment'
+    },
+    {
+      id: 4,
+      question: 'When was the house last professionally cleaned?',
+      category: 'Condition Assessment',
+      importance: 'high',
+      note: 'Determines if deep clean pricing needed'
+    },
+    {
+      id: 5,
+      question: 'Are there any areas you want us to focus on or avoid?',
+      category: 'Client Preferences',
+      importance: 'medium',
+      note: 'Helps set expectations and avoid issues'
+    }
+  ]);
+
   const [newTip, setNewTip] = useState({
     title: '',
     category: '',
