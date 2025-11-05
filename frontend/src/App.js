@@ -48,12 +48,13 @@ function App() {
   return (
     <div className="App">
       {currentView === 'landing' && (
-        <LandingPage onGetStarted={handleGetStarted} />
+        <LandingPage onGetStarted={handleGetStarted} onSignIn={handleSignIn} />
       )}
       {currentView === 'auth' && (
         <AuthForm 
           onSuccess={handleAuthSuccess} 
-          onBack={handleBackToLanding} 
+          onBack={handleBackToLanding}
+          initialMode={authMode}
         />
       )}
       {currentView === 'dashboard' && (
