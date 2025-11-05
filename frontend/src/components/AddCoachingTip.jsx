@@ -55,38 +55,52 @@ const AddCoachingTip = () => {
   const [questions, setQuestions] = useState([
     {
       id: 1,
+      question: 'How often do you want your house cleaned?',
+      category: 'Service Frequency',
+      importance: 'high',
+      note: 'Determines pricing structure - weekly/bi-weekly/monthly rates differ significantly'
+    },
+    {
+      id: 2,
       question: 'How many square feet is the house?',
       category: 'Size & Layout',
       importance: 'high',
       note: 'Essential for base pricing calculation'
     },
     {
-      id: 2,
+      id: 3,
       question: 'How many bedrooms and bathrooms?',
       category: 'Size & Layout',
       importance: 'high',
       note: 'Affects cleaning time significantly'
     },
     {
-      id: 3,
-      question: 'Do you have pets? What kind and how many?',
-      category: 'Special Conditions',
-      importance: 'medium',
-      note: 'Pet hair adds time, may need special equipment'
-    },
-    {
       id: 4,
       question: 'When was the house last professionally cleaned?',
       category: 'Condition Assessment',
       importance: 'high',
-      note: 'Determines if deep clean pricing needed'
+      note: 'Determines if deep clean pricing needed for first visit'
     },
     {
       id: 5,
+      question: 'Do you have pets? What kind and how many?',
+      category: 'Special Conditions',
+      importance: 'medium',
+      note: 'Pet hair adds time, may need special equipment and affects pricing'
+    },
+    {
+      id: 6,
       question: 'Are there any areas you want us to focus on or avoid?',
       category: 'Client Preferences',
       importance: 'medium',
-      note: 'Helps set expectations and avoid issues'
+      note: 'Helps set expectations and avoid issues during cleaning'
+    },
+    {
+      id: 7,
+      question: 'What type of cleaning are you looking for? (Regular maintenance, deep clean, move-in/out)',
+      category: 'Service Type',
+      importance: 'high',
+      note: 'Different service types have different pricing and time requirements'
     }
   ]);
 
