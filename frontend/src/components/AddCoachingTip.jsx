@@ -16,7 +16,10 @@ import {
   Save,
   Eye,
   Edit,
-  Trash2
+  Trash2,
+  HelpCircle,
+  AlertCircle,
+  CheckCircle2
 } from 'lucide-react';
 
 const AddCoachingTip = () => {
