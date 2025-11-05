@@ -311,6 +311,18 @@ const AddCoachingTip = () => {
     }
   };
 
+  const handleSubmitPlatform = () => {
+    if (newPlatform.name && newPlatform.description && newPlatform.category) {
+      const platform = {
+        id: Date.now(),
+        ...newPlatform
+      };
+      setMarketingPlatforms([platform, ...marketingPlatforms]);
+      setNewPlatform({ name: '', cost: '', effectiveness: 'medium', description: '', category: '', tips: '' });
+      setIsAddTipOpen(false);
+    }
+  };
+
   const getCategoryColor = (category) => {
     switch (category) {
       case 'pricing': return 'bg-green-100 text-green-800';
