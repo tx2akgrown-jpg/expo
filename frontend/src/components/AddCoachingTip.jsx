@@ -110,9 +110,11 @@ const AddCoachingTip = () => {
 
   const [activeForm, setActiveForm] = useState('tip');
 
-  const handleInputChange = (field, value, isWebsite = false) => {
-    if (isWebsite) {
+  const handleInputChange = (field, value, type = 'tip') => {
+    if (type === 'website') {
       setNewWebsite(prev => ({ ...prev, [field]: value }));
+    } else if (type === 'question') {
+      setNewQuestion(prev => ({ ...prev, [field]: value }));
     } else {
       setNewTip(prev => ({ ...prev, [field]: value }));
     }
