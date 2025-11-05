@@ -19,7 +19,11 @@ import {
   Trash2,
   HelpCircle,
   AlertCircle,
-  CheckCircle2
+  CheckCircle2,
+  Megaphone,
+  Star,
+  TrendingDown,
+  TrendingUp
 } from 'lucide-react';
 
 const AddCoachingTip = () => {
