@@ -6,8 +6,8 @@ import { Label } from './ui/label';
 import { Separator } from './ui/separator';
 import { CheckCircle, ArrowLeft } from 'lucide-react';
 
-const AuthForm = ({ onSuccess, onBack }) => {
-  const [isLogin, setIsLogin] = useState(false);
+const AuthForm = ({ onSuccess, onBack, initialMode = 'signup' }) => {
+  const [isLogin, setIsLogin] = useState(initialMode === 'signin');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
