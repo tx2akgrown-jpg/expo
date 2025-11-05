@@ -214,82 +214,53 @@ const TipsTab = () => {
       </div>
 
       {/* Tips List */}
-      <div className="grid gap-4">
-        {tips.map((tip) => (
-          <Card key={tip.id}>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
-                    <Lightbulb className="w-5 h-5 text-purple-600" />
+      <Card>
+        <CardHeader>
+          <CardTitle>Recent Tips</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {tips.map((tip) => (
+              <div key={tip.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                    <Gift className="w-5 h-5 text-emerald-600" />
                   </div>
                   <div>
-                    <CardTitle className="text-lg">{tip.title}</CardTitle>
-                    <div className="flex items-center space-x-2 mt-1">
-                      <Badge className={getCategoryColor(tip.category)}>
-                        {tip.category}
-                      </Badge>
-                      <div className="flex items-center space-x-1 text-sm text-gray-500">
-                        {tip.isPublic ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
-                        <span>{tip.isPublic ? 'Public' : 'Private'}</span>
-                      </div>
+                    <h3 className="font-semibold text-gray-900">{tip.clientName}</h3>
+                    <div className="flex items-center space-x-2 text-sm text-gray-600">
+                      <User className="w-3 h-3" />
+                      <span>{tip.employeeName}</span>
+                      <span>•</span>
+                      <Calendar className="w-3 h-3" />
+                      <span>{formatDate(tip.date)}</span>
                     </div>
+                    {tip.note && (
+                      <p className="text-sm text-gray-500 mt-1">{tip.note}</p>
+                    )}
                   </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Button size="sm" variant="outline">
-                    <Edit className="mr-1 h-3 w-3" />
+                <div className="text-right">
+                  <div className="text-lg font-bold text-emerald-600">{formatCurrency(tip.amount)}</div>
+                  <Button size="sm" variant="outline" className="mt-2">
                     Edit
                   </Button>
-                  {tip.isPublic && (
-                    <Button size="sm" variant="outline">
-                      <Share2 className="mr-1 h-3 w-3" />
-                      Share
-                    </Button>
-                  )}
                 </div>
               </div>
-            </CardHeader>
-            <CardContent>
-              <p className="text-gray-700 mb-4 leading-relaxed">{tip.content}</p>
-              
-              <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                <div className="flex items-center space-x-4 text-sm text-gray-500">
-                  <div className="flex items-center space-x-1">
-                    <Calendar className="w-4 h-4" />
-                    <span>{formatDate(tip.createdAt)}</span>
-                  </div>
-                  {tip.isPublic && (
-                    <div className="flex items-center space-x-1">
-                      <Heart className="w-4 h-4" />
-                      <span>{tip.likes} likes</span>
-                    </div>
-                  )}
-                </div>
-                
-                {tip.isPublic && (
-                  <div className="flex items-center space-x-2">
-                    <Button size="sm" variant="ghost" className="text-gray-500 hover:text-red-500">
-                      <Heart className="mr-1 h-3 w-3" />
-                      Like
-                    </Button>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
       {tips.length === 0 && (
         <Card>
           <CardContent className="text-center py-12">
-            <Lightbulb className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No tips yet</h3>
-            <p className="text-gray-500 mb-4">Start sharing your cleaning business knowledge</p>
+            <Gift className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+            <h3 className="text-lg font-medium text-gray-900 mb-2">No tips recorded yet</h3>
+            <p className="text-gray-500 mb-4">Start tracking client gratuities and tips</p>
             <Button className="bg-purple-600 hover:bg-purple-700">
               <Plus className="mr-2 h-4 w-4" />
-              Add Your First Tip
+              Record First Tip
             </Button>
           </CardContent>
         </Card>
