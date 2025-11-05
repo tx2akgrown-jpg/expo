@@ -267,6 +267,8 @@ const AddCoachingTip = () => {
       setNewWebsite(prev => ({ ...prev, [field]: value }));
     } else if (type === 'question') {
       setNewQuestion(prev => ({ ...prev, [field]: value }));
+    } else if (type === 'platform') {
+      setNewPlatform(prev => ({ ...prev, [field]: value }));
     } else {
       setNewTip(prev => ({ ...prev, [field]: value }));
     }
