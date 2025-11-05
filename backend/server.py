@@ -59,6 +59,10 @@ async def get_status_checks():
 # Include the router in the main app
 app.include_router(api_router)
 
+# Include new API routes
+app.include_router(auth_router, prefix="/api")
+app.include_router(coaching_router, prefix="/api")
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
