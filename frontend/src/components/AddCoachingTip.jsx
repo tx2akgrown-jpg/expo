@@ -27,11 +27,59 @@ const AddCoachingTip = () => {
   const [myTips, setMyTips] = useState([
     {
       id: 1,
-      title: 'Square Footage Pricing Method',
+      title: 'Why I Switched From Hourly to Fixed Rate Pricing',
+      category: 'pricing',
+      type: 'strategy',
+      content: 'When I started out cleaning I did by the hour which worked at the time, but as I learned over time it is not always the best way to do it. Fixed rate pricing is much better because it makes it easier to pay helpers/employees and clients know exactly what they\'re paying upfront.',
+      createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000)
+    },
+    {
+      id: 2,
+      title: 'Always Have a Minimum Rate ($75-$80)',
+      category: 'pricing',
+      type: 'strategy',
+      content: 'You definitely want to have a minimum rate so you don\'t waste your time and effort. A good starting rate for that is $75-$80. Some clients it works to do it by the hour, but having that minimum protects your time and business.',
+      createdAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000)
+    },
+    {
+      id: 3,
+      title: 'First-Time Cleaning Fee Strategy',
       category: 'pricing',
       type: 'method',
-      content: 'I always measure each room and multiply length x width. For bathrooms, I add 15 minutes extra for detail work. Kitchen gets 20 minutes extra for appliances. My base rate is $0.10-0.15 per sq ft for regular cleaning.',
-      createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)
+      content: 'Always add on a fee for first time cleaning to the price. I recommend always adding that because the first clean is always the hardest. I started out with $50 as my set price for first time cleaning and eventually moved it up to $75. Occasionally I\'ll switch it back depending on the cleaning or size of the house.',
+      createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000)
+    },
+    {
+      id: 4,
+      title: 'Setting Client Expectations for First Cleans',
+      category: 'negotiation',
+      type: 'strategy',
+      content: 'Always let the client know about the first-time fee when you give them an estimate. Remind your clients that it will take 2-3 times to get the house up to par so that it won\'t take as long every time. I never had anyone complain when I explained this upfront.',
+      createdAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000)
+    },
+    {
+      id: 5,
+      title: 'My Square Footage Pricing Formula',
+      category: 'estimation',
+      type: 'method',
+      content: 'I charge anywhere between $0.07-$0.12 per sq ft depending on what information I obtain from the client. The rate varies based on house condition, age, and how well it\'s been maintained. This method gives consistent pricing.',
+      createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000)
+    },
+    {
+      id: 6,
+      title: 'Using Tax Appraisal Websites for Remote Estimates',
+      category: 'estimation',
+      type: 'tool',
+      content: 'I always prefer to literally put my eyes on a house before I give an estimate, but life does not always allow that. So that\'s when I resort to city or county tax appraisal websites. I look at the age of the house, the desirability, tells you exact sq ft, beds, baths and even the style house it is.',
+      createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000)
+    },
+    {
+      id: 7,
+      title: 'Reading House Construction for Pricing Clues',
+      category: 'estimation',
+      type: 'lesson',
+      content: 'Pay attention to construction details like slab vs pier and beam. I learned that pier and beam houses with low desirability have not been very well kept over time and that it will most likely be a little more work. This affects my pricing.',
+      createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
     }
   ]);
   
