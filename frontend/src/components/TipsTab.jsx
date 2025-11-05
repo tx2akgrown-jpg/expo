@@ -58,14 +58,11 @@ const TipsTab = () => {
     }).format(new Date(date));
   };
 
-  const getCategoryColor = (category) => {
-    switch (category) {
-      case 'Estimates': return 'bg-blue-100 text-blue-800';
-      case 'Business': return 'bg-green-100 text-green-800';
-      case 'Team': return 'bg-purple-100 text-purple-800';
-      case 'Operations': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
+  const formatCurrency = (amount) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD'
+    }).format(amount);
   };
 
   const handleInputChange = (field, value) => {
@@ -76,10 +73,26 @@ const TipsTab = () => {
   };
 
   const handleSubmitTip = () => {
-    // In real app, this would submit to backend
-    console.log('New tip:', newTip);
-    setNewTip({ title: '', category: '', content: '', isPublic: false });
-    setIsNewTipOpen(false);
+    if (newTip.clientName && newTip.employeeName && newTip.amount) {
+      const tip = {
+        id: Date.now(),
+        ...newTip,
+        amount: parseFloat(newTip.amount),
+        date: new Date()
+      };
+      setTips([tip, ...tips]);
+      setNewTip({ clientName: '', employeeName: '', amount: '', note: '' });
+      setIsNewTipOpen(false);
+    }
+  };
+
+  const getTotalTips = () => {
+    return tips.reduce((sum, tip) => sum + tip.amount, 0);
+  };
+
+  const getEmployeeTips = (employeeName) => {
+    return tips.filter(tip => tip.employeeName === employeeName)
+                .reduce((sum, tip) => sum + tip.amount, 0);
   };
 
   return (
