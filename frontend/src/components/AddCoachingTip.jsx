@@ -327,7 +327,7 @@ const AddCoachingTip = () => {
                   <Textarea
                     id="websiteDescription"
                     value={newWebsite.description}
-                    onChange={(e) => handleInputChange('description', e.target.value, true)}
+                    onChange={(e) => handleInputChange('description', e.target.value, 'website')}
                     placeholder="Explain how this website helps with pricing, what specific features you use, and why it's valuable for estimation..."
                     rows={4}
                   />
