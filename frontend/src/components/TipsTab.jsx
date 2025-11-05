@@ -44,10 +44,10 @@ const TipsTab = () => {
   ]);
   const [isNewTipOpen, setIsNewTipOpen] = useState(false);
   const [newTip, setNewTip] = useState({
-    title: '',
-    category: '',
-    content: '',
-    isPublic: false
+    clientName: '',
+    employeeName: '',
+    amount: '',
+    note: ''
   });
 
   const formatDate = (date) => {
