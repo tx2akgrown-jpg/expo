@@ -179,6 +179,24 @@ const AddCoachingTip = () => {
     }
   };
 
+  const getImportanceIcon = (importance) => {
+    switch (importance) {
+      case 'high': return <AlertCircle className="w-4 h-4 text-red-600" />;
+      case 'medium': return <HelpCircle className="w-4 h-4 text-orange-600" />;
+      case 'low': return <CheckCircle2 className="w-4 h-4 text-green-600" />;
+      default: return <HelpCircle className="w-4 h-4 text-gray-600" />;
+    }
+  };
+
+  const getImportanceColor = (importance) => {
+    switch (importance) {
+      case 'high': return 'bg-red-100 text-red-800';
+      case 'medium': return 'bg-orange-100 text-orange-800';
+      case 'low': return 'bg-green-100 text-green-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
   const formatDate = (date) => {
     return new Intl.DateTimeFormat('en-US', {
       month: 'short',
