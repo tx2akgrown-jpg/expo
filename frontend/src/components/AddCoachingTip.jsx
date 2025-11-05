@@ -391,7 +391,7 @@ const AddCoachingTip = () => {
               <DialogTitle>Share Your Knowledge</DialogTitle>
             </DialogHeader>
             
-            <div className="flex space-x-2 mb-6">
+            <div className="grid grid-cols-2 gap-2 mb-6">
               <Button 
                 variant={activeForm === 'tip' ? 'default' : 'outline'}
                 onClick={() => setActiveForm('tip')}
@@ -415,6 +415,14 @@ const AddCoachingTip = () => {
               >
                 <HelpCircle className="mr-2 h-4 w-4" />
                 Add Question
+              </Button>
+              <Button 
+                variant={activeForm === 'platform' ? 'default' : 'outline'}
+                onClick={() => setActiveForm('platform')}
+                className="flex-1"
+              >
+                <Megaphone className="mr-2 h-4 w-4" />
+                Add Platform
               </Button>
             </div>
 
