@@ -8,8 +8,15 @@ import { Toaster } from './components/ui/toaster';
 function App() {
   const [currentView, setCurrentView] = useState('landing'); // 'landing', 'auth', 'dashboard'
   const [user, setUser] = useState(null);
+  const [authMode, setAuthMode] = useState('signup'); // 'signup' or 'signin'
 
   const handleGetStarted = () => {
+    setAuthMode('signup');
+    setCurrentView('auth');
+  };
+
+  const handleSignIn = () => {
+    setAuthMode('signin');
     setCurrentView('auth');
   };
 
