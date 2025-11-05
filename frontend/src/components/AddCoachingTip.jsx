@@ -101,6 +101,13 @@ const AddCoachingTip = () => {
     category: 'pricing'
   });
 
+  const [newQuestion, setNewQuestion] = useState({
+    question: '',
+    category: '',
+    importance: 'medium',
+    note: ''
+  });
+
   const [activeForm, setActiveForm] = useState('tip');
 
   const handleInputChange = (field, value, isWebsite = false) => {
