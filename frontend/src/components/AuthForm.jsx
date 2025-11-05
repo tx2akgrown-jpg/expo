@@ -49,7 +49,7 @@ const AuthForm = ({ onSuccess, onBack, initialMode = 'signup' }) => {
         <Card className="border-gray-200 shadow-lg">
           <CardHeader className="text-center">
             <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-violet-700 rounded-lg flex items-center justify-center mx-auto mb-4">
-              <span className="text-white font-bold text-lg">CH</span>
+              <div className="w-6 h-6 bg-white transform rotate-45 rounded-sm"></div>
             </div>
             <CardTitle className="text-2xl">
               {isLogin ? 'Welcome Back' : 'Start Your Free Trial'}
