@@ -632,6 +632,97 @@ const AddCoachingTip = () => {
                 </div>
               </div>
             )}
+            
+            {activeForm === 'platform' && (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="platformName">Platform Name</Label>
+                  <Input
+                    id="platformName"
+                    value={newPlatform.name}
+                    onChange={(e) => handleInputChange('name', e.target.value, 'platform')}
+                    placeholder="e.g., Nextdoor App"
+                  />
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="platformCost">Cost</Label>
+                    <Input
+                      id="platformCost"
+                      value={newPlatform.cost}
+                      onChange={(e) => handleInputChange('cost', e.target.value, 'platform')}
+                      placeholder="e.g., Free, $10-20, etc."
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="platformEffectiveness">Effectiveness</Label>
+                    <Select value={newPlatform.effectiveness} onValueChange={(value) => handleInputChange('effectiveness', value, 'platform')}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select effectiveness" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="high">High - Very Effective</SelectItem>
+                        <SelectItem value="medium">Medium - Moderately Effective</SelectItem>
+                        <SelectItem value="low">Low - Limited Effectiveness</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="platformCategory">Category</Label>
+                  <Select value={newPlatform.category} onValueChange={(value) => handleInputChange('category', value, 'platform')}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Referrals">Referrals</SelectItem>
+                      <SelectItem value="Network Marketing">Network Marketing</SelectItem>
+                      <SelectItem value="Social Media">Social Media</SelectItem>
+                      <SelectItem value="Online Listings">Online Listings</SelectItem>
+                      <SelectItem value="Print Marketing">Print Marketing</SelectItem>
+                      <SelectItem value="Paid Advertising">Paid Advertising</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="platformDescription">Description & Experience</Label>
+                  <Textarea
+                    id="platformDescription"
+                    value={newPlatform.description}
+                    onChange={(e) => handleInputChange('description', e.target.value, 'platform')}
+                    placeholder="Describe this platform and your experience using it..."
+                    rows={3}
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="platformTips">Success Tips</Label>
+                  <Textarea
+                    id="platformTips"
+                    value={newPlatform.tips}
+                    onChange={(e) => handleInputChange('tips', e.target.value, 'platform')}
+                    placeholder="Share specific tips for success on this platform..."
+                    rows={2}
+                  />
+                </div>
+                
+                <div className="flex gap-2 pt-4">
+                  <Button 
+                    className="flex-1 bg-purple-600 hover:bg-purple-700"
+                    onClick={handleSubmitPlatform}
+                  >
+                    <Save className="mr-2 h-4 w-4" />
+                    Save Platform
+                  </Button>
+                  <Button variant="outline" onClick={() => setIsAddTipOpen(false)}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            )}
           </DialogContent>
         </Dialog>
       </div>
