@@ -516,6 +516,56 @@ const AddCoachingTip = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Client Questions Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <HelpCircle className="w-5 h-5 text-blue-600" />
+            <span>Client Questions for Estimates</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {questions.map((question) => (
+              <div key={question.id} className="border border-gray-200 rounded-lg p-4">
+                <div className="flex items-start justify-between mb-3">
+                  <div className="flex items-start space-x-3 flex-1">
+                    <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mt-0.5">
+                      <HelpCircle className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-gray-900 mb-2">{question.question}</h3>
+                      <div className="flex items-center space-x-2 mb-2">
+                        <Badge className={getCategoryColor(question.category)}>
+                          {question.category}
+                        </Badge>
+                        <Badge className={getImportanceColor(question.importance)}>
+                          <div className="flex items-center space-x-1">
+                            {getImportanceIcon(question.importance)}
+                            <span className="capitalize">{question.importance}</span>
+                          </div>
+                        </Badge>
+                      </div>
+                      {question.note && (
+                        <p className="text-gray-600 text-sm">{question.note}</p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Button size="sm" variant="outline">
+                      <Edit className="h-3 w-3" />
+                    </Button>
+                    <Button size="sm" variant="outline" className="text-red-600 hover:text-red-700">
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };
