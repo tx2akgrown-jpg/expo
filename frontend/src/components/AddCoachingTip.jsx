@@ -145,6 +145,18 @@ const AddCoachingTip = () => {
     }
   };
 
+  const handleSubmitQuestion = () => {
+    if (newQuestion.question && newQuestion.category) {
+      const question = {
+        id: Date.now(),
+        ...newQuestion
+      };
+      setQuestions([question, ...questions]);
+      setNewQuestion({ question: '', category: '', importance: 'medium', note: '' });
+      setIsAddTipOpen(false);
+    }
+  };
+
   const getCategoryColor = (category) => {
     switch (category) {
       case 'pricing': return 'bg-green-100 text-green-800';
