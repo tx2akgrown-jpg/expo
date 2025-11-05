@@ -221,7 +221,15 @@ const AddCoachingTip = () => {
                 className="flex-1"
               >
                 <Globe className="mr-2 h-4 w-4" />
-                Add Helpful Website
+                Add Website
+              </Button>
+              <Button 
+                variant={activeForm === 'question' ? 'default' : 'outline'}
+                onClick={() => setActiveForm('question')}
+                className="flex-1"
+              >
+                <HelpCircle className="mr-2 h-4 w-4" />
+                Add Question
               </Button>
             </div>
 
