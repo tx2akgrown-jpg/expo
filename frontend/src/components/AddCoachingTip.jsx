@@ -163,6 +163,13 @@ const AddCoachingTip = () => {
       category: 'Service Type',
       importance: 'high',
       note: 'Different service types have different pricing and time requirements'
+    },
+    {
+      id: 8,
+      question: 'What is the age and style of your house? (Year built, slab vs pier and beam)',
+      category: 'Condition Assessment',
+      importance: 'medium',
+      note: 'Older pier and beam houses with low desirability often need more work - affects pricing'
     }
   ]);
 
