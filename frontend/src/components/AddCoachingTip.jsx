@@ -856,6 +856,62 @@ const AddCoachingTip = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Marketing Platforms Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Megaphone className="w-5 h-5 text-orange-600" />
+            <span>Marketing & Advertising Platforms</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {marketingPlatforms.map((platform) => (
+              <div key={platform.id} className="border border-gray-200 rounded-lg p-4">
+                <div className="flex items-start justify-between mb-3">
+                  <div className="flex items-start space-x-3 flex-1">
+                    <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center mt-0.5">
+                      <Megaphone className="w-4 h-4 text-orange-600" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center space-x-3 mb-2">
+                        <h3 className="font-semibold text-gray-900">{platform.name}</h3>
+                        <Badge className="bg-blue-100 text-blue-800">{platform.cost}</Badge>
+                        <Badge className={getEffectivenessColor(platform.effectiveness)}>
+                          <div className="flex items-center space-x-1">
+                            {getEffectivenessIcon(platform.effectiveness)}
+                            <span className="capitalize">{platform.effectiveness} Effectiveness</span>
+                          </div>
+                        </Badge>
+                      </div>
+                      <Badge className={getCategoryColor(platform.category)} variant="outline">
+                        {platform.category}
+                      </Badge>
+                      <p className="text-gray-700 text-sm mt-2 mb-3">{platform.description}</p>
+                      {platform.tips && (
+                        <div className="bg-green-50 p-3 rounded-md">
+                          <p className="text-sm text-green-800">
+                            <strong>Success Tips:</strong> {platform.tips}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Button size="sm" variant="outline">
+                      <Edit className="h-3 w-3" />
+                    </Button>
+                    <Button size="sm" variant="outline" className="text-red-600 hover:text-red-700">
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };
