@@ -403,6 +403,8 @@ const AddCoachingTip = () => {
                         <SelectValue placeholder="Select category" />
                       </SelectTrigger>
                       <SelectContent>
+                        <SelectItem value="Service Frequency">Service Frequency</SelectItem>
+                        <SelectItem value="Service Type">Service Type</SelectItem>
                         <SelectItem value="Size & Layout">Size & Layout</SelectItem>
                         <SelectItem value="Condition Assessment">Condition Assessment</SelectItem>
                         <SelectItem value="Special Conditions">Special Conditions</SelectItem>
