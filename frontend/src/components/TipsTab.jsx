@@ -4,24 +4,44 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
-import { Textarea } from './ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { Switch } from './ui/switch';
 import { 
   Plus,
-  Lightbulb,
-  Heart,
-  Share2,
-  Edit,
-  Eye,
-  EyeOff,
-  Calendar
+  DollarSign,
+  User,
+  Calendar,
+  Gift,
+  TrendingUp
 } from 'lucide-react';
-import { mockUserTips } from '../mock';
 
 const TipsTab = () => {
-  const [tips] = useState(mockUserTips);
+  const [tips, setTips] = useState([
+    {
+      id: 1,
+      clientName: 'Johnson Family',
+      employeeName: 'Sarah Johnson',
+      amount: 20,
+      date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+      note: 'Extra tip for deep cleaning'
+    },
+    {
+      id: 2,
+      clientName: 'Miller Residence',
+      employeeName: 'Mike Rodriguez',
+      amount: 15,
+      date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+      note: 'Holiday bonus'
+    },
+    {
+      id: 3,
+      clientName: 'Green Office Building',
+      employeeName: 'Sarah Johnson',
+      amount: 25,
+      date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+      note: 'Excellent window cleaning job'
+    }
+  ]);
   const [isNewTipOpen, setIsNewTipOpen] = useState(false);
   const [newTip, setNewTip] = useState({
     title: '',
