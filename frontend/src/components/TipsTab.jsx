@@ -99,68 +99,65 @@ const TipsTab = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">My Tips & Knowledge</h2>
-          <p className="text-gray-600">Share your cleaning business insights and learn from others</p>
+          <h2 className="text-2xl font-bold text-gray-900">Client Tips Tracking</h2>
+          <p className="text-gray-600">Track gratuities and tips received from clients</p>
         </div>
         <Dialog open={isNewTipOpen} onOpenChange={setIsNewTipOpen}>
           <DialogTrigger asChild>
             <Button className="bg-purple-600 hover:bg-purple-700">
               <Plus className="mr-2 h-4 w-4" />
-              Add Tip
+              Record Tip
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>Share Your Knowledge</DialogTitle>
+              <DialogTitle>Record Client Tip</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="title">Title</Label>
+                <Label htmlFor="clientName">Client Name</Label>
                 <Input
-                  id="title"
-                  value={newTip.title}
-                  onChange={(e) => handleInputChange('title', e.target.value)}
-                  placeholder="e.g., My pricing strategy that works"
+                  id="clientName"
+                  value={newTip.clientName}
+                  onChange={(e) => handleInputChange('clientName', e.target.value)}
+                  placeholder="e.g., Johnson Family"
                 />
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="category">Category</Label>
-                <Select value={newTip.category} onValueChange={(value) => handleInputChange('category', value)}>
+                <Label htmlFor="employeeName">Employee Who Received Tip</Label>
+                <Select value={newTip.employeeName} onValueChange={(value) => handleInputChange('employeeName', value)}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select category" />
+                    <SelectValue placeholder="Select employee" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Estimates">Estimates</SelectItem>
-                    <SelectItem value="Business">Business</SelectItem>
-                    <SelectItem value="Team">Team Management</SelectItem>
-                    <SelectItem value="Operations">Operations</SelectItem>
-                    <SelectItem value="Marketing">Marketing</SelectItem>
+                    <SelectItem value="Sarah Johnson">Sarah Johnson</SelectItem>
+                    <SelectItem value="Mike Rodriguez">Mike Rodriguez</SelectItem>
+                    <SelectItem value="Lisa Chen">Lisa Chen</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="content">Your Tip</Label>
-                <Textarea
-                  id="content"
-                  value={newTip.content}
-                  onChange={(e) => handleInputChange('content', e.target.value)}
-                  placeholder="Share your experience, methods, or insights that could help other cleaning business owners..."
-                  rows={4}
+                <Label htmlFor="amount">Tip Amount</Label>
+                <Input
+                  id="amount"
+                  type="number"
+                  value={newTip.amount}
+                  onChange={(e) => handleInputChange('amount', e.target.value)}
+                  placeholder="0.00"
+                  step="0.01"
                 />
               </div>
               
-              <div className="flex items-center space-x-2">
-                <Switch 
-                  id="public"
-                  checked={newTip.isPublic}
-                  onCheckedChange={(checked) => handleInputChange('isPublic', checked)}
+              <div className="space-y-2">
+                <Label htmlFor="note">Note (Optional)</Label>
+                <Input
+                  id="note"
+                  value={newTip.note}
+                  onChange={(e) => handleInputChange('note', e.target.value)}
+                  placeholder="e.g., Holiday bonus, extra work, etc."
                 />
-                <Label htmlFor="public" className="flex items-center space-x-2">
-                  <span>Share publicly with community</span>
-                  {newTip.isPublic ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-                </Label>
               </div>
               
               <div className="flex gap-2 pt-4">
@@ -168,7 +165,8 @@ const TipsTab = () => {
                   className="flex-1 bg-purple-600 hover:bg-purple-700"
                   onClick={handleSubmitTip}
                 >
-                  Share Tip
+                  <Gift className="mr-2 h-4 w-4" />
+                  Record Tip
                 </Button>
                 <Button variant="outline" onClick={() => setIsNewTipOpen(false)}>
                   Cancel
@@ -177,6 +175,42 @@ const TipsTab = () => {
             </div>
           </DialogContent>
         </Dialog>
+      </div>
+
+      {/* Tips Summary */}
+      <div className="grid md:grid-cols-3 gap-6">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Tips This Month</CardTitle>
+            <DollarSign className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-emerald-600">{formatCurrency(getTotalTips())}</div>
+            <p className="text-xs text-muted-foreground">From {tips.length} tips received</p>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Average Tip</CardTitle>
+            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{formatCurrency(tips.length > 0 ? getTotalTips() / tips.length : 0)}</div>
+            <p className="text-xs text-muted-foreground">Per tip received</p>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Top Performer</CardTitle>
+            <User className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">Sarah Johnson</div>
+            <p className="text-xs text-muted-foreground">{formatCurrency(getEmployeeTips('Sarah Johnson'))} in tips</p>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Tips List */}
