@@ -2,7 +2,8 @@ from datetime import datetime, timedelta
 from typing import Optional
 from fastapi import HTTPException, status, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from passlib.context import CryptContext
+import hashlib
+import secrets
 from jose import JWTError, jwt
 import os
 from models import User, UserCreate, UserLogin, UserResponse, SubscriptionType
