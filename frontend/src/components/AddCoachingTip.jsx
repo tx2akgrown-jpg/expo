@@ -317,7 +317,7 @@ const AddCoachingTip = () => {
                   <Input
                     id="websiteUrl"
                     value={newWebsite.url}
-                    onChange={(e) => handleInputChange('url', e.target.value, true)}
+                    onChange={(e) => handleInputChange('url', e.target.value, 'website')}
                     placeholder="https://..."
                   />
                 </div>
