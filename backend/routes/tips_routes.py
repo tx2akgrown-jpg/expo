@@ -56,7 +56,7 @@ async def update_tip(
         raise HTTPException(status_code=404, detail="Tip record not found")
     
     update_data = tip_data.dict()
-    update_data["updated_at"] = Tip().updated_at
+    update_data["updated_at"] = datetime.utcnow()
     
     await db.tips.update_one(
         {"id": tip_id, "user_id": user_id},
