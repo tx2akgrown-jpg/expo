@@ -159,12 +159,146 @@ const InvoicesTab = () => {
               New Invoice
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Create New Invoice</DialogTitle>
             </DialogHeader>
-            <div className="text-center py-8 text-gray-500">
-              Invoice creation form would go here
+            <div className="space-y-4 py-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="client_name">Client Name *</Label>
+                  <Select
+                    value={newInvoice.client_name}
+                    onValueChange={(value) => handleSelectChange('client_name', value)}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select client" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {mockClients.map((client) => (
+                        <SelectItem key={client.id} value={client.name}>
+                          {client.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="amount">Amount *</Label>
+                  <Input
+                    id="amount"
+                    name="amount"
+                    type="number"
+                    step="0.01"
+                    placeholder="0.00"
+                    value={newInvoice.amount}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="due_date">Due Date *</Label>
+                  <Input
+                    id="due_date"
+                    name="due_date"
+                    type="date"
+                    value={newInvoice.due_date}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="payment_method">Payment Method *</Label>
+                  <Select
+                    value={newInvoice.payment_method}
+                    onValueChange={(value) => handleSelectChange('payment_method', value)}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select payment method" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="auto_payment">Auto Payment</SelectItem>
+                      <SelectItem value="manual">Manual Payment</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label>Services Provided *</Label>
+                <div className="flex space-x-2">
+                  <Input
+                    placeholder="Enter service (e.g., Deep cleaning)"
+                    value={serviceInput}
+                    onChange={(e) => setServiceInput(e.target.value)}
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAddService();
+                      }
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    onClick={handleAddService}
+                    variant="outline"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </Button>
+                </div>
+                
+                {newInvoice.services.length > 0 && (
+                  <div className="mt-2 space-y-2">
+                    {newInvoice.services.map((service, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center justify-between p-2 bg-gray-50 rounded border"
+                      >
+                        <span className="text-sm">• {service}</span>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => handleRemoveService(index)}
+                        >
+                          <X className="h-4 w-4 text-red-600" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {newInvoice.services.length === 0 && (
+                  <p className="text-sm text-gray-500 mt-1">
+                    Add at least one service to the invoice
+                  </p>
+                )}
+              </div>
+
+              <div className="flex justify-end space-x-2 pt-4 border-t">
+                <Button
+                  variant="outline"
+                  onClick={() => setIsNewInvoiceOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  className="bg-purple-600 hover:bg-purple-700"
+                  onClick={handleCreateInvoice}
+                  disabled={
+                    !newInvoice.client_name ||
+                    !newInvoice.amount ||
+                    !newInvoice.due_date ||
+                    newInvoice.services.length === 0
+                  }
+                >
+                  Create Invoice
+                </Button>
+              </div>
             </div>
           </DialogContent>
         </Dialog>
