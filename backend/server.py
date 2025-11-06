@@ -13,6 +13,9 @@ from datetime import datetime
 # Import route modules
 from routes.auth_routes import router as auth_router
 from routes.coaching_routes import router as coaching_router
+from routes.clients_routes import router as clients_router
+from routes.estimates_routes import router as estimates_router
+from routes.tips_routes import router as tips_router
 
 
 ROOT_DIR = Path(__file__).parent
