@@ -699,7 +699,7 @@ class CRUDTester:
         }
         
         try:
-            url = f"{BASE_URL}/estimates"
+            url = f"{BASE_URL}/estimates/"
             
             # CREATE
             print_info("Testing CREATE estimate...")
