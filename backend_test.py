@@ -889,8 +889,9 @@ class CRUDTester:
                 print_info(f"Testing auth requirement for {endpoint}")
                 response = requests.get(endpoint, timeout=30)
                 
-                if response.status_code != 401:
-                    print_error(f"Expected 401 for {endpoint}, got {response.status_code}")
+                # Accept both 401 (Unauthorized) and 403 (Forbidden) as valid auth failures
+                if response.status_code not in [401, 403]:
+                    print_error(f"Expected 401 or 403 for {endpoint}, got {response.status_code}")
                     return False
             
             print_success("All endpoints correctly require authentication")
