@@ -5,6 +5,7 @@ import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Separator } from './ui/separator';
 import { CheckCircle, ArrowLeft } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 const AuthForm = ({ onSuccess, onBack, initialMode = 'signup' }) => {
   const [isLogin, setIsLogin] = useState(initialMode === 'signin');
@@ -12,9 +13,12 @@ const AuthForm = ({ onSuccess, onBack, initialMode = 'signup' }) => {
     name: '',
     email: '',
     password: '',
-    businessName: ''
+    business_name: ''
   });
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  
+  const { login, signup } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
