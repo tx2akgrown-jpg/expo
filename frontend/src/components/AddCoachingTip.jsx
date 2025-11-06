@@ -731,7 +731,7 @@ const AddCoachingTip = () => {
         <CardHeader>
           <CardTitle className="flex items-center space-x-2">
             <Lightbulb className="w-5 h-5 text-purple-600" />
-            <span>My Personal Tips & Methods</span>
+            <span>My Personal Secrets & Strategies</span>
           </CardTitle>
         </CardHeader>
         <CardContent>
