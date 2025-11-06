@@ -51,7 +51,7 @@ async def update_coaching_tip(
     
     # Update tip
     update_data = tip_data.dict()
-    update_data["updated_at"] = CoachingTip().updated_at
+    update_data["updated_at"] = datetime.utcnow()
     
     await db.coaching_tips.update_one(
         {"id": tip_id, "user_id": user_id},
