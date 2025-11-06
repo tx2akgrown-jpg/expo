@@ -166,7 +166,7 @@ async def update_client_question(
         raise HTTPException(status_code=404, detail="Client question not found")
     
     update_data = question_data.dict()
-    update_data["updated_at"] = ClientQuestion().updated_at
+    update_data["updated_at"] = datetime.utcnow()
     
     await db.client_questions.update_one(
         {"id": question_id, "user_id": user_id},
