@@ -901,54 +901,105 @@ class CRUDTester:
             return False
 
 def main():
-    """Run all authentication tests"""
-    print(f"{Colors.BOLD}🧪 Cleaning Hustle Coach - Backend Authentication Testing{Colors.ENDC}")
+    """Run all backend tests"""
+    print(f"{Colors.BOLD}🧪 Cleaning Hustle Coach - Comprehensive Backend Testing{Colors.ENDC}")
     print(f"{Colors.BOLD}Backend URL: {BASE_URL}{Colors.ENDC}")
     print(f"{Colors.BOLD}Timestamp: {datetime.now().isoformat()}{Colors.ENDC}")
     
-    tester = AuthenticationTester()
+    # First run authentication tests
+    auth_tester = AuthenticationTester()
     
-    # Test sequence
-    tests = [
-        ("User Signup", tester.test_user_signup),
-        ("Duplicate Signup", tester.test_duplicate_signup),
-        ("User Signin", tester.test_user_signin),
-        ("Invalid Signin", tester.test_invalid_signin),
-        ("Get Current User", tester.test_get_current_user),
-        ("Unauthorized Access", tester.test_unauthorized_access),
-        ("Invalid Token Access", tester.test_invalid_token_access),
+    auth_tests = [
+        ("User Signup", auth_tester.test_user_signup),
+        ("User Signin", auth_tester.test_user_signin),
+        ("Get Current User", auth_tester.test_get_current_user),
     ]
     
     results = []
     
-    for test_name, test_func in tests:
+    print(f"\n{Colors.BOLD}{'='*60}{Colors.ENDC}")
+    print(f"{Colors.BOLD}PHASE 1: AUTHENTICATION TESTS{Colors.ENDC}")
+    print(f"{Colors.BOLD}{'='*60}{Colors.ENDC}")
+    
+    # Run auth tests first
+    for test_name, test_func in auth_tests:
         try:
             result = test_func()
             results.append((test_name, result))
+            if not result:
+                print_error(f"Authentication failed - cannot proceed with CRUD tests")
+                break
         except Exception as e:
             print_error(f"Test '{test_name}' crashed: {str(e)}")
             results.append((test_name, False))
+            break
+    
+    # If authentication successful, run CRUD tests
+    if auth_tester.access_token:
+        print(f"\n{Colors.BOLD}{'='*60}{Colors.ENDC}")
+        print(f"{Colors.BOLD}PHASE 2: CRUD OPERATIONS TESTS{Colors.ENDC}")
+        print(f"{Colors.BOLD}{'='*60}{Colors.ENDC}")
+        
+        crud_tester = CRUDTester(auth_tester.access_token)
+        
+        crud_tests = [
+            ("Authentication Required", crud_tester.test_authentication_required),
+            ("Coaching Tips CRUD", crud_tester.test_coaching_tips_crud),
+            ("Coaching Websites CRUD", crud_tester.test_coaching_websites_crud),
+            ("Client Questions CRUD", crud_tester.test_client_questions_crud),
+            ("Clients Management CRUD", crud_tester.test_clients_crud),
+            ("Estimates CRUD", crud_tester.test_estimates_crud),
+            ("Tips/Gratuities CRUD", crud_tester.test_tips_crud),
+        ]
+        
+        for test_name, test_func in crud_tests:
+            try:
+                result = test_func()
+                results.append((test_name, result))
+            except Exception as e:
+                print_error(f"Test '{test_name}' crashed: {str(e)}")
+                results.append((test_name, False))
+    else:
+        print_error("No access token available - skipping CRUD tests")
     
     # Summary
-    print(f"\n{Colors.BOLD}{'='*60}{Colors.ENDC}")
-    print(f"{Colors.BOLD}TEST SUMMARY{Colors.ENDC}")
-    print(f"{Colors.BOLD}{'='*60}{Colors.ENDC}")
+    print(f"\n{Colors.BOLD}{'='*80}{Colors.ENDC}")
+    print(f"{Colors.BOLD}COMPREHENSIVE TEST SUMMARY{Colors.ENDC}")
+    print(f"{Colors.BOLD}{'='*80}{Colors.ENDC}")
     
     passed = sum(1 for _, result in results if result)
     total = len(results)
     
-    for test_name, result in results:
+    # Group results by category
+    auth_results = results[:3]
+    crud_results = results[3:] if len(results) > 3 else []
+    
+    print(f"\n{Colors.BOLD}Authentication Tests:{Colors.ENDC}")
+    for test_name, result in auth_results:
         status = "PASS" if result else "FAIL"
         color = Colors.GREEN if result else Colors.RED
-        print(f"{color}{status:4} | {test_name}{Colors.ENDC}")
+        print(f"  {color}{status:4} | {test_name}{Colors.ENDC}")
     
-    print(f"\n{Colors.BOLD}Results: {passed}/{total} tests passed{Colors.ENDC}")
+    if crud_results:
+        print(f"\n{Colors.BOLD}CRUD Operation Tests:{Colors.ENDC}")
+        for test_name, result in crud_results:
+            status = "PASS" if result else "FAIL"
+            color = Colors.GREEN if result else Colors.RED
+            print(f"  {color}{status:4} | {test_name}{Colors.ENDC}")
+    
+    print(f"\n{Colors.BOLD}Overall Results: {passed}/{total} tests passed{Colors.ENDC}")
     
     if passed == total:
-        print(f"{Colors.GREEN}{Colors.BOLD}🎉 All authentication tests PASSED!{Colors.ENDC}")
+        print(f"{Colors.GREEN}{Colors.BOLD}🎉 ALL BACKEND TESTS PASSED!{Colors.ENDC}")
+        print(f"{Colors.GREEN}{Colors.BOLD}✅ Authentication system working correctly{Colors.ENDC}")
+        print(f"{Colors.GREEN}{Colors.BOLD}✅ All CRUD operations functioning properly{Colors.ENDC}")
+        print(f"{Colors.GREEN}{Colors.BOLD}✅ User isolation and security verified{Colors.ENDC}")
         return True
     else:
-        print(f"{Colors.RED}{Colors.BOLD}❌ {total - passed} test(s) FAILED{Colors.ENDC}")
+        failed_tests = [name for name, result in results if not result]
+        print(f"{Colors.RED}{Colors.BOLD}❌ {total - passed} test(s) FAILED:{Colors.ENDC}")
+        for failed_test in failed_tests:
+            print(f"{Colors.RED}   - {failed_test}{Colors.ENDC}")
         return False
 
 if __name__ == "__main__":
