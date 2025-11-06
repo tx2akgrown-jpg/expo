@@ -52,7 +52,10 @@ export const mockClients = [
     name: 'Johnson Family',
     address: '123 Oak Street',
     frequency: 'Weekly',
+    rate_type: 'hourly',
     rate: 120,
+    email: 'johnson@example.com',
+    phone: '(555) 123-4567',
     nextClean: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000)
   },
   {
@@ -60,7 +63,10 @@ export const mockClients = [
     name: 'Green Office Building',
     address: '456 Business Ave',
     frequency: 'Bi-weekly',
-    rate: 300,
+    rate_type: 'sq_ft',
+    rate: 0.08,
+    email: 'facilities@greenoffice.com',
+    phone: '(555) 234-5678',
     nextClean: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000)
   },
   {
@@ -68,7 +74,10 @@ export const mockClients = [
     name: 'Miller Residence',
     address: '789 Pine Road',
     frequency: 'Monthly',
+    rate_type: 'hourly',
     rate: 150,
+    email: 'miller@example.com',
+    phone: '(555) 345-6789',
     nextClean: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000)
   }
 ];
