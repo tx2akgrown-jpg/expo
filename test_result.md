@@ -167,15 +167,18 @@ backend:
 
   - task: "Coaching Websites CRUD"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/routes/coaching_routes.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented full CRUD for coaching websites: GET/POST /api/coaching/websites, PUT/DELETE /api/coaching/websites/{id}. All endpoints require JWT auth. Ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Coaching Websites CRUD fully functional. Successfully tested CREATE, READ ALL, UPDATE, DELETE operations. All endpoints properly secured with JWT authentication. User isolation verified. Fixed update operation datetime issue during testing."
 
   - task: "Client Questions CRUD"
     implemented: true
