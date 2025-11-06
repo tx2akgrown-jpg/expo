@@ -115,7 +115,9 @@ export const mockEstimates = [
     clientName: 'New Office Complex',
     address: '123 Business Plaza',
     services: ['Office cleaning', 'Window cleaning', 'Carpet cleaning'],
-    estimatedHours: 4,
+    rate_type: 'sq_ft',
+    estimatedHours: 6000,  // 6000 sq ft
+    rate: 0.08,  // $0.08 per sq ft
     estimatedCost: 480,
     status: 'pending',
     createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
@@ -126,7 +128,9 @@ export const mockEstimates = [
     clientName: 'Smith Residence',
     address: '456 Maple Drive',
     services: ['Deep cleaning', 'Kitchen cleaning'],
+    rate_type: 'hourly',
     estimatedHours: 3,
+    rate: 60,  // $60 per hour
     estimatedCost: 180,
     status: 'accepted',
     createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
