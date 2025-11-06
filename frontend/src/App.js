@@ -6,10 +6,19 @@ import Dashboard from './components/Dashboard';
 import { Toaster } from './components/ui/toaster';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
-function App() {
+function AppContent() {
   const [currentView, setCurrentView] = useState('landing'); // 'landing', 'auth', 'dashboard'
-  const [user, setUser] = useState(null);
   const [authMode, setAuthMode] = useState('signup'); // 'signup' or 'signin'
+  const { isAuthenticated, loading } = useAuth();
+
+  // Auto-redirect to dashboard if authenticated
+  React.useEffect(() => {
+    if (isAuthenticated) {
+      setCurrentView('dashboard');
+    } else if (!loading) {
+      setCurrentView('landing');
+    }
+  }, [isAuthenticated, loading]);
 
   const handleGetStarted = () => {
     setAuthMode('signup');
@@ -22,13 +31,6 @@ function App() {
   };
 
   const handleAuthSuccess = () => {
-    // Mock user data for demo
-    setUser({
-      id: 1,
-      name: 'Sarah Johnson',
-      email: 'sarah@example.com',
-      subscription: 'free_trial'
-    });
     setCurrentView('dashboard');
   };
 
@@ -42,9 +44,21 @@ function App() {
   };
 
   const handleSignOut = () => {
-    setUser(null);
     setCurrentView('landing');
   };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-gray-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-violet-700 rounded-lg flex items-center justify-center mx-auto mb-4">
+            <div className="w-6 h-6 bg-white transform rotate-45 rounded-sm animate-pulse"></div>
+          </div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="App">
@@ -60,13 +74,20 @@ function App() {
       )}
       {currentView === 'dashboard' && (
         <Dashboard 
-          user={user}
           onUpgrade={handleUpgrade}
           onSignOut={handleSignOut} 
         />
       )}
       <Toaster />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }
 
