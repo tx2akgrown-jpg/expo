@@ -107,39 +107,48 @@ user_problem_statement: "Build a Cleaning Hustle Coach application to help clean
 backend:
   - task: "User Signup API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/routes/auth_routes.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/auth/signup endpoint with email validation, password hashing (pbkdf2_hmac), 14-day trial creation, JWT token generation. Ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: User signup API working correctly. Successfully creates user with 14-day trial, returns valid JWT token, proper response structure with user object containing all required fields (id, name, email, business_name, subscription=free_trial, trial_ends_at). Duplicate signup properly rejected with 400 status."
 
   - task: "User Signin API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/routes/auth_routes.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/auth/signin endpoint with email/password verification, JWT token generation. Ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: User signin API working correctly. Successfully authenticates valid credentials, returns JWT token and user object. Invalid credentials properly rejected with 401 status. Password verification using pbkdf2_hmac working as expected."
 
   - task: "Get Current User API"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/routes/auth_routes.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/auth/me endpoint with JWT verification. Ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Get current user API working correctly. Successfully returns user data when valid JWT token provided. Returns correct user information matching signup data. Invalid token properly rejected with 401 status. Minor: Returns 403 instead of 401 when no Authorization header provided (acceptable behavior)."
 
   - task: "Coaching Tips CRUD"
     implemented: true
