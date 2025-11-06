@@ -193,7 +193,14 @@ const EstimatesTab = () => {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle className="text-lg">{estimate.clientName}</CardTitle>
+                  <div className="flex items-center space-x-2">
+                    <CardTitle className="text-lg">{estimate.clientName}</CardTitle>
+                    {estimate.rate_type && (
+                      <Badge variant="secondary" className="text-xs">
+                        {estimate.rate_type === 'hourly' ? 'Hourly' : 'Sq Ft'}
+                      </Badge>
+                    )}
+                  </div>
                   <p className="text-gray-600">{estimate.address}</p>
                 </div>
                 <Badge className={getStatusColor(estimate.status)}>
@@ -217,7 +224,11 @@ const EstimatesTab = () => {
                 <div>
                   <h4 className="font-medium text-gray-900 mb-2">Details</h4>
                   <div className="text-sm text-gray-600 space-y-1">
-                    <p>Estimated: {estimate.estimatedHours}h</p>
+                    {estimate.rate_type === 'hourly' ? (
+                      <p>Estimated: {estimate.estimatedHours}h @ {formatCurrency(estimate.rate)}/hr</p>
+                    ) : (
+                      <p>Size: {estimate.estimatedHours} sq ft @ {formatCurrency(estimate.rate)}/sq ft</p>
+                    )}
                     <p>Created: {formatDate(estimate.createdAt)}</p>
                     <p>Valid until: {formatDate(estimate.validUntil)}</p>
                   </div>
