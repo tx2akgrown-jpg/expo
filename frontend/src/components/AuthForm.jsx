@@ -23,12 +23,34 @@ const AuthForm = ({ onSuccess, onBack, initialMode = 'signup' }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
+    setError('');
     
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      let result;
+      if (isLogin) {
+        result = await login({
+          email: formData.email,
+          password: formData.password
+        });
+      } else {
+        result = await signup({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password,
+          business_name: formData.business_name
+        });
+      }
+      
+      if (result.success) {
+        onSuccess();
+      } else {
+        setError(result.error);
+      }
+    } catch (err) {
+      setError('An unexpected error occurred. Please try again.');
+    } finally {
       setIsLoading(false);
-      onSuccess();
-    }, 1500);
+    }
   };
 
   const handleInputChange = (e) => {
