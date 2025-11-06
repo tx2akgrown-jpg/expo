@@ -604,7 +604,7 @@ class CRUDTester:
         }
         
         try:
-            url = f"{BASE_URL}/clients"
+            url = f"{BASE_URL}/clients/"
             
             # CREATE
             print_info("Testing CREATE client...")
