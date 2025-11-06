@@ -114,13 +114,13 @@ const AuthForm = ({ onSuccess, onBack, initialMode = 'signup' }) => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="businessName">Business Name</Label>
+                    <Label htmlFor="business_name">Business Name</Label>
                     <Input
-                      id="businessName"
-                      name="businessName"
+                      id="business_name"
+                      name="business_name"
                       type="text"
                       placeholder="Enter your cleaning business name"
-                      value={formData.businessName}
+                      value={formData.business_name}
                       onChange={handleInputChange}
                       required
                     />
