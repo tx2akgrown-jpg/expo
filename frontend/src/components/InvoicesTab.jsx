@@ -86,6 +86,65 @@ const InvoicesTab = () => {
     invoice.status !== 'paid' ? sum + invoice.amount : sum, 0
   );
 
+  const handleInputChange = (e) => {
+    setNewInvoice({
+      ...newInvoice,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSelectChange = (name, value) => {
+    setNewInvoice({
+      ...newInvoice,
+      [name]: value
+    });
+  };
+
+  const handleAddService = () => {
+    if (serviceInput.trim()) {
+      setNewInvoice({
+        ...newInvoice,
+        services: [...newInvoice.services, serviceInput.trim()]
+      });
+      setServiceInput('');
+    }
+  };
+
+  const handleRemoveService = (index) => {
+    setNewInvoice({
+      ...newInvoice,
+      services: newInvoice.services.filter((_, i) => i !== index)
+    });
+  };
+
+  const generateInvoiceNumber = () => {
+    const count = invoices.length;
+    return `INV-${String(count + 1).padStart(4, '0')}`;
+  };
+
+  const handleCreateInvoice = () => {
+    const invoice = {
+      id: invoices.length + 1,
+      invoiceNumber: generateInvoiceNumber(),
+      clientName: newInvoice.client_name,
+      amount: parseFloat(newInvoice.amount),
+      status: 'pending',
+      dueDate: new Date(newInvoice.due_date),
+      services: newInvoice.services,
+      paymentMethod: newInvoice.payment_method
+    };
+    
+    setInvoices([...invoices, invoice]);
+    setIsNewInvoiceOpen(false);
+    setNewInvoice({
+      client_name: '',
+      amount: '',
+      due_date: '',
+      services: [],
+      payment_method: 'manual'
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
