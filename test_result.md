@@ -227,15 +227,18 @@ backend:
 
   - task: "Tips/Gratuities CRUD"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/routes/tips_routes.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented full CRUD for tips: GET/POST /api/tips, GET/PUT/DELETE /api/tips/{id}, plus GET /api/tips/stats/summary for statistics. All endpoints require JWT auth. Ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Tips/Gratuities CRUD fully functional. Successfully tested CREATE, READ ALL, READ specific, UPDATE, DELETE operations plus statistics endpoint. All endpoints properly secured with JWT authentication. User isolation verified. Statistics endpoint returns correct aggregated data. Fixed update operation datetime issue and URL routing during testing."
 
 frontend:
   - task: "Authentication Context"
