@@ -25,8 +25,9 @@ const EstimatesTab = () => {
     clientName: '',
     address: '',
     services: [],
+    rate_type: 'hourly',
     estimatedHours: 0,
-    hourlyRate: 35,
+    rate: 35,
     estimatedCost: 0
   });
 
