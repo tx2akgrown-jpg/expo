@@ -212,15 +212,18 @@ backend:
 
   - task: "Estimates CRUD"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/routes/estimates_routes.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented full CRUD for estimates: GET/POST /api/estimates, GET/PUT/DELETE /api/estimates/{id}. All endpoints require JWT auth. Ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Estimates CRUD fully functional. Successfully tested CREATE, READ ALL, READ specific, UPDATE, DELETE operations. All endpoints properly secured with JWT authentication. User isolation verified. Fixed update operation datetime issue and URL routing during testing."
 
   - task: "Tips/Gratuities CRUD"
     implemented: true
