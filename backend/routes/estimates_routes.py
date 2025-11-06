@@ -56,7 +56,7 @@ async def update_estimate(
         raise HTTPException(status_code=404, detail="Estimate not found")
     
     update_data = estimate_data.dict()
-    update_data["updated_at"] = Estimate().updated_at
+    update_data["updated_at"] = datetime.utcnow()
     
     await db.estimates.update_one(
         {"id": estimate_id, "user_id": user_id},
