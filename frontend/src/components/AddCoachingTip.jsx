@@ -173,7 +173,7 @@ const AddCoachingTip = () => {
       question: 'What is the age and style of your house? (Year built, slab vs pier and beam)',
       category: 'Condition Assessment',
       importance: 'medium',
-      note: 'Older pier and beam houses with low desirability often need more work - affects pricing'
+      note: ''
     }
   ]);
 
