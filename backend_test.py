@@ -785,7 +785,7 @@ class CRUDTester:
         }
         
         try:
-            url = f"{BASE_URL}/tips"
+            url = f"{BASE_URL}/tips/"
             
             # CREATE
             print_info("Testing CREATE tip record...")
