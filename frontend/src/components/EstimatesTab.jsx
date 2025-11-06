@@ -119,26 +119,46 @@ const EstimatesTab = () => {
                   rows={3}
                 />
               </div>
+              <div className="space-y-2">
+                <Label htmlFor="rate_type">Pricing Type *</Label>
+                <Select
+                  value={newEstimate.rate_type}
+                  onValueChange={(value) => handleInputChange('rate_type', value)}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select pricing type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="hourly">Hourly Rate</SelectItem>
+                    <SelectItem value="sq_ft">Square Footage Rate</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="hours">Estimated Hours</Label>
+                  <Label htmlFor="hours">
+                    {newEstimate.rate_type === 'hourly' ? 'Estimated Hours' : 'Square Footage'}
+                  </Label>
                   <Input
                     id="hours"
                     type="number"
                     value={newEstimate.estimatedHours}
                     onChange={(e) => handleInputChange('estimatedHours', parseFloat(e.target.value) || 0)}
-                    placeholder="0"
-                    step="0.5"
+                    placeholder={newEstimate.rate_type === 'hourly' ? '0' : '1500'}
+                    step={newEstimate.rate_type === 'hourly' ? '0.5' : '1'}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="rate">Hourly Rate</Label>
+                  <Label htmlFor="rate">
+                    {newEstimate.rate_type === 'hourly' ? 'Hourly Rate ($/hr)' : 'Rate ($/sq ft)'}
+                  </Label>
                   <Input
                     id="rate"
                     type="number"
-                    value={newEstimate.hourlyRate}
-                    onChange={(e) => handleInputChange('hourlyRate', parseFloat(e.target.value) || 0)}
-                    placeholder="35"
+                    value={newEstimate.rate}
+                    onChange={(e) => handleInputChange('rate', parseFloat(e.target.value) || 0)}
+                    placeholder={newEstimate.rate_type === 'hourly' ? '35' : '0.10'}
+                    step={newEstimate.rate_type === 'hourly' ? '1' : '0.01'}
                   />
                 </div>
               </div>
