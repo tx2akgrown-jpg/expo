@@ -65,6 +65,9 @@ app.include_router(api_router)
 # Include new API routes
 app.include_router(auth_router, prefix="/api")
 app.include_router(coaching_router, prefix="/api")
+app.include_router(clients_router, prefix="/api")
+app.include_router(estimates_router, prefix="/api")
+app.include_router(tips_router, prefix="/api")
 
 app.add_middleware(
     CORSMiddleware,
