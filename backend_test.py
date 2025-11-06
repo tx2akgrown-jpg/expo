@@ -879,9 +879,9 @@ class CRUDTester:
             f"{BASE_URL}/coaching/tips",
             f"{BASE_URL}/coaching/websites", 
             f"{BASE_URL}/coaching/questions",
-            f"{BASE_URL}/clients",
-            f"{BASE_URL}/estimates",
-            f"{BASE_URL}/tips"
+            f"{BASE_URL}/clients/",
+            f"{BASE_URL}/estimates/",
+            f"{BASE_URL}/tips/"
         ]
         
         try:
