@@ -66,7 +66,7 @@ const AddCoachingTip = () => {
       title: 'My Square Footage Pricing Formula',
       category: 'estimation',
       type: 'method',
-      content: 'I charge anywhere between $0.07-$0.12 per sq ft depending on what information I obtain from the client. The rate varies based on house condition, age, and how well it\'s been maintained. This method gives consistent pricing.',
+      content: 'For standard cleaning, I charge anywhere between $0.07-$0.12 per sq ft depending on what information I obtain from the client. The rate varies based on house condition, age, and how well it\'s been maintained.\n\nBut you should have different price per sq ft for different service types:\n• Move in/move outs - Higher rate due to extra work\n• Deep cleanings - Higher rate for intensive cleaning\n• New construction - Different pricing structure for post-construction cleanup\n\nDon\'t forget to give your recurring clients discounts! I always do:\n• 5% discount for monthly clients\n• 10% discount for bi-weekly clients\n• 15% discount for weekly clients\n\nOne-time cleans or clients that just call when they need you - I don\'t give a discount to. You can choose what works for you but this seems to work for me.',
       createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000)
     },
     {
