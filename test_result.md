@@ -284,13 +284,7 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus:
-    - "Coaching Tips CRUD"
-    - "Coaching Websites CRUD"
-    - "Client Questions CRUD"
-    - "Clients Management CRUD"
-    - "Estimates CRUD"
-    - "Tips/Gratuities CRUD"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
