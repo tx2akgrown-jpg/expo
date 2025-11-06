@@ -205,46 +205,8 @@ const Dashboard = ({ onUpgrade, onSignOut }) => {
           </TabsContent>
 
           {/* Clients Tab */}
-          <TabsContent value="clients" className="space-y-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900">Client Management</h2>
-                <p className="text-gray-600">Manage your clients and track their cleaning schedules</p>
-              </div>
-              <Button className="bg-purple-600 hover:bg-purple-700">
-                <Users className="mr-2 h-4 w-4" />
-                Add New Client
-              </Button>
-            </div>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>All Clients</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {mockClients.map((client) => (
-                    <div key={client.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-900">{client.name}</h3>
-                        <p className="text-gray-600">{client.address}</p>
-                        <div className="flex items-center space-x-4 mt-2">
-                          <Badge variant="outline">{client.frequency}</Badge>
-                          <span className="text-sm text-gray-500">Rate: {formatCurrency(client.rate)}</span>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-medium text-gray-900">Next: {formatDate(client.nextClean)}</p>
-                        <div className="flex space-x-2 mt-2">
-                          <Button size="sm" variant="outline">Edit</Button>
-                          <Button size="sm">Schedule</Button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+          <TabsContent value="clients">
+            <ClientsTab />
           </TabsContent>
 
           {/* Estimates Tab */}
