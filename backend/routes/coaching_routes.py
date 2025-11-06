@@ -109,7 +109,7 @@ async def update_coaching_website(
         raise HTTPException(status_code=404, detail="Coaching website not found")
     
     update_data = website_data.dict()
-    update_data["updated_at"] = CoachingWebsite().updated_at
+    update_data["updated_at"] = datetime.utcnow()
     
     await db.coaching_websites.update_one(
         {"id": website_id, "user_id": user_id},
