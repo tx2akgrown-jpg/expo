@@ -3,6 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Textarea } from './ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 import { 
   Plus,
@@ -12,13 +15,22 @@ import {
   CreditCard,
   AlertTriangle,
   CheckCircle2,
-  Clock
+  Clock,
+  X
 } from 'lucide-react';
-import { mockInvoices } from '../mock';
+import { mockInvoices, mockClients } from '../mock';
 
 const InvoicesTab = () => {
-  const [invoices] = useState(mockInvoices);
+  const [invoices, setInvoices] = useState(mockInvoices);
   const [isNewInvoiceOpen, setIsNewInvoiceOpen] = useState(false);
+  const [newInvoice, setNewInvoice] = useState({
+    client_name: '',
+    amount: '',
+    due_date: '',
+    services: [],
+    payment_method: 'manual'
+  });
+  const [serviceInput, setServiceInput] = useState('');
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('en-US', {
