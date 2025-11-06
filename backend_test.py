@@ -42,9 +42,11 @@ class AuthenticationTester:
     def __init__(self):
         self.access_token = None
         self.user_data = None
+        # Use timestamp to ensure unique email for each test run
+        timestamp = int(time.time())
         self.test_user = {
             "name": "Sarah Johnson",
-            "email": "sarah.johnson@cleaningpro.com",
+            "email": f"sarah.johnson.{timestamp}@cleaningpro.com",
             "password": "SecurePass123!",
             "business_name": "Johnson's Cleaning Services"
         }
