@@ -56,7 +56,7 @@ async def update_client(
         raise HTTPException(status_code=404, detail="Client not found")
     
     update_data = client_data.dict()
-    update_data["updated_at"] = Client().updated_at
+    update_data["updated_at"] = datetime.utcnow()
     
     await db.clients.update_one(
         {"id": client_id, "user_id": user_id},
