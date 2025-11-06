@@ -145,7 +145,9 @@ class Estimate(BaseDocument):
     client_name: str
     address: str
     services: List[str]
-    estimated_hours: float
+    rate_type: RateType = RateType.HOURLY  # How to price: hourly or sq_ft
+    estimated_hours: float  # For hourly: hours needed, For sq_ft: square footage
+    rate: float  # Hourly rate or price per sq ft
     estimated_cost: float
     status: EstimateStatus = EstimateStatus.PENDING
     valid_until: datetime
@@ -154,7 +156,9 @@ class EstimateCreate(BaseModel):
     client_name: str
     address: str
     services: List[str]
+    rate_type: RateType = RateType.HOURLY
     estimated_hours: float
+    rate: float
     estimated_cost: float
     valid_until: datetime
 
