@@ -114,6 +114,10 @@ class ClientQuestionCreate(BaseModel):
     note: Optional[str] = ""
 
 # Client Models
+class RateType(str, Enum):
+    HOURLY = "hourly"
+    SQ_FT = "sq_ft"
+
 class Client(BaseDocument):
     user_id: str
     name: str
@@ -121,6 +125,7 @@ class Client(BaseDocument):
     phone: Optional[str] = None
     address: str
     frequency: str  # Weekly, Bi-weekly, Monthly
+    rate_type: RateType = RateType.HOURLY  # How to charge: hourly or sq_ft
     rate: float
     next_clean: Optional[datetime] = None
 
@@ -130,6 +135,7 @@ class ClientCreate(BaseModel):
     phone: Optional[str] = None
     address: str
     frequency: str
+    rate_type: RateType = RateType.HOURLY
     rate: float
     next_clean: Optional[datetime] = None
 
