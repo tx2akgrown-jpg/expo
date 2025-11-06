@@ -124,4 +124,93 @@ export const coachingAPI = {
   }
 };
 
+// Clients API
+export const clientsAPI = {
+  getClients: async () => {
+    const response = await apiClient.get('/clients');
+    return response.data;
+  },
+  
+  createClient: async (clientData) => {
+    const response = await apiClient.post('/clients', clientData);
+    return response.data;
+  },
+  
+  getClient: async (clientId) => {
+    const response = await apiClient.get(`/clients/${clientId}`);
+    return response.data;
+  },
+  
+  updateClient: async (clientId, clientData) => {
+    const response = await apiClient.put(`/clients/${clientId}`, clientData);
+    return response.data;
+  },
+  
+  deleteClient: async (clientId) => {
+    const response = await apiClient.delete(`/clients/${clientId}`);
+    return response.data;
+  }
+};
+
+// Estimates API
+export const estimatesAPI = {
+  getEstimates: async () => {
+    const response = await apiClient.get('/estimates');
+    return response.data;
+  },
+  
+  createEstimate: async (estimateData) => {
+    const response = await apiClient.post('/estimates', estimateData);
+    return response.data;
+  },
+  
+  getEstimate: async (estimateId) => {
+    const response = await apiClient.get(`/estimates/${estimateId}`);
+    return response.data;
+  },
+  
+  updateEstimate: async (estimateId, estimateData) => {
+    const response = await apiClient.put(`/estimates/${estimateId}`, estimateData);
+    return response.data;
+  },
+  
+  deleteEstimate: async (estimateId) => {
+    const response = await apiClient.delete(`/estimates/${estimateId}`);
+    return response.data;
+  }
+};
+
+// Tips (Client Gratuities) API
+export const tipsAPI = {
+  getTips: async () => {
+    const response = await apiClient.get('/tips');
+    return response.data;
+  },
+  
+  createTip: async (tipData) => {
+    const response = await apiClient.post('/tips', tipData);
+    return response.data;
+  },
+  
+  getTip: async (tipId) => {
+    const response = await apiClient.get(`/tips/${tipId}`);
+    return response.data;
+  },
+  
+  updateTip: async (tipId, tipData) => {
+    const response = await apiClient.put(`/tips/${tipId}`, tipData);
+    return response.data;
+  },
+  
+  deleteTip: async (tipId) => {
+    const response = await apiClient.delete(`/tips/${tipId}`);
+    return response.data;
+  },
+  
+  getTipStats: async () => {
+    const response = await apiClient.get('/tips/stats/summary');
+    return response.data;
+  }
+};
+
 export default apiClient;
