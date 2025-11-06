@@ -23,6 +23,7 @@ import ScheduleTab from './ScheduleTab';
 import EmployeesTab from './EmployeesTab';
 import TipsTab from './TipsTab';
 import CoachingTab from './CoachingTab';
+import ClientsTab from './ClientsTab';
 
 const Dashboard = ({ onUpgrade, onSignOut }) => {
   const [activeTab, setActiveTab] = useState('overview');
