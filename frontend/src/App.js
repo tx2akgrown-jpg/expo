@@ -4,6 +4,7 @@ import LandingPage from './components/LandingPage';
 import AuthForm from './components/AuthForm';
 import Dashboard from './components/Dashboard';
 import { Toaster } from './components/ui/toaster';
+import { AuthProvider, useAuth } from './context/AuthContext';
 
 function App() {
   const [currentView, setCurrentView] = useState('landing'); // 'landing', 'auth', 'dashboard'
