@@ -330,6 +330,576 @@ class AuthenticationTester:
             print_error(f"Test failed: {str(e)}")
             return False
 
+class CRUDTester:
+    def __init__(self, access_token):
+        self.access_token = access_token
+        self.headers = {"Authorization": f"Bearer {access_token}"}
+        self.created_entities = {}  # Store created entity IDs for cleanup
+    
+    def test_coaching_tips_crud(self):
+        """Test Coaching Tips CRUD operations"""
+        print_test_header("Coaching Tips CRUD")
+        
+        # Test data
+        tip_data = {
+            "title": "Effective Pricing Strategy for Deep Cleaning",
+            "category": "pricing",
+            "type": "strategy",
+            "content": "When pricing deep cleaning services, consider square footage, level of dirt, and time since last deep clean. Add 50-75% to regular cleaning rates."
+        }
+        
+        updated_tip_data = {
+            "title": "Advanced Pricing Strategy for Deep Cleaning",
+            "category": "pricing", 
+            "type": "strategy",
+            "content": "Updated: When pricing deep cleaning services, factor in square footage, dirt level, time since last clean, and special requirements. Add 60-80% to regular rates."
+        }
+        
+        try:
+            # CREATE - POST /api/coaching/tips
+            print_info("Testing CREATE coaching tip...")
+            url = f"{BASE_URL}/coaching/tips"
+            response = requests.post(url, json=tip_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"CREATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            created_tip = response.json()
+            tip_id = created_tip["id"]
+            self.created_entities["coaching_tip"] = tip_id
+            print_success(f"Created coaching tip with ID: {tip_id}")
+            
+            # READ ALL - GET /api/coaching/tips
+            print_info("Testing READ ALL coaching tips...")
+            response = requests.get(url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"READ ALL failed: {response.status_code} - {response.text}")
+                return False
+            
+            tips = response.json()
+            if not isinstance(tips, list) or len(tips) == 0:
+                print_error("Expected non-empty list of tips")
+                return False
+            
+            # Verify our created tip is in the list
+            found_tip = next((tip for tip in tips if tip["id"] == tip_id), None)
+            if not found_tip:
+                print_error("Created tip not found in list")
+                return False
+            
+            print_success(f"Found {len(tips)} coaching tips, including our created tip")
+            
+            # UPDATE - PUT /api/coaching/tips/{tip_id}
+            print_info("Testing UPDATE coaching tip...")
+            update_url = f"{url}/{tip_id}"
+            response = requests.put(update_url, json=updated_tip_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"UPDATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            updated_tip = response.json()
+            if updated_tip["title"] != updated_tip_data["title"]:
+                print_error("Update did not modify the title correctly")
+                return False
+            
+            print_success("Successfully updated coaching tip")
+            
+            # DELETE - DELETE /api/coaching/tips/{tip_id}
+            print_info("Testing DELETE coaching tip...")
+            response = requests.delete(update_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"DELETE failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Successfully deleted coaching tip")
+            
+            # Verify deletion - GET /api/coaching/tips should not contain deleted tip
+            print_info("Verifying deletion...")
+            response = requests.get(url, headers=self.headers, timeout=30)
+            if response.status_code == 200:
+                tips = response.json()
+                found_tip = next((tip for tip in tips if tip["id"] == tip_id), None)
+                if found_tip:
+                    print_error("Deleted tip still found in list")
+                    return False
+                print_success("Deletion verified - tip no longer in list")
+            
+            print_success("Coaching Tips CRUD test PASSED")
+            return True
+            
+        except Exception as e:
+            print_error(f"Coaching Tips CRUD test failed: {str(e)}")
+            return False
+    
+    def test_coaching_websites_crud(self):
+        """Test Coaching Websites CRUD operations"""
+        print_test_header("Coaching Websites CRUD")
+        
+        website_data = {
+            "name": "CleaningBiz Estimator Pro",
+            "url": "https://cleaningbiz-estimator.com",
+            "description": "Professional cleaning estimation tool with square footage calculator and service pricing guides",
+            "category": "estimation"
+        }
+        
+        updated_website_data = {
+            "name": "CleaningBiz Estimator Pro Plus",
+            "url": "https://cleaningbiz-estimator-pro.com",
+            "description": "Advanced professional cleaning estimation tool with AI-powered pricing and client management features",
+            "category": "estimation"
+        }
+        
+        try:
+            url = f"{BASE_URL}/coaching/websites"
+            
+            # CREATE
+            print_info("Testing CREATE coaching website...")
+            response = requests.post(url, json=website_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"CREATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            created_website = response.json()
+            website_id = created_website["id"]
+            self.created_entities["coaching_website"] = website_id
+            print_success(f"Created coaching website with ID: {website_id}")
+            
+            # READ ALL
+            print_info("Testing READ ALL coaching websites...")
+            response = requests.get(url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"READ ALL failed: {response.status_code} - {response.text}")
+                return False
+            
+            websites = response.json()
+            if not isinstance(websites, list):
+                print_error("Expected list of websites")
+                return False
+            
+            print_success(f"Found {len(websites)} coaching websites")
+            
+            # UPDATE
+            print_info("Testing UPDATE coaching website...")
+            update_url = f"{url}/{website_id}"
+            response = requests.put(update_url, json=updated_website_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"UPDATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Successfully updated coaching website")
+            
+            # DELETE
+            print_info("Testing DELETE coaching website...")
+            response = requests.delete(update_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"DELETE failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Coaching Websites CRUD test PASSED")
+            return True
+            
+        except Exception as e:
+            print_error(f"Coaching Websites CRUD test failed: {str(e)}")
+            return False
+    
+    def test_client_questions_crud(self):
+        """Test Client Questions CRUD operations"""
+        print_test_header("Client Questions CRUD")
+        
+        question_data = {
+            "question": "What is the total square footage of your home?",
+            "category": "Property Information",
+            "importance": "high",
+            "note": "Essential for accurate pricing - include all cleanable areas"
+        }
+        
+        updated_question_data = {
+            "question": "What is the total square footage of your home including all levels?",
+            "category": "Property Information",
+            "importance": "high", 
+            "note": "Critical for pricing - include basement, attic, and all cleanable spaces"
+        }
+        
+        try:
+            url = f"{BASE_URL}/coaching/questions"
+            
+            # CREATE
+            print_info("Testing CREATE client question...")
+            response = requests.post(url, json=question_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"CREATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            created_question = response.json()
+            question_id = created_question["id"]
+            self.created_entities["client_question"] = question_id
+            print_success(f"Created client question with ID: {question_id}")
+            
+            # READ ALL
+            print_info("Testing READ ALL client questions...")
+            response = requests.get(url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"READ ALL failed: {response.status_code} - {response.text}")
+                return False
+            
+            questions = response.json()
+            print_success(f"Found {len(questions)} client questions")
+            
+            # UPDATE
+            print_info("Testing UPDATE client question...")
+            update_url = f"{url}/{question_id}"
+            response = requests.put(update_url, json=updated_question_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"UPDATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Successfully updated client question")
+            
+            # DELETE
+            print_info("Testing DELETE client question...")
+            response = requests.delete(update_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"DELETE failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Client Questions CRUD test PASSED")
+            return True
+            
+        except Exception as e:
+            print_error(f"Client Questions CRUD test failed: {str(e)}")
+            return False
+    
+    def test_clients_crud(self):
+        """Test Clients Management CRUD operations"""
+        print_test_header("Clients Management CRUD")
+        
+        client_data = {
+            "name": "Jennifer Martinez",
+            "email": "jennifer.martinez@email.com",
+            "phone": "555-0123",
+            "address": "456 Oak Avenue, Springfield, IL 62701",
+            "frequency": "Bi-weekly",
+            "rate": 150.00
+        }
+        
+        updated_client_data = {
+            "name": "Jennifer Martinez-Smith",
+            "email": "jennifer.smith@email.com", 
+            "phone": "555-0124",
+            "address": "456 Oak Avenue, Springfield, IL 62701",
+            "frequency": "Weekly",
+            "rate": 175.00
+        }
+        
+        try:
+            url = f"{BASE_URL}/clients"
+            
+            # CREATE
+            print_info("Testing CREATE client...")
+            response = requests.post(url, json=client_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"CREATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            created_client = response.json()
+            client_id = created_client["id"]
+            self.created_entities["client"] = client_id
+            print_success(f"Created client with ID: {client_id}")
+            
+            # READ ALL
+            print_info("Testing READ ALL clients...")
+            response = requests.get(url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"READ ALL failed: {response.status_code} - {response.text}")
+                return False
+            
+            clients = response.json()
+            print_success(f"Found {len(clients)} clients")
+            
+            # READ SPECIFIC
+            print_info("Testing READ specific client...")
+            get_url = f"{url}/{client_id}"
+            response = requests.get(get_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"READ specific failed: {response.status_code} - {response.text}")
+                return False
+            
+            client = response.json()
+            if client["id"] != client_id:
+                print_error("Retrieved client ID doesn't match")
+                return False
+            
+            print_success("Successfully retrieved specific client")
+            
+            # UPDATE
+            print_info("Testing UPDATE client...")
+            response = requests.put(get_url, json=updated_client_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"UPDATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            updated_client = response.json()
+            if updated_client["name"] != updated_client_data["name"]:
+                print_error("Update did not modify the name correctly")
+                return False
+            
+            print_success("Successfully updated client")
+            
+            # DELETE
+            print_info("Testing DELETE client...")
+            response = requests.delete(get_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"DELETE failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Clients Management CRUD test PASSED")
+            return True
+            
+        except Exception as e:
+            print_error(f"Clients Management CRUD test failed: {str(e)}")
+            return False
+    
+    def test_estimates_crud(self):
+        """Test Estimates CRUD operations"""
+        print_test_header("Estimates CRUD")
+        
+        estimate_data = {
+            "client_name": "Robert Thompson",
+            "address": "789 Pine Street, Chicago, IL 60601",
+            "services": ["Deep cleaning", "Kitchen deep clean", "Bathroom sanitization"],
+            "estimated_hours": 4.5,
+            "estimated_cost": 320.00,
+            "valid_until": "2025-12-31T23:59:59Z"
+        }
+        
+        updated_estimate_data = {
+            "client_name": "Robert Thompson",
+            "address": "789 Pine Street, Chicago, IL 60601",
+            "services": ["Deep cleaning", "Kitchen deep clean", "Bathroom sanitization", "Window cleaning"],
+            "estimated_hours": 5.0,
+            "estimated_cost": 375.00,
+            "valid_until": "2025-12-31T23:59:59Z"
+        }
+        
+        try:
+            url = f"{BASE_URL}/estimates"
+            
+            # CREATE
+            print_info("Testing CREATE estimate...")
+            response = requests.post(url, json=estimate_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"CREATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            created_estimate = response.json()
+            estimate_id = created_estimate["id"]
+            self.created_entities["estimate"] = estimate_id
+            print_success(f"Created estimate with ID: {estimate_id}")
+            
+            # READ ALL
+            print_info("Testing READ ALL estimates...")
+            response = requests.get(url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"READ ALL failed: {response.status_code} - {response.text}")
+                return False
+            
+            estimates = response.json()
+            print_success(f"Found {len(estimates)} estimates")
+            
+            # READ SPECIFIC
+            print_info("Testing READ specific estimate...")
+            get_url = f"{url}/{estimate_id}"
+            response = requests.get(get_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"READ specific failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Successfully retrieved specific estimate")
+            
+            # UPDATE
+            print_info("Testing UPDATE estimate...")
+            response = requests.put(get_url, json=updated_estimate_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"UPDATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            updated_estimate = response.json()
+            if updated_estimate["estimated_cost"] != updated_estimate_data["estimated_cost"]:
+                print_error("Update did not modify the cost correctly")
+                return False
+            
+            print_success("Successfully updated estimate")
+            
+            # DELETE
+            print_info("Testing DELETE estimate...")
+            response = requests.delete(get_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"DELETE failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Estimates CRUD test PASSED")
+            return True
+            
+        except Exception as e:
+            print_error(f"Estimates CRUD test failed: {str(e)}")
+            return False
+    
+    def test_tips_crud(self):
+        """Test Tips/Gratuities CRUD operations"""
+        print_test_header("Tips/Gratuities CRUD")
+        
+        tip_data = {
+            "client_name": "Anderson Family",
+            "employee_name": "Maria Rodriguez",
+            "amount": 35.00,
+            "note": "Excellent work on holiday deep clean"
+        }
+        
+        updated_tip_data = {
+            "client_name": "Anderson Family",
+            "employee_name": "Maria Rodriguez",
+            "amount": 40.00,
+            "note": "Exceptional work on holiday deep clean - went above and beyond"
+        }
+        
+        try:
+            url = f"{BASE_URL}/tips"
+            
+            # CREATE
+            print_info("Testing CREATE tip record...")
+            response = requests.post(url, json=tip_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"CREATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            created_tip = response.json()
+            tip_id = created_tip["id"]
+            self.created_entities["tip"] = tip_id
+            print_success(f"Created tip record with ID: {tip_id}")
+            
+            # READ ALL
+            print_info("Testing READ ALL tips...")
+            response = requests.get(url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"READ ALL failed: {response.status_code} - {response.text}")
+                return False
+            
+            tips = response.json()
+            print_success(f"Found {len(tips)} tip records")
+            
+            # READ SPECIFIC (using the individual tip endpoint)
+            print_info("Testing READ specific tip...")
+            get_url = f"{url}/{tip_id}"
+            response = requests.get(get_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"READ specific failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Successfully retrieved specific tip")
+            
+            # TEST STATS ENDPOINT
+            print_info("Testing GET tip statistics...")
+            stats_url = f"{url}/stats/summary"
+            response = requests.get(stats_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"STATS failed: {response.status_code} - {response.text}")
+                return False
+            
+            stats = response.json()
+            required_stats = ["total_tips", "total_amount", "average_tip", "top_employee"]
+            missing_stats = [stat for stat in required_stats if stat not in stats]
+            
+            if missing_stats:
+                print_error(f"Missing stats fields: {missing_stats}")
+                return False
+            
+            print_success(f"Statistics: {stats['total_tips']} tips, ${stats['total_amount']:.2f} total")
+            
+            # UPDATE
+            print_info("Testing UPDATE tip...")
+            response = requests.put(get_url, json=updated_tip_data, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"UPDATE failed: {response.status_code} - {response.text}")
+                return False
+            
+            updated_tip = response.json()
+            if updated_tip["amount"] != updated_tip_data["amount"]:
+                print_error("Update did not modify the amount correctly")
+                return False
+            
+            print_success("Successfully updated tip")
+            
+            # DELETE
+            print_info("Testing DELETE tip...")
+            response = requests.delete(get_url, headers=self.headers, timeout=30)
+            
+            if response.status_code != 200:
+                print_error(f"DELETE failed: {response.status_code} - {response.text}")
+                return False
+            
+            print_success("Tips/Gratuities CRUD test PASSED")
+            return True
+            
+        except Exception as e:
+            print_error(f"Tips/Gratuities CRUD test failed: {str(e)}")
+            return False
+    
+    def test_authentication_required(self):
+        """Test that all endpoints require authentication"""
+        print_test_header("Authentication Required Test")
+        
+        endpoints = [
+            f"{BASE_URL}/coaching/tips",
+            f"{BASE_URL}/coaching/websites", 
+            f"{BASE_URL}/coaching/questions",
+            f"{BASE_URL}/clients",
+            f"{BASE_URL}/estimates",
+            f"{BASE_URL}/tips"
+        ]
+        
+        try:
+            for endpoint in endpoints:
+                print_info(f"Testing auth requirement for {endpoint}")
+                response = requests.get(endpoint, timeout=30)
+                
+                if response.status_code != 401:
+                    print_error(f"Expected 401 for {endpoint}, got {response.status_code}")
+                    return False
+            
+            print_success("All endpoints correctly require authentication")
+            return True
+            
+        except Exception as e:
+            print_error(f"Authentication test failed: {str(e)}")
+            return False
+
 def main():
     """Run all authentication tests"""
     print(f"{Colors.BOLD}🧪 Cleaning Hustle Coach - Backend Authentication Testing{Colors.ENDC}")
