@@ -43,6 +43,107 @@ export const mockCoachingTips = [
     content: 'Step-by-step guide to hiring and managing cleaning staff.',
     duration: '12 min read',
     isPremium: true
+  },
+  {
+    id: 5,
+    title: '🧹 Team & Operations Guide',
+    category: 'Team Management',
+    content: `Running a team smoothly means paying fairly, planning smart routes, and keeping track of every mile and dollar. Use this guide to stay organized and professional as you grow.
+
+💵 Hiring & Pay Options
+
+🕒 Option 1: Hourly Pay (Paid Weekly)
+How it works: Employees clock in and out for each shift and are paid for total hours worked.
+
+Typical setup:
+• Pay rate: $16–$20/hr
+• Pay period: Mon–Sun
+• Payday: Every Friday
+• Paid training: $15/hr
+• Overtime: 1.5× after 40 hours
+
+Example: 35 hours × $18/hr = 💰 $630 gross pay
+
+Pros:
+✅ Easy to calculate
+✅ Great for new hires
+✅ Encourages careful work
+
+Cons:
+⚠️ Less incentive for speed
+⚠️ You pay for slow time or travel
+
+🧾 Option 2: Pay Per Job (Paid Weekly)
+How it works: Each job pays a flat amount based on size or difficulty. Total pay adds up weekly.
+
+Sample rates:
+• 1-bedroom: $60
+• 2-bedroom: $80
+• 3-bedroom: $100
+• Deep clean/move-out: $150–$200
+
+Example: (3 × $60) + (2 × $100) + (1 × $150) = 💰 $530 total
+
+Pros:
+✅ Motivates efficiency
+✅ Easy to plan labor cost
+✅ Rewards faster workers
+
+Cons:
+⚠️ Harder to track hourly value
+⚠️ Needs strong quality control
+
+⚖️ Hybrid Pay System
+Start new cleaners on hourly pay, then switch them to per-job pay once they meet quality standards.
+Add small bonuses for:
+• ⭐ 5-star reviews
+• ✅ No call-backs in a week
+• ⏰ Completing all jobs on time
+
+🚗 Route Planning & Job Organization
+
+🗓️ 1. Group Jobs by Area
+Plan your week by zip code or neighborhood to avoid backtracking.
+Example:
+• Monday – North side
+• Tuesday – Downtown
+• Wednesday – South side
+
+💡 Use Google Maps, Route4Me, or Circuit to plan routes in the best order.
+
+🕕 2. Use Time Windows
+Give cleaners time windows (like 9–11 AM or 1–3 PM) instead of exact times. This helps keep the day flexible if one job runs long.
+
+⛽ 3. Track Mileage
+Keep a record for each vehicle or cleaner:
+• Apps: MileIQ, TripLog, or Everlance
+• Or simple notebook log
+
+💡 Save logs for tax deductions or reimbursements.
+
+💲 4. Record Tolls & Parking
+Keep every toll or parking receipt (or snap a photo). Add a "Travel Cost" line to your expense sheet or app. You can also charge clients a small travel fee ($5–$10) for jobs outside your main area.
+
+📍 5. GPS Check-Ins
+Use a shared Google Form or app check-in system to confirm:
+• Arrival & departure times
+• Routes taken
+• Real-time progress
+
+This helps track efficiency and prevents mix-ups.
+
+🔁 6. Weekly Route Review
+Every Friday, review:
+• Total miles driven
+• Any wasted travel
+• Missed receipts or tolls
+
+📊 Goal: Reduce weekly drive time while keeping the same number of jobs.
+
+🧭 Final Tip
+Your time and fuel are part of your profit. The more organized your pay system and routes are, the more jobs you can complete each week — without adding stress or overtime.`,
+    duration: '15 min read',
+    isPremium: false
   }
 ];
 
