@@ -188,7 +188,7 @@ If you drive 1,000 miles/month for business:
 
 Save all logs for tax season!`,
     duration: '5 min read',
-    isPremium: false
+    isPremium: true
   },
   {
     id: 6,
