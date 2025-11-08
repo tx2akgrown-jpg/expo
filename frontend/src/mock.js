@@ -242,6 +242,7 @@ Benefits:
     id: 7,
     title: '🔁 Weekly Operations Review',
     category: 'Operations',
+    preview: 'A simple 10-minute Friday review that can save you hours of wasted drive time. Complete checklist for tracking efficiency and profitability.',
     content: `Every Friday (or end of week), spend 10 minutes reviewing:
 
 📊 What to Review:
