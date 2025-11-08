@@ -14,135 +14,279 @@ export const mockUser = {
 export const mockCoachingTips = [
   {
     id: 1,
-    title: 'Setting Your Cleaning Rates',
-    category: 'Pricing Strategy',
-    content: 'Learn how to price your services competitively while ensuring profitability.',
-    duration: '5 min read',
+    title: '🕒 Hourly Pay System for Cleaning Teams',
+    category: 'Team Management',
+    content: `How it works: Employees clock in and out for each shift and are paid for total hours worked.
+
+Typical setup:
+• Pay rate: $16–$20/hr (based on experience and speed)
+• Pay period: Monday–Sunday
+• Payday: Every Friday
+• Paid training: $15/hr until fully trained
+• Overtime: 1.5× after 40 hours
+
+Example:
+If an employee works 35 hours at $18/hr:
+💰 35 × $18 = $630 gross pay
+
+Pros:
+✅ Easy to track and calculate
+✅ Best for new or training cleaners
+✅ Encourages attention to detail and quality
+✅ Fully compliant for W-2 employees
+
+Cons:
+⚠️ May reduce motivation for efficiency
+⚠️ You pay for slower pace or travel time
+⚠️ Requires time tracking system`,
+    duration: '4 min read',
     isPremium: false
   },
   {
     id: 2,
-    title: 'Client Retention Strategies',
-    category: 'Business Growth',
-    content: 'Discover proven methods to keep clients coming back and build long-term relationships.',
-    duration: '8 min read',
-    isPremium: true
+    title: '🧾 Pay Per Job System',
+    category: 'Team Management',
+    content: `How it works: Each job has a flat pay rate based on size or service type. The cleaner earns a set amount per job and gets paid weekly.
+
+Typical setup:
+• 1-bedroom home: $60
+• 2-bedroom home: $80
+• 3-bedroom home: $100
+• Deep clean or move-out: $150–$200
+• Payday: Every Friday
+
+Example:
+If a cleaner finishes 6 jobs this week—3 small homes ($60), 2 large homes ($100), and 1 deep clean ($150):
+💰 (3 × $60) + (2 × $100) + (1 × $150) = $530 total
+
+Pros:
+✅ Motivates speed and consistency
+✅ Easier to plan labor costs per job
+✅ Simple for experienced cleaners
+✅ Can earn more for fast, quality work
+
+Cons:
+⚠️ Beginners might rush and miss details
+⚠️ Harder to track hourly equivalent
+⚠️ Requires strong quality control
+⚠️ May be considered contractor pay—check local laws`,
+    duration: '4 min read',
+    isPremium: false
   },
   {
     id: 3,
-    title: 'Efficient Route Planning',
-    category: 'Operations',
-    content: 'Optimize your daily routes to save time and fuel costs.',
-    duration: '6 min read',
+    title: '⚖️ Hybrid Pay System & Bonus Structure',
+    category: 'Team Management',
+    content: `Use a Hybrid System for Best Results:
+
+Start new hires on hourly pay during training, then switch them to pay-per-job once they consistently meet your quality standards.
+
+This gives you:
+• Control during training phase
+• Quality assurance before switching
+• Motivation for experienced cleaners
+• Flexibility based on employee performance
+
+💡 Bonus Ideas:
+Offer small bonuses to incentivize excellence:
+
+⭐ 5-star customer reviews
+Reward: $10–$25 per 5-star review
+
+✅ No call-backs in a week
+Reward: $50 weekly bonus
+
+⏰ Finishing all jobs on time
+Reward: $25–$50 weekly bonus
+
+🎯 Perfect attendance
+Reward: $100 monthly bonus
+
+These bonuses encourage quality, speed, and reliability while keeping your team motivated and your customers happy.`,
+    duration: '3 min read',
     isPremium: false
   },
   {
     id: 4,
-    title: 'Scaling Your Team',
-    category: 'Team Management',
-    content: 'Step-by-step guide to hiring and managing cleaning staff.',
-    duration: '12 min read',
-    isPremium: true
+    title: '🗺️ Route Planning by Area',
+    category: 'Operations',
+    content: `Plan your week by zip code or neighborhood to avoid backtracking and save time and fuel.
+
+Weekly Planning Example:
+• Monday – North side (Zip: 75001-75010)
+• Tuesday – Downtown (Zip: 75201-75210)
+• Wednesday – South side (Zip: 75211-75220)
+• Thursday – East side (Zip: 75221-75230)
+• Friday – West side (Zip: 75231-75240)
+
+🛠️ Tools to Use:
+• Google Maps - Free route optimization
+• Route4Me - Advanced multi-stop planning
+• Circuit - Simple route planner for small teams
+• MapQuest - Alternative route mapping
+
+💡 Pro Tips:
+✓ Schedule all jobs in one area on the same day
+✓ Start with the farthest job and work your way back
+✓ Build buffer time between jobs (15-30 minutes)
+✓ Keep a "flexible" job you can move if needed
+
+📊 Track Your Results:
+• Miles driven per day
+• Time spent driving vs cleaning
+• Fuel costs per route
+• Jobs completed per day
+
+Goal: Reduce weekly drive time by 20-30% while keeping the same number of jobs.`,
+    duration: '5 min read',
+    isPremium: false
   },
   {
     id: 5,
-    title: '🧹 Team & Operations Guide',
-    category: 'Team Management',
-    content: `Running a team smoothly means paying fairly, planning smart routes, and keeping track of every mile and dollar. Use this guide to stay organized and professional as you grow.
+    title: '⛽ Mileage & Expense Tracking',
+    category: 'Operations',
+    content: `Keep detailed records for tax deductions and accurate cost analysis.
 
-💵 Hiring & Pay Options
+📱 Mileage Tracking Apps:
+• MileIQ - Automatic tracking with swipe classification
+• TripLog - Detailed reports and IRS-compliant logs
+• Everlance - Tracks mileage + expenses
+• Simple notebook - Manual log (backup method)
 
-🕒 Option 1: Hourly Pay (Paid Weekly)
-How it works: Employees clock in and out for each shift and are paid for total hours worked.
+📝 What to Track:
+For each trip, record:
+• Date
+• Starting odometer reading
+• Ending odometer reading
+• Total miles
+• Purpose (client name/location)
 
-Typical setup:
-• Pay rate: $16–$20/hr
-• Pay period: Mon–Sun
-• Payday: Every Friday
-• Paid training: $15/hr
-• Overtime: 1.5× after 40 hours
+Example Log Entry:
+11/07 | Start: 52,320 | End: 52,398 | 78 miles | Johnson Family
 
-Example: 35 hours × $18/hr = 💰 $630 gross pay
+💲 Track Tolls & Parking:
+• Keep every toll receipt
+• Snap photos of parking tickets
+• Log amounts in expense tracker
+• Add "Travel Cost" line to your books
 
-Pros:
-✅ Easy to calculate
-✅ Great for new hires
-✅ Encourages careful work
+💰 Client Travel Fees:
+Consider charging clients outside your main service area:
+• $5-$10 for 10-20 miles outside zone
+• $15-$25 for 20+ miles
+• Communicate this upfront in estimates
 
-Cons:
-⚠️ Less incentive for speed
-⚠️ You pay for slow time or travel
+💡 Tax Benefits:
+IRS standard mileage rate (2024): $0.67 per mile
+If you drive 1,000 miles/month for business:
+💰 $670 deduction per month = $8,040/year
 
-🧾 Option 2: Pay Per Job (Paid Weekly)
-How it works: Each job pays a flat amount based on size or difficulty. Total pay adds up weekly.
+Save all logs for tax season!`,
+    duration: '5 min read',
+    isPremium: false
+  },
+  {
+    id: 6,
+    title: '📍 GPS Check-Ins & Time Windows',
+    category: 'Operations',
+    content: `Use Time Windows Instead of Exact Times:
 
-Sample rates:
-• 1-bedroom: $60
-• 2-bedroom: $80
-• 3-bedroom: $100
-• Deep clean/move-out: $150–$200
+Give cleaners flexible time windows (like 9–11 AM or 1–3 PM) instead of exact appointment times.
 
-Example: (3 × $60) + (2 × $100) + (1 × $150) = 💰 $530 total
+Benefits:
+✅ Keeps the day flexible if one job runs long
+✅ Reduces stress on your team
+✅ Prevents rushing between jobs
+✅ Allows for traffic delays
+✅ Better customer communication
 
-Pros:
-✅ Motivates efficiency
-✅ Easy to plan labor cost
-✅ Rewards faster workers
+Example Schedule:
+• Job 1: 9:00–11:00 AM (2-bedroom)
+• Job 2: 11:30 AM–1:30 PM (3-bedroom)
+• Job 3: 2:00–4:00 PM (1-bedroom)
 
-Cons:
-⚠️ Harder to track hourly value
-⚠️ Needs strong quality control
+📍 GPS Check-In System:
 
-⚖️ Hybrid Pay System
-Start new cleaners on hourly pay, then switch them to per-job pay once they meet quality standards.
-Add small bonuses for:
-• ⭐ 5-star reviews
-• ✅ No call-backs in a week
-• ⏰ Completing all jobs on time
-
-🚗 Route Planning & Job Organization
-
-🗓️ 1. Group Jobs by Area
-Plan your week by zip code or neighborhood to avoid backtracking.
-Example:
-• Monday – North side
-• Tuesday – Downtown
-• Wednesday – South side
-
-💡 Use Google Maps, Route4Me, or Circuit to plan routes in the best order.
-
-🕕 2. Use Time Windows
-Give cleaners time windows (like 9–11 AM or 1–3 PM) instead of exact times. This helps keep the day flexible if one job runs long.
-
-⛽ 3. Track Mileage
-Keep a record for each vehicle or cleaner:
-• Apps: MileIQ, TripLog, or Everlance
-• Or simple notebook log
-
-💡 Save logs for tax deductions or reimbursements.
-
-💲 4. Record Tolls & Parking
-Keep every toll or parking receipt (or snap a photo). Add a "Travel Cost" line to your expense sheet or app. You can also charge clients a small travel fee ($5–$10) for jobs outside your main area.
-
-📍 5. GPS Check-Ins
-Use a shared Google Form or app check-in system to confirm:
-• Arrival & departure times
+Use a shared system to confirm:
+• Arrival time at job site
+• Departure time from job site
 • Routes taken
-• Real-time progress
+• Real-time progress updates
 
-This helps track efficiency and prevents mix-ups.
+🛠️ Tools to Use:
+• Google Forms - Simple free check-in
+• When I Work - Employee scheduling + GPS
+• Timeero - GPS time tracking
+• Connecteam - All-in-one team management
 
-🔁 6. Weekly Route Review
-Every Friday, review:
-• Total miles driven
-• Any wasted travel
-• Missed receipts or tolls
+Check-In Format Example:
+"Arrived at [Client Name] - [Address] - [Time]"
+"Completed [Client Name] - [Time] - [Notes]"
 
-📊 Goal: Reduce weekly drive time while keeping the same number of jobs.
+Benefits:
+✓ Track efficiency and accountability
+✓ Prevent mix-ups or missed jobs
+✓ Provide proof of service if disputed
+✓ Monitor employee locations for safety
+✓ Identify route inefficiencies`,
+    duration: '4 min read',
+    isPremium: false
+  },
+  {
+    id: 7,
+    title: '🔁 Weekly Operations Review',
+    category: 'Operations',
+    content: `Every Friday (or end of week), spend 10 minutes reviewing:
 
-🧭 Final Tip
+📊 What to Review:
+
+1️⃣ Mileage Analysis
+• Total miles driven this week
+• Average miles per job
+• Any wasted travel or backtracking
+• Routes that could be optimized
+
+2️⃣ Time Tracking
+• Average time per job type
+• Jobs that took longer than expected
+• Cleaner efficiency trends
+• Buffer time adequacy
+
+3️⃣ Expenses
+• Total fuel costs
+• Missed toll or parking receipts
+• Supply costs vs budget
+• Unexpected expenses
+
+4️⃣ Revenue & Profitability
+• Total jobs completed
+• Revenue per day
+• Labor costs vs revenue
+• Profit margin this week
+
+5️⃣ Quality Control
+• Customer feedback/reviews
+• Any call-backs or complaints
+• Jobs that need follow-up
+• Employee performance notes
+
+📈 Set Weekly Goals:
+• Reduce drive time by X%
+• Complete X more jobs
+• Maintain 95%+ customer satisfaction
+• Zero missed receipts/logs
+
+💡 Quick Questions to Ask:
+• Did we waste any drive time this week?
+• Could any routes be combined?
+• Are there patterns in customer complaints?
+• Which cleaners are most efficient?
+• What can we improve next week?
+
+🎯 Goal: Reduce weekly drive time while keeping or increasing the number of jobs completed.
+
 Your time and fuel are part of your profit. The more organized your pay system and routes are, the more jobs you can complete each week — without adding stress or overtime.`,
-    duration: '15 min read',
+    duration: '5 min read',
     isPremium: false
   }
 ];
