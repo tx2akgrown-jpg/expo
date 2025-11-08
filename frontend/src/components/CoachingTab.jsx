@@ -440,21 +440,51 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
                   <CardTitle className="text-lg">{tip.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-600 mb-4">{tip.content}</p>
+                  <p className="text-gray-600 mb-4">{tip.preview || tip.content}</p>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-500">{tip.duration}</span>
                     <Button 
-                      size="sm" 
+                      size="sm"
+                      onClick={() => {
+                        if (tip.isPremium && !isPremiumUser) {
+                          // Handle upgrade flow
+                          return;
+                        }
+                        setSelectedTip(tip);
+                        setIsTipDialogOpen(true);
+                      }}
                       disabled={tip.isPremium && !isPremiumUser}
                       className={tip.isPremium && !isPremiumUser ? 'cursor-not-allowed' : ''}
                     >
-                      {tip.isPremium && !isPremiumUser ? 'Upgrade to Read' : 'Read Article'}
+                      {tip.isPremium && !isPremiumUser ? 'Upgrade for Full Access' : 'Read Article'}
                     </Button>
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
+
+          {/* Tip Detail Dialog */}
+          {selectedTip && (
+            <Dialog open={isTipDialogOpen} onOpenChange={setIsTipDialogOpen}>
+              <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">
+                <DialogHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge variant="secondary">{selectedTip.category}</Badge>
+                    <span className="text-sm text-gray-500">{selectedTip.duration}</span>
+                  </div>
+                  <DialogTitle className="text-2xl">{selectedTip.title}</DialogTitle>
+                </DialogHeader>
+                <div className="mt-4">
+                  <div className="prose prose-sm max-w-none">
+                    <pre className="whitespace-pre-wrap font-sans text-gray-700 leading-relaxed">
+                      {selectedTip.content}
+                    </pre>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
+          )}
         </TabsContent>
       </Tabs>
     </div>
