@@ -16,6 +16,7 @@ export const mockCoachingTips = [
     id: 1,
     title: '🕒 Hourly Pay System for Cleaning Teams',
     category: 'Team Management',
+    preview: 'How it works: Employees clock in and out for each shift and are paid for total hours worked. Learn about pay rates, overtime rules, and whether hourly pay is right for your team.',
     content: `How it works: Employees clock in and out for each shift and are paid for total hours worked.
 
 Typical setup:
