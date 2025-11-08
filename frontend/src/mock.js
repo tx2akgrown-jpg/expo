@@ -79,6 +79,7 @@ Cons:
     id: 3,
     title: '⚖️ Hybrid Pay System & Bonus Structure',
     category: 'Team Management',
+    preview: 'Discover the secret to motivating both new and experienced cleaners. Learn when to use hourly vs per-job pay, plus proven bonus structures.',
     content: `Use a Hybrid System for Best Results:
 
 Start new hires on hourly pay during training, then switch them to pay-per-job once they consistently meet your quality standards.
