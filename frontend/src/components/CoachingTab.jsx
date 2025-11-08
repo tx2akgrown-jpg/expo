@@ -27,6 +27,8 @@ import AddCoachingTip from './AddCoachingTip';
 const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
   const [activeCoachingTab, setActiveCoachingTab] = useState('overview');
   const [completedLessons, setCompletedLessons] = useState(['getting-started-1', 'pricing-1']);
+  const [selectedTip, setSelectedTip] = useState(null);
+  const [isTipDialogOpen, setIsTipDialogOpen] = useState(false);
 
   const coachingModules = [
     {
