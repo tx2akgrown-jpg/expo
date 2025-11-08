@@ -294,7 +294,7 @@ Benefits:
 
 Your time and fuel are part of your profit. The more organized your pay system and routes are, the more jobs you can complete each week — without adding stress or overtime.`,
     duration: '5 min read',
-    isPremium: false
+    isPremium: true
   }
 ];
 
