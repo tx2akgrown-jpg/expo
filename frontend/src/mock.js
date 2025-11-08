@@ -107,7 +107,7 @@ Reward: $100 monthly bonus
 
 These bonuses encourage quality, speed, and reliability while keeping your team motivated and your customers happy.`,
     duration: '3 min read',
-    isPremium: false
+    isPremium: true
   },
   {
     id: 4,
