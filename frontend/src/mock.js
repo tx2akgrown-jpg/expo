@@ -194,6 +194,7 @@ Save all logs for tax season!`,
     id: 6,
     title: '📍 GPS Check-Ins & Time Windows',
     category: 'Operations',
+    preview: 'Use time windows (9-11 AM) instead of exact times to reduce stress and increase flexibility. Learn GPS tracking systems for accountability.',
     content: `Use Time Windows Instead of Exact Times:
 
 Give cleaners flexible time windows (like 9–11 AM or 1–3 PM) instead of exact appointment times.
