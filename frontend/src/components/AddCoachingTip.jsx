@@ -82,7 +82,7 @@ const AddCoachingTip = () => {
       title: 'Reading House Construction for Pricing Clues',
       category: 'estimation',
       type: 'lesson',
-      content: 'Pay attention to construction details like slab vs pier and beam. I learned that pier and beam houses with low desirability have not been very well kept over time and that it will most likely be a little more work. This affects my pricing.',
+      content: 'Pay attention to construction details like slab vs pier and beam when pricing jobs. I learned that pier and beam houses with low desirability have not been very well kept over time and that it will most likely be a little more work. This affects my pricing.\n\n🏠 Key Details to Note:\n\n• Year Built - Older homes often need more work\n• Construction Type - Slab vs pier and beam affects accessibility and condition\n• House Style - Ranch, two-story, split-level each have different cleaning challenges\n• Desirability Rating - Lower desirability often means poorer maintenance\n\n💡 How I Use This Information:\n\nWhen I can\'t physically see a house before giving an estimate, I check the county appraisal website to find the year built and construction style. If it\'s an older pier and beam house with low desirability, I know it\'s likely been neglected and will require extra time and effort. I adjust my pricing accordingly - usually adding 10-20% to my base estimate.\n\nThis information helps me avoid underpricing difficult jobs and ensures I\'m compensated fairly for the actual work required.',
       createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
     },
     {
