@@ -27,8 +27,6 @@ import {
 } from 'lucide-react';
 
 const AddCoachingTip = ({ user }) => {
-  const isPlatinum = user?.subscription === 'platinum';
-  const visibleTipsCount = isPlatinum ? myTips.length : 3;
   const [isAddTipOpen, setIsAddTipOpen] = useState(false);
   const [myTips, setMyTips] = useState([
     {
