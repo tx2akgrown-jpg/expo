@@ -465,6 +465,24 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
             ))}
           </div>
 
+          {/* Upgrade Prompt for Community Tips */}
+          {mockUser.subscription !== 'platinum' && mockCoachingTips.length > 2 && (
+            <Card className="border-2 border-dashed border-purple-300 bg-purple-50">
+              <CardContent className="text-center py-8">
+                <Crown className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                  Unlock {mockCoachingTips.length - 2} More Community Tips
+                </h3>
+                <p className="text-gray-600 mb-4">
+                  Upgrade to Platinum for full access to all coaching content and community tips
+                </p>
+                <Button className="bg-purple-600 hover:bg-purple-700">
+                  Upgrade to Platinum
+                </Button>
+              </CardContent>
+            </Card>
+          )}
+
           {/* Tip Detail Dialog */}
           {selectedTip && (
             <Dialog open={isTipDialogOpen} onOpenChange={setIsTipDialogOpen}>
