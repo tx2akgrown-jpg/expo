@@ -111,7 +111,7 @@ These bonuses encourage quality, speed, and reliability while keeping your team 
   },
   {
     id: 4,
-    title: '🗺️ Route Planning by Area',
+    title: 'Route Planning by Area',
     category: 'Operations',
     preview: 'Plan your week by zip code to avoid backtracking and save 20-30% on drive time. Includes weekly planning template and best tools to use.',
     content: `Plan your week by zip code or neighborhood to avoid backtracking and save time and fuel.
