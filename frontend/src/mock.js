@@ -45,7 +45,7 @@ Cons:
   },
   {
     id: 2,
-    title: '🧾 Pay Per Job System',
+    title: 'Pay Per Job System',
     category: 'Team Management',
     preview: 'Each job pays a flat amount based on size or difficulty. Learn the exact rates to pay your team per job type, plus pros and cons of this system.',
     content: `How it works: Each job has a flat pay rate based on size or service type. The cleaner earns a set amount per job and gets paid weekly.
