@@ -147,7 +147,7 @@ Goal: Reduce weekly drive time by 20-30% while keeping the same number of jobs.`
   },
   {
     id: 5,
-    title: '⛽ Mileage & Expense Tracking',
+    title: 'Mileage & Expense Tracking',
     category: 'Operations',
     preview: 'Track mileage for maximum tax deductions ($0.67/mile = $8,040/year on 1,000 miles/month). Learn which apps to use and how to charge clients for travel.',
     content: `Keep detailed records for tax deductions and accurate cost analysis.
