@@ -420,7 +420,7 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
 
         {/* My Tips & Tools */}
         <TabsContent value="my-tips">
-          <AddCoachingTip />
+          <AddCoachingTip user={mockUser} />
         </TabsContent>
 
         {/* Community Tips */}
