@@ -426,7 +426,7 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
         {/* Community Tips */}
         <TabsContent value="community" className="space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
-            {mockCoachingTips.map((tip) => (
+            {mockCoachingTips.slice(0, mockUser.subscription === 'platinum' ? mockCoachingTips.length : 2).map((tip) => (
               <Card key={tip.id} className={`${tip.isPremium && !isPremiumUser ? 'opacity-75' : ''}`}>
                 <CardHeader>
                   <div className="flex items-center justify-between">
