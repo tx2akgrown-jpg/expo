@@ -737,7 +737,7 @@ const AddCoachingTip = ({ user }) => {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            {myTips.map((tip) => (
+            {myTips.slice(0, user?.subscription === 'platinum' ? myTips.length : 3).map((tip) => (
               <div key={tip.id} className="border border-gray-200 rounded-lg p-4">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center space-x-3">
@@ -766,6 +766,19 @@ const AddCoachingTip = ({ user }) => {
                 <p className="text-gray-700 leading-relaxed">{tip.content}</p>
               </div>
             ))}
+            {user?.subscription !== 'platinum' && myTips.length > 3 && (
+              <div className="border-2 border-dashed border-purple-300 rounded-lg p-6 text-center">
+                <div className="text-purple-600 font-semibold mb-2">
+                  Unlock {myTips.length - 3} More Articles
+                </div>
+                <p className="text-gray-600 mb-4">
+                  Upgrade to Platinum for full access to all coaching content
+                </p>
+                <Button className="bg-purple-600 hover:bg-purple-700">
+                  Upgrade to Platinum
+                </Button>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
