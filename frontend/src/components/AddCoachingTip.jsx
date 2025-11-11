@@ -34,7 +34,7 @@ const AddCoachingTip = () => {
       title: 'Why I Switched From Hourly to Fixed Rate Pricing',
       category: 'pricing',
       type: 'strategy',
-      content: 'When I first started cleaning, I charged by the hour. At the time, it made sense — it was simple, and I could easily track my time. But as I gained more experience, I realized hourly pricing isn\'t always the best option. Switching to fixed-rate pricing made a big difference. It allowed me to pay helpers and employees more consistently, and it gave my clients clear, upfront pricing with no surprises at the end of the job. Fixed rates also help you focus on efficiency and quality rather than watching the clock — making it a win for both sides.',
+      content: 'When I first started cleaning, I charged by the hour. At the time, it made sense - it was simple, and I could easily track my time. But as I gained more experience, I realized hourly pricing isn\'t always the best option. Switching to fixed-rate pricing made a big difference. It allowed me to pay helpers and employees more consistently, and it gave my clients clear, upfront pricing with no surprises at the end of the job. Fixed rates also help you focus on efficiency and quality rather than watching the clock - making it a win for both sides.',
       createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000)
     },
     {
