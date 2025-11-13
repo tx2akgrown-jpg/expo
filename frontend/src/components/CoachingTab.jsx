@@ -83,10 +83,10 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
         {
           id: 'pricing-2',
           title: 'Room-by-Room Pricing Strategy',
-          duration: '18 min',
-          type: 'video',
+          duration: '15 min read',
+          type: 'article',
           isPremium: true,
-          description: 'How I price different room types and add-on services'
+          description: 'Two proven approaches to pricing by room: the add-on method and the time-based method. Choose what works best for your business.'
         },
         {
           id: 'pricing-3',
