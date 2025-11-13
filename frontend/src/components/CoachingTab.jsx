@@ -49,11 +49,11 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
         },
         {
           id: 'getting-started-2', 
-          title: 'Insurance & Bonding Explained',
-          duration: '12 min',
-          type: 'video',
+          title: 'Getting Your Business Started',
+          duration: '15 min read',
+          type: 'article',
           isPremium: true,
-          description: 'Understand what insurance you need and how to get bonded'
+          description: 'Essential legal steps including DBA registration, insurance requirements, and bonding. Everything you need to operate legally and professionally.'
         },
         {
           id: 'getting-started-3',
