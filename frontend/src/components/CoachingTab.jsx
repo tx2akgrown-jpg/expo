@@ -82,11 +82,11 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
         },
         {
           id: 'pricing-2',
-          title: 'Room-by-Room Pricing Strategy',
-          duration: '15 min read',
+          title: 'Room-by-Room Cleaning Strategy',
+          duration: '12 min read',
           type: 'article',
           isPremium: true,
-          description: 'Two proven approaches to pricing by room: the add-on method and the time-based method. Choose what works best for your business.'
+          description: 'Learn the most efficient way to clean each room, whether working solo or with a team. Includes the wet/dry room approach and top-to-bottom cleaning method.'
         },
         {
           id: 'pricing-3',
