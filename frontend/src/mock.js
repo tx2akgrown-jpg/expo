@@ -391,6 +391,101 @@ Living Areas:
 The key to speed is consistency. The more you follow the same pattern, the faster and more automatic it becomes. You will stop forgetting spots and start finishing rooms in record time.`,
     duration: '12 min read',
     isPremium: true
+  },
+  {
+    id: 9,
+    title: 'Getting Your Business Started',
+    category: 'Business Setup',
+    preview: 'Essential legal steps to start your cleaning business right. Learn about DBA registration, insurance requirements, and bonding to operate legally and professionally.',
+    content: `Starting a cleaning business means more than just buying supplies and finding clients. You need to handle the legal side to protect yourself and operate professionally.
+
+Registering Your DBA (Doing Business As)
+
+A DBA is your business trade name - the name you use publicly instead of your personal name. If you are operating as Jane Smith Cleaning Services instead of just Jane Smith, you need to register that name.
+
+Key Considerations:
+
+Varying Requirements
+The process for registering a DBA differs by state, and in some cases, by county or city. What works in one location may not apply to another.
+
+State and Local Filing
+You may need to register your DBA with your state's Secretary of State, your local county clerk, or both. Check your specific location requirements.
+
+Public Notice
+Some states require you to publish a notice of your DBA in a local newspaper to inform the public. This is usually a one-time requirement but adds to your startup costs.
+
+No Legal Protection
+Registering a DBA is a public record and does not provide liability protection. It is not a substitute for forming a legal entity like an LLC or corporation. If you want personal liability protection, you need to form an LLC.
+
+Naming Rules
+Your chosen DBA name must still comply with state and local naming rules, which often prohibit deceptive or misleading phrases. You cannot use words like Corporation or Inc unless you are actually incorporated.
+
+Bank Accounts
+A DBA is often required to open a business bank account under the new name. Banks want to verify that you have the legal right to do business under that name.
+
+Insurance Requirements
+
+General Liability Insurance
+This covers property damage and bodily injury. If you accidentally break a client's expensive vase or someone slips on your wet floor, this insurance protects you.
+
+What it typically covers:
+• Property damage at client locations
+• Bodily injury to clients or visitors
+• Legal defense costs if sued
+• Medical payments for minor injuries
+
+Cost: Usually ranges from $500 to $1,500 per year depending on coverage limits and your location.
+
+Workers Compensation Insurance
+If you hire employees, most states require workers compensation insurance. This covers medical costs and lost wages if an employee gets injured on the job.
+
+Required when:
+• You have employees (not just contractors)
+• State law mandates it (requirements vary)
+• You want to protect yourself from injury lawsuits
+
+Cost: Varies widely based on number of employees and your state.
+
+Commercial Auto Insurance
+If you use your vehicle for business, your personal auto policy may not cover accidents during work hours. Commercial auto insurance protects you while driving to client locations.
+
+Bonding Explained
+
+Being bonded means you have purchased a surety bond. This protects your clients if you or your employees steal from them.
+
+Types of Bonds:
+
+Fidelity Bond
+Protects clients against theft by you or your employees. If someone on your team steals jewelry or cash, the bond company compensates the client.
+
+Surety Bond
+Some cities or states require a surety bond to operate legally. This guarantees you will follow local business regulations.
+
+Cost: Bonding typically costs $100 to $300 per year for small cleaning businesses.
+
+Why Clients Care:
+• Peace of mind that their belongings are protected
+• Professional credibility
+• Many clients will only hire bonded cleaners
+• Required for commercial contracts
+
+Getting Started Checklist:
+
+1. Choose your business name
+2. Check if the name is available
+3. Register your DBA with appropriate authorities
+4. Publish public notice if required
+5. Get general liability insurance
+6. Get bonded
+7. Open a business bank account with your DBA
+8. Get workers comp if hiring employees
+9. Consider commercial auto insurance
+
+Starting legally might cost $1,000 to $2,000 upfront, but it protects you from lawsuits and shows clients you are a serious professional. Many clients will not hire you without insurance and bonding.
+
+Do not skip these steps to save money. One lawsuit or theft accusation could cost far more than proper insurance and bonding.`,
+    duration: '15 min read',
+    isPremium: true
   }
 ];
 
