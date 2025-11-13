@@ -295,6 +295,102 @@ Benefits:
 Your time and fuel are part of your profit. The more organized your pay system and routes are, the more jobs you can complete each week — without adding stress or overtime.`,
     duration: '5 min read',
     isPremium: true
+  },
+  {
+    id: 8,
+    title: 'Room-by-Room Cleaning Strategy',
+    category: 'Operations',
+    preview: 'Learn the most efficient way to clean each room, whether working solo or with a team. Master the wet/dry room approach and always work from top to bottom.',
+    content: `Cleaning efficiently means having a system that works whether you are alone or with a team. Here are proven strategies for tackling rooms in the smartest way possible.
+
+Two-Cleaner Approach: Wet vs Dry Rooms
+
+When you have more than one cleaner, divide the work by room type:
+
+Wet Rooms (One person focuses on):
+• Bathrooms - all bathrooms in the house
+• Kitchen - includes all kitchen surfaces and appliances
+
+Dry Rooms (Other person focuses on):
+• Living rooms
+• Bedrooms
+• Dining rooms
+• Offices and other spaces
+
+This method works because wet rooms require different supplies and techniques. One person can carry bathroom and kitchen cleaners while the other handles dusting and vacuuming supplies. You are not switching products constantly or getting in each other's way.
+
+The Universal Rule: Top to Bottom
+
+No matter which room you are cleaning, ALWAYS start from the top and work your way down.
+
+Step 1: High Dusting
+• Ceiling fans
+• Light fixtures
+• Top of door frames
+• Crown molding
+• High shelves
+• Window tops
+
+Step 2: Mid-Level Surfaces
+• Countertops
+• Tables
+• Window sills
+• Furniture tops
+• Appliance surfaces
+
+Step 3: Low-Level Details
+• Baseboards
+• Lower cabinets
+• Floor vents
+• Bottom shelves
+
+Step 4: Regular Cleaning
+• Mirrors and glass
+• Scrubbing surfaces
+• Wiping down details
+• Final touches
+
+Why top to bottom? Dust and debris fall as you clean. If you clean the floor first and then dust above it, you have to clean the floor again. Working from high to low means you only clean each surface once.
+
+Solo Cleaning: One Room at a Time
+
+When cleaning alone, it is usually best to complete one room entirely before moving to the next. This keeps you focused and gives you a sense of progress.
+
+However, the layout of the house decides this for me most of the time.
+
+Consider the layout:
+• Open concept homes - You might clean all living spaces together since they flow into each other
+• Split-level houses - Clean one level completely before moving to the next
+• Long hallways with multiple rooms - Work your way down the hall room by room
+• Master suite separate from other bedrooms - Save master for last as it is usually the largest
+
+Every house is different. Pay attention to how the rooms connect and where your supplies are. The goal is to minimize backtracking and wasted steps.
+
+Quick Room-Specific Tips:
+
+Bathrooms:
+• Spray shower and toilet first, let cleaner sit while you do other tasks
+• Clean mirror and counters while products are working
+• Return to scrub toilet and shower last
+
+Kitchen:
+• Load or empty dishwasher first
+• Wipe appliances and counters
+• Sink is always last (you will use it throughout)
+
+Bedrooms:
+• Change linens if needed
+• Dust furniture
+• Vacuum or mop last
+
+Living Areas:
+• Pick up clutter first
+• Dust all surfaces
+• Vacuum furniture and floors last
+
+The key to speed is consistency. The more you follow the same pattern, the faster and more automatic it becomes. You will stop forgetting spots and start finishing rooms in record time.`,
+    duration: '12 min read',
+    isPremium: true
   }
 ];
 
