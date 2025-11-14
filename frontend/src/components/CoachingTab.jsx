@@ -82,14 +82,6 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
         },
         {
           id: 'pricing-2',
-          title: 'Room-by-Room Cleaning Strategy',
-          duration: '12 min read',
-          type: 'article',
-          isPremium: true,
-          description: 'Learn the most efficient way to clean each room, whether working solo or with a team. Includes the wet/dry room approach and top-to-bottom cleaning method.'
-        },
-        {
-          id: 'pricing-3',
           title: 'Estimate Templates & Scripts',
           duration: '10 min',
           type: 'template',
