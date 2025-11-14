@@ -413,7 +413,10 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
                                 Upgrade
                               </Button>
                             ) : (
-                              <Button size="sm" onClick={() => markComplete(lesson.id)}>
+                              <Button size="sm" onClick={() => {
+                                setSelectedLesson(lesson);
+                                setIsLessonDialogOpen(true);
+                              }}>
                                 <Play className="mr-1 h-3 w-3" />
                                 Start
                               </Button>
