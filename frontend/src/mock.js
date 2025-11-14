@@ -486,6 +486,88 @@ Starting legally might cost $1,000 to $2,000 upfront, but it protects you from l
 Do not skip these steps to save money. One lawsuit or theft accusation could cost far more than proper insurance and bonding.`,
     duration: '15 min read',
     isPremium: true
+  },
+  {
+    id: 10,
+    title: 'When to Hire Your First Employee',
+    category: 'Team Management',
+    preview: 'Know the right time to expand your team. Learn the financial and operational signs that you are ready to hire and train your first helper.',
+    content: `Hiring your first employee is a huge step for your cleaning business. Hire too early and you cannot afford them. Hire too late and you burn out or lose clients. Here is how to know when the time is right.
+
+Signs You Are Ready to Hire:
+
+Your Schedule is Consistently Full
+Not just busy for one week - you need consistent demand over at least 2-3 months. If you are fully booked every week and have a waiting list of potential clients, that is a strong signal.
+
+Warning: Do not hire based on one busy month. Cleaning businesses can have seasonal fluctuations. Make sure the demand is steady before committing to employee wages.
+
+You Are Turning Away Clients
+If you are regularly saying no to new clients because you have no time, you are losing revenue. Every client you turn away is money someone else is earning.
+
+Calculate the opportunity cost: If you turn away 3 clients per week at $100 each, that is $1,200 per month in lost income - more than enough to pay a helper.
+
+You Have Enough Consistent Income
+Can you afford to pay wages AND payroll taxes? Here is what you need:
+
+Minimum calculation:
+• Helper wage: $15-20/hour
+• Work 20 hours/week = $300-400/week
+• Payroll taxes add about 10-15%
+• Total cost: $350-460/week or $1,400-1,840/month
+
+You need this amount AFTER paying your own bills. If hiring would make you unable to pay yourself or your business expenses, you are not ready yet.
+
+You Can Dedicate Time to Training
+Training takes time - usually 1-2 weeks of working alongside your new helper. During this period, you will move slower and earn less per hour because you are teaching.
+
+Can you afford to:
+• Spend 10-20 hours training someone
+• Accept slower job completion during training
+• Still pay all your bills during the training period
+
+If not, wait until you have a financial cushion.
+
+The Best Time to Hire: Before You Are Overwhelmed
+
+Many cleaning business owners make the mistake of waiting until they are completely burned out before hiring. By then:
+• You are too stressed to train properly
+• Your service quality is already declining
+• You have no time to interview and vet candidates
+• You make rushed hiring decisions
+
+Hire BEFORE you hit breaking point. When you still have energy and time to train someone right, you maintain good service for existing clients AND can take on new ones.
+
+The Sweet Spot:
+• You are at 80-90% capacity (not 110%)
+• You have consistent income for 3+ months
+• You have 2-3 weeks to dedicate to training
+• Your service quality is still excellent
+
+Red Flags You Are Not Ready Yet:
+
+• Income fluctuates wildly month to month
+• You only have a few regular clients
+• You barely make enough to pay yourself
+• You have no time or system for training
+• You are hiring just because you are tired (not because demand requires it)
+
+How to Prepare Before Hiring:
+
+1. Build a financial cushion - Save 2-3 months of wages before hiring
+2. Create training materials - Write down your cleaning process
+3. Set up payroll - Know how to handle taxes and paperwork
+4. Develop your schedule - Plan how you will divide work
+5. Screen carefully - Do not rush the hiring process
+
+Bottom Line:
+
+You should hire your first helper when your schedule is consistently full or you are turning away clients, you have enough consistent income to cover their wages and taxes, and you can dedicate time to training them.
+
+It is better to hire before you are completely overwhelmed, so you can hire and train a new cleaner when you can maintain a good level of service for your existing and new clients.
+
+Hiring at the right time means you grow smoothly instead of struggling. You keep quality high, clients happy, and your business profitable.`,
+    duration: '10 min read',
+    isPremium: true
   }
 ];
 
