@@ -149,10 +149,10 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
         {
           id: 'growth-1',
           title: 'When to Hire Your First Employee',
-          duration: '18 min',
+          duration: '10 min read',
           type: 'article',
           isPremium: true,
-          description: 'Financial indicators and operational signs you\'re ready to scale'
+          description: 'Know the right time to hire: when your schedule is full, income is consistent, and you can train properly without sacrificing service quality.'
         },
         {
           id: 'growth-2',
