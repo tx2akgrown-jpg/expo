@@ -163,6 +163,23 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
           description: 'Maximize efficiency and profit with smart scheduling'
         }
       ]
+    },
+    {
+      id: 'cleaning-operations',
+      title: 'Cleaning Operations',
+      description: 'Efficient cleaning techniques and workflows',
+      icon: <BookOpen className="w-6 h-6" />,
+      color: 'bg-teal-100 text-teal-800',
+      lessons: [
+        {
+          id: 'operations-1',
+          title: 'Room-by-Room Cleaning Strategy',
+          duration: '12 min read',
+          type: 'article',
+          isPremium: true,
+          description: 'Learn the most efficient way to clean each room, whether working solo or with a team. Includes the wet/dry room approach and top-to-bottom cleaning method.'
+        }
+      ]
     }
   ];
 
