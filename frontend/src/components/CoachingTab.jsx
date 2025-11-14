@@ -30,6 +30,8 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
   const [completedLessons, setCompletedLessons] = useState(['getting-started-1', 'pricing-1']);
   const [selectedTip, setSelectedTip] = useState(null);
   const [isTipDialogOpen, setIsTipDialogOpen] = useState(false);
+  const [selectedLesson, setSelectedLesson] = useState(null);
+  const [isLessonDialogOpen, setIsLessonDialogOpen] = useState(false);
 
   const coachingModules = [
     {
