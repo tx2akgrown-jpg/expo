@@ -80,6 +80,47 @@ const ScheduleTab = () => {
     return jobDate > today;
   });
 
+  const handleInputChange = (e) => {
+    setNewJob({
+      ...newJob,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSelectChange = (name, value) => {
+    setNewJob({
+      ...newJob,
+      [name]: value
+    });
+  };
+
+  const handleScheduleJob = () => {
+    const selectedClient = mockClients.find(c => c.name === newJob.clientName);
+    
+    const job = {
+      id: schedule.length + 1,
+      clientName: newJob.clientName,
+      address: selectedClient?.address || 'Address not available',
+      date: new Date(newJob.date),
+      time: newJob.time,
+      duration: parseFloat(newJob.duration),
+      services: newJob.services.split(',').map(s => s.trim()),
+      assignedEmployee: newJob.assignedEmployee,
+      status: 'scheduled'
+    };
+    
+    setSchedule([...schedule, job]);
+    setIsNewJobOpen(false);
+    setNewJob({
+      clientName: '',
+      assignedEmployee: '',
+      date: '',
+      time: '',
+      duration: '',
+      services: ''
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
