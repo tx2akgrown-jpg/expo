@@ -60,10 +60,10 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
         {
           id: 'getting-started-3',
           title: 'Essential Equipment Checklist',
-          duration: '8 min', 
-          type: 'template',
+          duration: '10 min read', 
+          type: 'article',
           isPremium: false,
-          description: 'Downloadable checklist of must-have cleaning supplies and equipment'
+          description: 'Complete supply list including vacuum, mop, cleaning solutions, microfiber cloths, PPE, and all tools needed to start your cleaning business right.'
         }
       ]
     },
