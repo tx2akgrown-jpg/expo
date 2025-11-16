@@ -35,18 +35,63 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
 
   // Map lesson IDs to article IDs from Community Tips
   const lessonToArticleMap = {
-    'getting-started-2': 9,  // Getting Your Business Started
+    'getting-started-2': 9,  // Getting Your Business Started (DBA, Insurance, Bonding)
     'getting-started-3': 12, // Essential Equipment Checklist
     'clients-1': 11,         // First Impression Checklist
     'growth-1': 10,          // When to Hire Your First Employee
-    'operations-1': 8        // Room-by-Room Cleaning Strategy
+    'operations-1': 8,       // Room-by-Room Cleaning Strategy
+    'pricing-1': 'custom-sqft', // My Square Footage Method (from My Tips & Tools)
   };
 
   const getArticleContent = (lessonId) => {
     const articleId = lessonToArticleMap[lessonId];
+    
+    if (articleId === 'custom-sqft') {
+      // Return the Square Footage Pricing Formula from My Tips & Tools
+      return {
+        title: 'My Square Footage Pricing Formula',
+        category: 'Pricing',
+        content: `For standard cleaning, I charge anywhere between $0.07-$0.12 per sq ft depending on what information I obtain from the client. The rate varies based on house condition, age, and how well it has been maintained.
+
+But you should have different price per sq ft for different service types:
+• Move in/move outs - Higher rate due to extra work
+• Deep cleanings - Higher rate for intensive cleaning
+• New construction - Different pricing structure for post-construction cleanup
+
+Do not forget to give your recurring clients discounts! I always do:
+• 5% discount for monthly clients
+• 10% discount for bi-weekly clients
+• 15% discount for weekly clients
+
+One-time cleans or clients that just call when they need you - I do not give a discount to. You can choose what works for you but this seems to work for me.
+
+Using Tax Appraisal Websites for Remote Estimates:
+
+When you cannot physically visit a property before giving a price, county tax appraisal websites are your best friend.
+
+What you can find:
+• Exact square footage
+• Year built
+• Number of bedrooms and bathrooms
+• Property type (single family, condo, etc.)
+• Lot size and structure details
+
+How to use it:
+1. Get the property address from the client
+2. Search your county appraisal district website
+3. Enter the address
+4. Review the property details
+5. Use square footage and age to calculate your estimate
+
+This method gives consistent pricing and takes the guesswork out of remote estimates. Every county has this public information available online.`,
+        duration: '8 min read'
+      };
+    }
+    
     if (articleId) {
       return mockCoachingTips.find(tip => tip.id === articleId);
     }
+    
     return null;
   };
 
