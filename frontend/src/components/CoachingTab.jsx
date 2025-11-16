@@ -33,6 +33,23 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
   const [selectedLesson, setSelectedLesson] = useState(null);
   const [isLessonDialogOpen, setIsLessonDialogOpen] = useState(false);
 
+  // Map lesson IDs to article IDs from Community Tips
+  const lessonToArticleMap = {
+    'getting-started-2': 9,  // Getting Your Business Started
+    'getting-started-3': 12, // Essential Equipment Checklist
+    'clients-1': 11,         // First Impression Checklist
+    'growth-1': 10,          // When to Hire Your First Employee
+    'operations-1': 8        // Room-by-Room Cleaning Strategy
+  };
+
+  const getArticleContent = (lessonId) => {
+    const articleId = lessonToArticleMap[lessonId];
+    if (articleId) {
+      return mockCoachingTips.find(tip => tip.id === articleId);
+    }
+    return null;
+  };
+
   const coachingModules = [
     {
       id: 'getting-started',
