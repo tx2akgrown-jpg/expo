@@ -568,6 +568,175 @@ It is better to hire before you are completely overwhelmed, so you can hire and 
 Hiring at the right time means you grow smoothly instead of struggling. You keep quality high, clients happy, and your business profitable.`,
     duration: '10 min read',
     isPremium: true
+  },
+  {
+    id: 11,
+    title: 'First Impression Checklist',
+    category: 'Client Relations',
+    preview: 'Make an outstanding first impression with every new client. A complete onboarding checklist covering welcome communications, kickoff meetings, and establishing expectations.',
+    content: `The first impression you make with a new client sets the tone for your entire relationship. A professional onboarding process shows you are organized, reliable, and worth the investment. Here is exactly what to do.
+
+A first impression client checklist includes gathering information, defining project scope, setting up communication, and outlining the next steps for a successful onboarding process.
+
+Step 1: Send a Welcome Email
+
+As soon as a client books their first cleaning, send a professional welcome email within 24 hours.
+
+What to include:
+• Thank them for choosing your service
+• Confirm the date and time of first cleaning
+• Provide your contact information
+• Explain what to expect on cleaning day
+• Include any forms they need to fill out
+• Set clear expectations about access, pets, and special requests
+
+Sample welcome email structure:
+"Thank you for choosing [Business Name] for your cleaning needs. We are excited to help you enjoy a spotless home. Your first cleaning is scheduled for [Date] at [Time]. Here is what you can expect..."
+
+This email should be warm but professional. Save it as a template so you can personalize and send it quickly for each new client.
+
+Step 2: Have a Kickoff Meeting or Call
+
+Before the first cleaning, have a brief phone call or in-person meeting to go over details. This can be 10-15 minutes and prevents confusion later.
+
+Topics to cover:
+• Walk through their home (if in-person) or discuss layout
+• Ask about priority areas and trouble spots
+• Discuss any areas to avoid or special handling
+• Clarify pet situations and instructions
+• Confirm access method (key, lockbox, or someone home)
+• Review pricing and payment method
+• Answer any questions they have
+
+Taking time for this conversation shows you care about getting it right. Most clients appreciate the personal attention and feel more comfortable.
+
+Step 3: Collect Necessary Documents
+
+Get paperwork completed before you start cleaning. This protects both you and your client.
+
+Essential documents:
+• Signed service agreement or contract
+• Payment information (card on file or preferred method)
+• Emergency contact information
+• Special instructions form (pets, alarms, etc.)
+• Waiver or liability form if required
+• Key or access code documentation
+
+Create a simple client intake form that covers all these items. You can use Google Forms, a PDF, or a professional service agreement template.
+
+Never start cleaning without at least a signed agreement and payment method on file. This prevents awkward conversations later about money or liability.
+
+Step 4: Establish Communication Channels
+
+Make sure your client knows how to reach you and how you will communicate with them.
+
+Set up:
+• Primary contact method (text, phone, email)
+• Response time expectations (within 24 hours, same day, etc.)
+• How you will confirm appointments
+• How they should notify you of changes or issues
+• Where you will leave notes after each cleaning
+
+Example: "I prefer text messages for quick questions at [phone number]. For scheduling changes, please give 24 hours notice when possible. After each cleaning, I will send a quick text to let you know we are finished."
+
+Clear communication prevents misunderstandings and missed appointments.
+
+Step 5: Outline Regular Check-Ins
+
+Let clients know you will be checking in regularly to ensure their satisfaction.
+
+Schedule:
+• After first cleaning - "How did everything go? Anything we should adjust?"
+• After first month - "Making sure you are happy with our service"
+• Quarterly check-ins - "Any changes to your cleaning needs?"
+• Annual review - Pricing, schedule, and service updates
+
+These check-ins do two things:
+1. Catch small issues before they become big problems
+2. Show clients you value their feedback and business
+
+Clients who feel heard are clients who stay long-term.
+
+Step 6: First Cleaning Day Preparation
+
+The actual first cleaning is critical. Set yourself up for success:
+
+Before you arrive:
+• Confirm appointment 24 hours ahead
+• Review all their special requests
+• Bring extra supplies in case their home needs more
+• Arrive on time (early is better than late)
+• Come prepared with any forms they have not returned
+
+During the first cleaning:
+• Take extra time to do it right
+• Take before photos if they requested
+• Note any existing damage or concerns
+• Leave a welcome card or small gift (optional but nice)
+• Do a final walk-through if client is home
+
+After the first cleaning:
+• Send a follow-up text or email
+• Ask for feedback
+• Address any concerns immediately
+• Thank them again for their business
+
+First cleanings take longer than maintenance cleans. Budget extra time to be thorough and make adjustments based on the home.
+
+Step 7: Set Expectations for Ongoing Service
+
+Before they book regular service, make sure they understand:
+
+Payment terms:
+• When you charge (before or after cleaning)
+• Accepted payment methods
+• Late payment policy
+
+Scheduling:
+• Their regular day and time
+• How to reschedule or cancel
+• Your cancellation policy and notice required
+
+Service details:
+• What is included in regular cleaning
+• What costs extra (inside oven, inside fridge, etc.)
+• How often you do deeper tasks
+• What they need to provide (access, pets secured, clutter picked up)
+
+Having these conversations upfront prevents 90 percent of client conflicts. When expectations are clear, everyone is happier.
+
+Quick First Impression Checklist:
+
+Within 24 hours of booking:
+- Send welcome email
+- Schedule kickoff call
+
+Before first cleaning:
+- Have kickoff meeting
+- Collect signed contract
+- Get payment information on file
+- Confirm access method
+- Review special instructions
+
+Day of first cleaning:
+- Arrive on time
+- Take extra care with quality
+- Note any issues or damage
+- Leave professional impression
+
+After first cleaning:
+- Send follow-up message
+- Ask for feedback
+- Address concerns quickly
+- Schedule next appointment
+
+The Bottom Line:
+
+A solid first impression checklist ensures you never miss important steps when onboarding new clients. It makes you look professional, prevents problems, and sets the foundation for long-term relationships.
+
+Clients who have a smooth, professional onboarding experience are more likely to become loyal, long-term customers who refer you to others.`,
+    duration: '12 min read',
+    isPremium: false
   }
 ];
 
