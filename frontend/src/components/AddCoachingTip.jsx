@@ -26,7 +26,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 
-const AddCoachingTip = ({ user }) => {
+const AddCoachingTip = ({ user, onUpgrade }) => {
   const [isAddTipOpen, setIsAddTipOpen] = useState(false);
   const [myTips, setMyTips] = useState([
     {
