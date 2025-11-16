@@ -774,7 +774,7 @@ const AddCoachingTip = ({ user, onUpgrade }) => {
                 <p className="text-gray-600 mb-4">
                   Upgrade to Platinum for full access to all coaching content
                 </p>
-                <Button className="bg-purple-600 hover:bg-purple-700" onClick={() => window.dispatchEvent(new CustomEvent('openUpgradeDialog'))}>
+                <Button className="bg-purple-600 hover:bg-purple-700" onClick={onUpgrade}>
                   Upgrade to Platinum
                 </Button>
               </div>
