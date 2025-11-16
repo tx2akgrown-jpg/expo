@@ -737,6 +737,295 @@ A solid first impression checklist ensures you never miss important steps when o
 Clients who have a smooth, professional onboarding experience are more likely to become loyal, long-term customers who refer you to others.`,
     duration: '12 min read',
     isPremium: false
+  },
+  {
+    id: 12,
+    title: 'Essential Equipment Checklist',
+    category: 'Business Setup',
+    preview: 'Everything you need to start your cleaning business. A complete supply list covering tools, equipment, cleaning solutions, and personal protective equipment.',
+    content: `Starting a cleaning business means investing in the right tools and supplies. Having quality equipment from day one helps you work faster, deliver better results, and look professional. Here is exactly what you need.
+
+An essential cleaning supply list for a new business includes a vacuum, mop, broom, and dustpan. You will also need various cleaning solutions like glass cleaner, multi-purpose cleaner, and disinfectant, along with microfiber cloths, rubber gloves, and trash bags. Do not forget other tools like spray bottles, scrub brushes, and toilet bowl cleaner.
+
+Cleaning Tools and Equipment
+
+Vacuum Cleaner
+Look for one with attachments for different surfaces like carpet, hardwood, and upholstery. A good vacuum is your most important investment.
+
+What to look for:
+• Strong suction power
+• HEPA filter for allergens
+• Multiple attachments (crevice tool, upholstery brush, floor brush)
+• Lightweight and easy to carry
+• Good warranty
+
+Budget: $150-300 for a quality residential vacuum
+Professional upgrade: $300-600 for commercial-grade
+
+Mop and Bucket
+Consider washable mop pads for a reusable option. Microfiber mop heads clean better and last longer than traditional cotton mops.
+
+Options:
+• Flat mop system with washable pads (best choice)
+• Traditional mop and wringer bucket (backup)
+• Spray mop for quick touch-ups
+
+Cost: $30-80 for a complete system
+
+Broom and Dustpan
+A lobby broom for larger spaces and a whisk broom for smaller areas are helpful.
+
+Get both:
+• Full-size lobby broom for open floors
+• Small whisk broom and dustpan for tight spaces
+• Angled broom for corners
+
+Cost: $20-40 total
+
+Duster
+An extendable duster is useful for reaching high areas like ceiling fans, light fixtures, and tall shelves.
+
+Look for:
+• Telescoping handle (extends 3-6 feet)
+• Washable microfiber head
+• Bendable for different angles
+
+Cost: $15-30
+
+Scrub Brushes
+Include various sizes and bristle strengths for different tasks, like tile and grout brushes.
+
+Types to have:
+• Stiff bristle brush for grout and tough stains
+• Soft bristle brush for delicate surfaces
+• Small detail brush for corners
+• Long-handle brush for tubs and showers
+
+Cost: $20-40 for a set
+
+Spray Bottles
+For mixing and storing your own solutions. Label them clearly to avoid confusion.
+
+How many:
+• At least 6-8 bottles
+• Different colors for different solutions
+• Professional-grade trigger sprayers
+• Waterproof labels
+
+Cost: $15-25
+
+Squeegee
+Useful for cleaning windows and shower doors. Get both a window squeegee and a smaller shower squeegee.
+
+Types:
+• Professional window squeegee with extension pole
+• Small handheld for shower doors and mirrors
+
+Cost: $20-35
+
+Cleaning Solutions and Chemicals
+
+Multi-Purpose Cleaner
+For general cleaning of surfaces. This is your workhorse cleaner.
+
+Use for:
+• Countertops
+• Tables
+• General surfaces
+• Light soil
+
+Cost: $5-15 per bottle (concentrate lasts longer)
+
+Glass Cleaner
+For streak-free windows and mirrors. A good glass cleaner makes a huge difference in final appearance.
+
+Professional tip: Many pros use a simple vinegar and water solution or ammonia-based cleaner for best results.
+
+Cost: $4-10 per bottle
+
+Disinfectant
+An EPA-registered disinfectant is essential for killing germs. This is non-negotiable for bathrooms and kitchens.
+
+Requirements:
+• EPA-registered
+• Effective against viruses and bacteria
+• Appropriate dwell time (time it needs to sit)
+• Safe for surfaces you clean
+
+Cost: $8-20 per bottle
+
+Bathroom Cleaner
+Including toilet bowl cleaner. Bathrooms need specialized products for soap scum, hard water, and sanitization.
+
+Types needed:
+• Toilet bowl cleaner with scrubbing action
+• Tile and tub cleaner for soap scum
+• Disinfectant for all bathroom surfaces
+
+Cost: $15-30 for bathroom supplies
+
+Heavy-Duty Degreaser
+For kitchen areas. Kitchens need stronger cleaners to cut through grease and food residue.
+
+Use on:
+• Stovetops
+• Range hoods
+• Backsplashes
+• Cabinet fronts
+• Appliances
+
+Cost: $8-15 per bottle
+
+Floor Cleaners
+Specific cleaners for wood, tile, etc. Different floor types need different products.
+
+Types to have:
+• Hardwood floor cleaner
+• Tile and grout cleaner
+• All-purpose floor cleaner
+• Stone floor cleaner (if needed)
+
+Cost: $20-40 for multiple types
+
+Odor Eliminator
+To neutralize bad smells. Do not just mask odors - eliminate them.
+
+Options:
+• Enzyme-based odor eliminator
+• Baking soda (natural option)
+• Professional odor neutralizer spray
+
+Cost: $8-20
+
+Supplies and Personal Protective Equipment (PPE)
+
+Microfiber Cloths
+Have separate, color-coded cloths for different areas, like the kitchen and bathroom. This prevents cross-contamination.
+
+Color coding system:
+• Yellow - Bathrooms
+• Blue - General surfaces
+• Red - Kitchens
+• Green - Glass and mirrors
+
+How many: At least 20-30 cloths to start
+
+Cost: $20-40 for a bulk pack
+
+Paper Towels
+For jobs where you cannot use a reusable cloth. Some tasks require disposable materials.
+
+When to use:
+• Heavy grease
+• Toilet cleaning
+• Bodily fluids
+• Paint or hazardous materials
+
+Cost: $15-25 per month supply
+
+Trash Bags
+For collecting waste. Bring your own bags - do not use client bags.
+
+Sizes needed:
+• Kitchen size (13 gallon)
+• Small bathroom size
+• Large contractor bags for big jobs
+
+Cost: $10-20 per month
+
+Gloves
+Protective rubber gloves are a must for every cleaning job. Never clean without gloves.
+
+Types:
+• Nitrile gloves (best - no latex allergy issues)
+• Heavy-duty rubber gloves for harsh chemicals
+• Disposable gloves for quick jobs
+
+How many: Multiple pairs, replace regularly
+
+Cost: $10-20 per month
+
+Face Masks or Respirators
+To protect against dust and fumes. Some homes have mold, heavy dust, or require harsh chemicals.
+
+Options:
+• N95 masks for dust and particles
+• Respirator for heavy chemical use
+• Disposable masks for light protection
+
+Cost: $15-40
+
+Shoe Covers
+To keep your clients' floors clean. Shows respect for their home.
+
+When to use:
+• New carpet or just-cleaned floors
+• Luxury homes
+• Move-in cleans
+• Any time client requests
+
+Cost: $10-20 for a box
+
+Hand Sanitizer
+Essential for cleaning your hands between jobs. Keep it in your car and caddy.
+
+Use:
+• Between homes
+• Before eating
+• After handling trash
+• Throughout the day
+
+Cost: $5-10 per bottle
+
+Organizing Your Supplies
+
+Cleaning Caddy
+A portable caddy keeps everything organized and easy to carry room to room.
+
+What you need:
+• Divided caddy with handle
+• Separate caddy for bathroom and kitchen
+• Waterproof bottom
+
+Cost: $15-30 per caddy
+
+Storage System
+At home, keep supplies organized and well-stocked.
+
+Setup:
+• Shelving unit for chemicals
+• Bins for cloths and tools
+• Inventory list to track what you need
+• Backup supplies always on hand
+
+Total Startup Investment
+
+Basic starter kit: $400-600
+Professional complete kit: $800-1,200
+
+This includes all tools, equipment, initial supplies, and PPE. You will need to restock cleaning solutions and disposables monthly.
+
+Monthly supply costs: $50-100 depending on number of clients
+
+Tips for Buying Supplies
+
+Start with quality basics: Do not buy everything at once. Get the essentials first and add specialty items as needed.
+
+Buy in bulk: Once you know what you like, buy concentrates and bulk sizes to save money.
+
+Test products: Try different brands to find what works best for you and your clients.
+
+Keep it simple: You do not need 20 different cleaners. A few good quality products can handle most jobs.
+
+Invest in durability: Cheap tools break quickly. Spend a bit more on quality items that will last.
+
+The Bottom Line
+
+Having the right supplies makes you faster, more efficient, and more professional. Start with quality basics and build from there. Clients notice when you show up with professional equipment and take care to protect their home with shoe covers and proper techniques.
+
+Your supplies are your tools for making money. Invest wisely and maintain them well.`,
+    duration: '10 min read',
+    isPremium: false
   }
 ];
 
