@@ -110,10 +110,10 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
         {
           id: 'clients-1',
           title: 'First Impression Checklist',
-          duration: '12 min',
+          duration: '12 min read',
           type: 'article',
           isPremium: false,
-          description: 'How to wow clients from the very first interaction'
+          description: 'Complete onboarding process including welcome emails, kickoff meetings, contracts, communication channels, and regular check-ins for new clients.'
         },
         {
           id: 'clients-2',
