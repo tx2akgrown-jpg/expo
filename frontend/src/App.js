@@ -41,8 +41,7 @@ function AppContent() {
   };
 
   const handleUpgrade = () => {
-    // Mock upgrade - in real app this would redirect to payment
-    alert('Upgrade functionality would redirect to payment processing.');
+    setIsUpgradeDialogOpen(true);
   };
 
   const handleSignOut = () => {
