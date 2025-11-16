@@ -79,6 +79,10 @@ function AppContent() {
           onSignOut={handleSignOut} 
         />
       )}
+      <UpgradeDialog 
+        isOpen={isUpgradeDialogOpen}
+        onClose={() => setIsUpgradeDialogOpen(false)}
+      />
       <Toaster />
     </div>
   );
