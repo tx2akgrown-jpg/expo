@@ -537,42 +537,52 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
           )}
 
           {/* Lesson Detail Dialog */}
-          {selectedLesson && (
-            <Dialog open={isLessonDialogOpen} onOpenChange={setIsLessonDialogOpen}>
-              <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">
-                <DialogHeader>
-                  <div className="flex items-center justify-between mb-2">
-                    <Badge className={getTypeColor(selectedLesson.type)}>
-                      {selectedLesson.type}
-                    </Badge>
-                    <span className="text-sm text-gray-500">{selectedLesson.duration}</span>
+          {selectedLesson && (() => {
+            const articleContent = getArticleContent(selectedLesson.id);
+            return (
+              <Dialog open={isLessonDialogOpen} onOpenChange={setIsLessonDialogOpen}>
+                <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">
+                  <DialogHeader>
+                    <div className="flex items-center justify-between mb-2">
+                      <Badge className={getTypeColor(selectedLesson.type)}>
+                        {selectedLesson.type}
+                      </Badge>
+                      <span className="text-sm text-gray-500">{selectedLesson.duration}</span>
+                    </div>
+                    <DialogTitle className="text-2xl">{selectedLesson.title}</DialogTitle>
+                  </DialogHeader>
+                  <div className="mt-4">
+                    <p className="text-gray-600 mb-4">{selectedLesson.description}</p>
+                    {articleContent ? (
+                      <div className="prose prose-sm max-w-none">
+                        <pre className="whitespace-pre-wrap font-sans text-gray-700 leading-relaxed">
+                          {articleContent.content}
+                        </pre>
+                      </div>
+                    ) : (
+                      <div className="prose prose-sm max-w-none">
+                        <p className="text-gray-700 leading-relaxed">
+                          This lesson content is coming soon. Check back later for the complete guide.
+                        </p>
+                      </div>
+                    )}
+                    <div className="mt-6 flex justify-end space-x-3">
+                      <Button variant="outline" onClick={() => setIsLessonDialogOpen(false)}>
+                        Close
+                      </Button>
+                      <Button className="bg-purple-600 hover:bg-purple-700" onClick={() => {
+                        markComplete(selectedLesson.id);
+                        setIsLessonDialogOpen(false);
+                      }}>
+                        <CheckCircle2 className="mr-2 h-4 w-4" />
+                        Mark as Complete
+                      </Button>
+                    </div>
                   </div>
-                  <DialogTitle className="text-2xl">{selectedLesson.title}</DialogTitle>
-                </DialogHeader>
-                <div className="mt-4">
-                  <p className="text-gray-600 mb-4">{selectedLesson.description}</p>
-                  <div className="prose prose-sm max-w-none">
-                    <p className="text-gray-700 leading-relaxed">
-                      This lesson content would be populated with the full article, video, or template.
-                      Connect this to your coaching content from the Community Tips section by matching lesson IDs.
-                    </p>
-                  </div>
-                  <div className="mt-6 flex justify-end space-x-3">
-                    <Button variant="outline" onClick={() => setIsLessonDialogOpen(false)}>
-                      Close
-                    </Button>
-                    <Button className="bg-purple-600 hover:bg-purple-700" onClick={() => {
-                      markComplete(selectedLesson.id);
-                      setIsLessonDialogOpen(false);
-                    }}>
-                      <CheckCircle2 className="mr-2 h-4 w-4" />
-                      Mark as Complete
-                    </Button>
-                  </div>
-                </div>
-              </DialogContent>
-            </Dialog>
-          )}
+                </DialogContent>
+              </Dialog>
+            );
+          })()}
         </TabsContent>
       </Tabs>
     </div>
