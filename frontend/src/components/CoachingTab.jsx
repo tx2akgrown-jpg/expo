@@ -479,14 +479,13 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
                       size="sm"
                       onClick={() => {
                         if (tip.isPremium && !isPremiumUser) {
-                          // Handle upgrade flow
+                          onUpgrade();
                           return;
                         }
                         setSelectedTip(tip);
                         setIsTipDialogOpen(true);
                       }}
-                      disabled={tip.isPremium && !isPremiumUser}
-                      className={tip.isPremium && !isPremiumUser ? 'cursor-not-allowed' : ''}
+                      className={tip.isPremium && !isPremiumUser ? '' : ''}
                     >
                       {tip.isPremium && !isPremiumUser ? 'Upgrade for Full Access' : 'Read Article'}
                     </Button>
