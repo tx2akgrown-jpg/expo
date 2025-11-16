@@ -2,6 +2,10 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Textarea } from './ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 import { Calendar } from './ui/calendar';
 import { 
@@ -13,12 +17,20 @@ import {
   CheckSquare,
   AlertCircle
 } from 'lucide-react';
-import { mockSchedule } from '../mock';
+import { mockSchedule, mockClients, mockEmployees } from '../mock';
 
 const ScheduleTab = () => {
-  const [schedule] = useState(mockSchedule);
+  const [schedule, setSchedule] = useState(mockSchedule);
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [isNewJobOpen, setIsNewJobOpen] = useState(false);
+  const [newJob, setNewJob] = useState({
+    clientName: '',
+    assignedEmployee: '',
+    date: '',
+    time: '',
+    duration: '',
+    services: ''
+  });
 
   const formatDate = (date) => {
     return new Intl.DateTimeFormat('en-US', {
