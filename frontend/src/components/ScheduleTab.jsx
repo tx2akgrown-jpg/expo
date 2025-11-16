@@ -135,12 +135,126 @@ const ScheduleTab = () => {
               Schedule Job
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="max-w-2xl">
             <DialogHeader>
               <DialogTitle>Schedule New Job</DialogTitle>
             </DialogHeader>
-            <div className="text-center py-8 text-gray-500">
-              Job scheduling form would go here
+            <div className="space-y-4 py-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="clientName">Client *</Label>
+                  <Select
+                    value={newJob.clientName}
+                    onValueChange={(value) => handleSelectChange('clientName', value)}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select client" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {mockClients.map((client) => (
+                        <SelectItem key={client.id} value={client.name}>
+                          {client.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="assignedEmployee">Assign to Employee *</Label>
+                  <Select
+                    value={newJob.assignedEmployee}
+                    onValueChange={(value) => handleSelectChange('assignedEmployee', value)}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select employee" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {mockEmployees.map((employee) => (
+                        <SelectItem key={employee.id} value={employee.name}>
+                          {employee.name} ({employee.role})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="date">Date *</Label>
+                  <Input
+                    id="date"
+                    name="date"
+                    type="date"
+                    value={newJob.date}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="time">Time *</Label>
+                  <Input
+                    id="time"
+                    name="time"
+                    type="time"
+                    value={newJob.time}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="duration">Duration (hours) *</Label>
+                  <Input
+                    id="duration"
+                    name="duration"
+                    type="number"
+                    step="0.5"
+                    placeholder="2.5"
+                    value={newJob.duration}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="services">Services *</Label>
+                <Textarea
+                  id="services"
+                  name="services"
+                  placeholder="Enter services separated by commas (e.g., Deep cleaning, Kitchen, Bathrooms)"
+                  rows={3}
+                  value={newJob.services}
+                  onChange={handleInputChange}
+                  required
+                />
+              </div>
+
+              <div className="flex justify-end space-x-2 pt-4 border-t">
+                <Button
+                  variant="outline"
+                  onClick={() => setIsNewJobOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  className="bg-purple-600 hover:bg-purple-700"
+                  onClick={handleScheduleJob}
+                  disabled={
+                    !newJob.clientName ||
+                    !newJob.assignedEmployee ||
+                    !newJob.date ||
+                    !newJob.time ||
+                    !newJob.duration ||
+                    !newJob.services
+                  }
+                >
+                  Schedule Job
+                </Button>
+              </div>
             </div>
           </DialogContent>
         </Dialog>
