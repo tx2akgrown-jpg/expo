@@ -3,12 +3,14 @@ import './App.css';
 import LandingPage from './components/LandingPage';
 import AuthForm from './components/AuthForm';
 import Dashboard from './components/Dashboard';
+import UpgradeDialog from './components/UpgradeDialog';
 import { Toaster } from './components/ui/toaster';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
 function AppContent() {
   const [currentView, setCurrentView] = useState('landing'); // 'landing', 'auth', 'dashboard'
   const [authMode, setAuthMode] = useState('signup'); // 'signup' or 'signin'
+  const [isUpgradeDialogOpen, setIsUpgradeDialogOpen] = useState(false);
   const { isAuthenticated, loading } = useAuth();
 
   // Auto-redirect to dashboard if authenticated
