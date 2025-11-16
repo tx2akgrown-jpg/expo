@@ -507,7 +507,7 @@ const CoachingTab = ({ isPremiumUser, onUpgrade }) => {
                 <p className="text-gray-600 mb-4">
                   Upgrade to Platinum for full access to all coaching content and community tips
                 </p>
-                <Button className="bg-purple-600 hover:bg-purple-700">
+                <Button className="bg-purple-600 hover:bg-purple-700" onClick={onUpgrade}>
                   Upgrade to Platinum
                 </Button>
               </CardContent>
