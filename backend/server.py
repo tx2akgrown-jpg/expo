@@ -72,6 +72,9 @@ app.include_router(coaching_router, prefix="/api")
 app.include_router(clients_router, prefix="/api")
 app.include_router(estimates_router, prefix="/api")
 app.include_router(tips_router, prefix="/api")
+app.include_router(invoices_router, prefix="/api")
+app.include_router(schedule_router, prefix="/api")
+app.include_router(employees_router, prefix="/api")
 
 app.add_middleware(
     CORSMiddleware,
