@@ -119,8 +119,8 @@ const EstimatesTab = () => {
   const handleInputChange = (field, value) => {
     setNewEstimate(prev => {
       const updated = { ...prev, [field]: value };
-      if (field === 'estimatedHours' || field === 'rate' || field === 'rate_type') {
-        updated.estimatedCost = updated.estimatedHours * updated.rate;
+      if (field === 'estimated_hours' || field === 'rate' || field === 'rate_type') {
+        updated.estimated_cost = updated.estimated_hours * updated.rate;
       }
       return updated;
     });
