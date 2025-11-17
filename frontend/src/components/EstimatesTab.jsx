@@ -251,13 +251,25 @@ const EstimatesTab = () => {
       </div>
 
       <div className="grid gap-4">
-        {estimates.map((estimate) => (
+        {loading ? (
+          <div className="text-center py-12">
+            <Loader2 className="mx-auto h-12 w-12 text-purple-600 animate-spin" />
+            <p className="mt-2 text-sm text-gray-500">Loading estimates...</p>
+          </div>
+        ) : estimates.length === 0 ? (
+          <div className="text-center py-12">
+            <FileText className="mx-auto h-12 w-12 text-gray-400" />
+            <h3 className="mt-2 text-sm font-semibold text-gray-900">No estimates yet</h3>
+            <p className="mt-1 text-sm text-gray-500">Create your first estimate to get started.</p>
+          </div>
+        ) : (
+          estimates.map((estimate) => (
           <Card key={estimate.id}>
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <CardTitle className="text-lg">{estimate.clientName}</CardTitle>
+                    <CardTitle className="text-lg">{estimate.client_name}</CardTitle>
                     {estimate.rate_type && (
                       <Badge variant="secondary" className="text-xs">
                         {estimate.rate_type === 'hourly' ? 'Hourly' : 'Sq Ft'}
