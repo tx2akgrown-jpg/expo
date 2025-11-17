@@ -103,3 +103,21 @@ def user_to_response(user: User) -> UserResponse:
         trial_ends_at=user.trial_ends_at,
         joined_at=user.joined_at
     )
+
+async def get_current_user(user_id: str = Depends(verify_token)) -> dict:
+    """Get current user as dependency for route protection"""
+    from motor.motor_asyncio import AsyncIOMotorClient
+    import os
+    
+    # MongoDB connection
+    client = AsyncIOMotorClient(os.environ['MONGO_URL'])
+    db = client[os.environ['DB_NAME']]
+    
+    user_doc = await db.users.find_one({"id": user_id})
+    if not user_doc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found"
+        )
+    
+    return user_doc
