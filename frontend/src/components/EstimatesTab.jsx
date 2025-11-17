@@ -24,14 +24,64 @@ const EstimatesTab = () => {
   const [loading, setLoading] = useState(true);
   const [isNewEstimateOpen, setIsNewEstimateOpen] = useState(false);
   const [newEstimate, setNewEstimate] = useState({
-    clientName: '',
+    client_name: '',
     address: '',
     services: [],
     rate_type: 'hourly',
-    estimatedHours: 0,
+    estimated_hours: 0,
     rate: 35,
-    estimatedCost: 0
+    estimated_cost: 0,
+    valid_until: ''
   });
+
+  // Fetch estimates on mount
+  useEffect(() => {
+    fetchEstimates();
+  }, []);
+
+  const fetchEstimates = async () => {
+    try {
+      setLoading(true);
+      const data = await estimatesAPI.getEstimates();
+      setEstimates(data);
+    } catch (error) {
+      console.error('Error fetching estimates:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCreateEstimate = async () => {
+    try {
+      const estimateData = {
+        client_name: newEstimate.client_name,
+        address: newEstimate.address,
+        services: newEstimate.services,
+        rate_type: newEstimate.rate_type,
+        estimated_hours: parseFloat(newEstimate.estimated_hours),
+        rate: parseFloat(newEstimate.rate),
+        estimated_cost: parseFloat(newEstimate.estimated_cost),
+        valid_until: new Date(newEstimate.valid_until).toISOString()
+      };
+      
+      await estimatesAPI.createEstimate(estimateData);
+      await fetchEstimates();
+      setIsNewEstimateOpen(false);
+      setNewEstimate({
+        client_name: '',
+        address: '',
+        services: [],
+        rate_type: 'hourly',
+        estimated_hours: 0,
+        rate: 35,
+        estimated_cost: 0,
+        valid_until: ''
+      });
+    } catch (error) {
+      console.error('Error creating estimate:', error);
+      alert('Failed to create estimate. Please try again.');
+    }
+  };
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('en-US', {
