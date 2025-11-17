@@ -146,11 +146,11 @@ const EstimatesTab = () => {
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="clientName">Client Name</Label>
+                <Label htmlFor="client_name">Client Name</Label>
                 <Input
-                  id="clientName"
-                  value={newEstimate.clientName}
-                  onChange={(e) => handleInputChange('clientName', e.target.value)}
+                  id="client_name"
+                  value={newEstimate.client_name}
+                  onChange={(e) => handleInputChange('client_name', e.target.value)}
                   placeholder="Enter client name"
                 />
               </div>
@@ -161,6 +161,16 @@ const EstimatesTab = () => {
                   value={newEstimate.address}
                   onChange={(e) => handleInputChange('address', e.target.value)}
                   placeholder="Enter property address"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="valid_until">Valid Until</Label>
+                <Input
+                  id="valid_until"
+                  type="date"
+                  value={newEstimate.valid_until}
+                  onChange={(e) => handleInputChange('valid_until', e.target.value)}
+                  required
                 />
               </div>
               <div className="space-y-2">
