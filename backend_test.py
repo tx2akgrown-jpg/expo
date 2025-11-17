@@ -240,8 +240,8 @@ class BackendTester:
                 error_msg += f", Response: {response.text}"
             self.log_result('schedule', 'Create Scheduled Job', False, error_msg)
         
-        # 2. Get All Scheduled Jobs (GET /api/schedule)
-        response = self.make_request('GET', '/schedule')
+        # 2. Get All Scheduled Jobs (GET /api/schedule/)
+        response = self.make_request('GET', '/schedule/')
         if response and response.status_code == 200:
             jobs = response.json()
             if isinstance(jobs, list) and len(jobs) > 0:
