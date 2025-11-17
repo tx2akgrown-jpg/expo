@@ -225,8 +225,8 @@ class BackendTester:
         
         created_job_id = None
         
-        # 1. Create Scheduled Job (POST /api/schedule)
-        response = self.make_request('POST', '/schedule', job_data)
+        # 1. Create Scheduled Job (POST /api/schedule/)
+        response = self.make_request('POST', '/schedule/', job_data)
         if response and response.status_code == 200:
             created_job = response.json()
             created_job_id = created_job.get('id')
