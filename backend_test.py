@@ -333,8 +333,8 @@ class BackendTester:
         
         created_employee_id = None
         
-        # 1. Create Employee (POST /api/employees)
-        response = self.make_request('POST', '/employees', employee_data)
+        # 1. Create Employee (POST /api/employees/)
+        response = self.make_request('POST', '/employees/', employee_data)
         if response and response.status_code == 200:
             created_employee = response.json()
             created_employee_id = created_employee.get('id')
