@@ -348,8 +348,8 @@ class BackendTester:
                 error_msg += f", Response: {response.text}"
             self.log_result('employees', 'Create Employee', False, error_msg)
         
-        # 2. Get All Employees (GET /api/employees)
-        response = self.make_request('GET', '/employees')
+        # 2. Get All Employees (GET /api/employees/)
+        response = self.make_request('GET', '/employees/')
         if response and response.status_code == 200:
             employees = response.json()
             if isinstance(employees, list) and len(employees) > 0:
