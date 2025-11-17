@@ -21,6 +21,9 @@ from routes.coaching_routes import router as coaching_router
 from routes.clients_routes import router as clients_router
 from routes.estimates_routes import router as estimates_router
 from routes.tips_routes import router as tips_router
+from routes.invoices_routes import router as invoices_router
+from routes.schedule_routes import router as schedule_router
+from routes.employees_routes import router as employees_router
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
