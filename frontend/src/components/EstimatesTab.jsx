@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
@@ -14,12 +14,14 @@ import {
   DollarSign,
   CheckCircle,
   AlertCircle,
-  Send
+  Send,
+  Loader2
 } from 'lucide-react';
-import { mockEstimates } from '../mock';
+import { estimatesAPI } from '../services/api';
 
 const EstimatesTab = () => {
-  const [estimates] = useState(mockEstimates);
+  const [estimates, setEstimates] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [isNewEstimateOpen, setIsNewEstimateOpen] = useState(false);
   const [newEstimate, setNewEstimate] = useState({
     clientName: '',
