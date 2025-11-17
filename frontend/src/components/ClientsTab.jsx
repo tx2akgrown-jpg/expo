@@ -311,12 +311,14 @@ const ClientsTab = () => {
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
-                    <div className="text-right">
-                      <div className="flex items-center text-gray-600">
-                        <Calendar className="h-4 w-4 mr-1" />
-                        <span className="text-sm">Next: {formatDate(client.nextClean)}</span>
+                    {client.next_clean && (
+                      <div className="text-right">
+                        <div className="flex items-center text-gray-600">
+                          <Calendar className="h-4 w-4 mr-1" />
+                          <span className="text-sm">Next: {formatDate(client.next_clean)}</span>
+                        </div>
                       </div>
-                    </div>
+                    )}
                     <div className="flex space-x-2">
                       <Button size="sm" variant="outline">
                         <Edit className="h-4 w-4" />
