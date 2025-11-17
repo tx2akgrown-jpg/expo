@@ -69,35 +69,50 @@ const ClientsTab = () => {
     });
   };
 
-  const handleAddClient = () => {
-    const client = {
-      id: clients.length + 1,
-      name: newClient.name,
-      email: newClient.email,
-      phone: newClient.phone,
-      address: newClient.address,
-      frequency: newClient.frequency,
-      rate_type: newClient.rate_type,
-      rate: parseFloat(newClient.rate),
-      nextClean: newClient.next_clean ? new Date(newClient.next_clean) : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
-    };
-    
-    setClients([...clients, client]);
-    setIsAddClientOpen(false);
-    setNewClient({
-      name: '',
-      email: '',
-      phone: '',
-      address: '',
-      frequency: 'Weekly',
-      rate_type: 'hourly',
-      rate: '',
-      next_clean: ''
-    });
+  const handleAddClient = async () => {
+    try {
+      const clientData = {
+        name: newClient.name,
+        email: newClient.email || null,
+        phone: newClient.phone || null,
+        address: newClient.address,
+        frequency: newClient.frequency,
+        rate_type: newClient.rate_type,
+        rate: parseFloat(newClient.rate),
+        next_clean: newClient.next_clean ? new Date(newClient.next_clean).toISOString() : null
+      };
+      
+      await clientsAPI.createClient(clientData);
+      await fetchClients(); // Refresh the list
+      setIsAddClientOpen(false);
+      setNewClient({
+        name: '',
+        email: '',
+        phone: '',
+        address: '',
+        frequency: 'Weekly',
+        rate_type: 'hourly',
+        rate: '',
+        next_clean: ''
+      });
+    } catch (error) {
+      console.error('Error adding client:', error);
+      alert('Failed to add client. Please try again.');
+    }
   };
 
-  const handleDeleteClient = (id) => {
-    setClients(clients.filter(client => client.id !== id));
+  const handleDeleteClient = async (id) => {
+    if (!window.confirm('Are you sure you want to delete this client?')) {
+      return;
+    }
+    
+    try {
+      await clientsAPI.deleteClient(id);
+      await fetchClients(); // Refresh the list
+    } catch (error) {
+      console.error('Error deleting client:', error);
+      alert('Failed to delete client. Please try again.');
+    }
   };
 
   return (
