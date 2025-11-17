@@ -271,7 +271,12 @@ const ClientsTab = () => {
           <CardTitle>All Clients ({clients.length})</CardTitle>
         </CardHeader>
         <CardContent>
-          {clients.length === 0 ? (
+          {loading ? (
+            <div className="text-center py-12">
+              <Loader2 className="mx-auto h-12 w-12 text-purple-600 animate-spin" />
+              <p className="mt-2 text-sm text-gray-500">Loading clients...</p>
+            </div>
+          ) : clients.length === 0 ? (
             <div className="text-center py-12">
               <Users className="mx-auto h-12 w-12 text-gray-400" />
               <h3 className="mt-2 text-sm font-semibold text-gray-900">No clients yet</h3>
