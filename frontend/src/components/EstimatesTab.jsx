@@ -300,11 +300,11 @@ const EstimatesTab = () => {
                   <h4 className="font-medium text-gray-900 mb-2">Details</h4>
                   <div className="text-sm text-gray-600 space-y-1">
                     {estimate.rate_type === 'hourly' ? (
-                      <p>Estimated: {estimate.estimatedHours}h @ {formatCurrency(estimate.rate)}/hr</p>
+                      <p>Estimated: {estimate.estimated_hours}h @ {formatCurrency(estimate.rate)}/hr</p>
                     ) : (
-                      <p>Size: {estimate.estimatedHours} sq ft @ {formatCurrency(estimate.rate)}/sq ft</p>
+                      <p>Size: {estimate.estimated_hours} sq ft @ {formatCurrency(estimate.rate)}/sq ft</p>
                     )}
-                    <p>Created: {formatDate(estimate.createdAt)}</p>
+                    <p>Created: {formatDate(estimate.created_at)}</p>
                     <p>Valid until: {formatDate(estimate.validUntil)}</p>
                   </div>
                 </div>
