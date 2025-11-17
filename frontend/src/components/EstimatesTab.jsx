@@ -204,8 +204,8 @@ const EstimatesTab = () => {
                   <Input
                     id="hours"
                     type="number"
-                    value={newEstimate.estimatedHours}
-                    onChange={(e) => handleInputChange('estimatedHours', parseFloat(e.target.value) || 0)}
+                    value={newEstimate.estimated_hours}
+                    onChange={(e) => handleInputChange('estimated_hours', parseFloat(e.target.value) || 0)}
                     placeholder={newEstimate.rate_type === 'hourly' ? '0' : '1500'}
                     step={newEstimate.rate_type === 'hourly' ? '0.5' : '1'}
                   />
