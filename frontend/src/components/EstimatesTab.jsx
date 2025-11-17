@@ -235,13 +235,14 @@ const EstimatesTab = () => {
               <div className="flex gap-2 pt-4">
                 <Button 
                   className="flex-1 bg-purple-600 hover:bg-purple-700"
-                  onClick={() => setIsNewEstimateOpen(false)}
+                  onClick={handleCreateEstimate}
+                  disabled={!newEstimate.client_name || !newEstimate.address || !newEstimate.valid_until}
                 >
                   <Send className="mr-2 h-4 w-4" />
-                  Send Estimate
+                  Create Estimate
                 </Button>
                 <Button variant="outline" onClick={() => setIsNewEstimateOpen(false)}>
-                  Save Draft
+                  Cancel
                 </Button>
               </div>
             </div>
