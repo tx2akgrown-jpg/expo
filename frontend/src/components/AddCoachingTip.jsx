@@ -726,7 +726,7 @@ const AddCoachingTip = ({ user, onUpgrade }) => {
               </div>
             )}
           </DialogContent>
-        </Dialog>
+        </Dialog>}
       </div>
 
       <Card>
