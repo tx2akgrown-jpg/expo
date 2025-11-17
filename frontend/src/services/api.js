@@ -213,4 +213,98 @@ export const tipsAPI = {
   }
 };
 
+// Invoices API
+export const invoicesAPI = {
+  getInvoices: async () => {
+    const response = await apiClient.get('/invoices');
+    return response.data;
+  },
+  
+  createInvoice: async (invoiceData) => {
+    const response = await apiClient.post('/invoices', invoiceData);
+    return response.data;
+  },
+  
+  getInvoice: async (invoiceId) => {
+    const response = await apiClient.get(`/invoices/${invoiceId}`);
+    return response.data;
+  },
+  
+  updateInvoice: async (invoiceId, invoiceData) => {
+    const response = await apiClient.put(`/invoices/${invoiceId}`, invoiceData);
+    return response.data;
+  },
+  
+  updateInvoiceStatus: async (invoiceId, status, paid_date = null) => {
+    const response = await apiClient.patch(`/invoices/${invoiceId}/status`, { status, paid_date });
+    return response.data;
+  },
+  
+  deleteInvoice: async (invoiceId) => {
+    const response = await apiClient.delete(`/invoices/${invoiceId}`);
+    return response.data;
+  }
+};
+
+// Schedule API
+export const scheduleAPI = {
+  getScheduledJobs: async () => {
+    const response = await apiClient.get('/schedule');
+    return response.data;
+  },
+  
+  createScheduledJob: async (jobData) => {
+    const response = await apiClient.post('/schedule', jobData);
+    return response.data;
+  },
+  
+  getScheduledJob: async (jobId) => {
+    const response = await apiClient.get(`/schedule/${jobId}`);
+    return response.data;
+  },
+  
+  updateScheduledJob: async (jobId, jobData) => {
+    const response = await apiClient.put(`/schedule/${jobId}`, jobData);
+    return response.data;
+  },
+  
+  updateJobStatus: async (jobId, status) => {
+    const response = await apiClient.patch(`/schedule/${jobId}/status`, { status });
+    return response.data;
+  },
+  
+  deleteScheduledJob: async (jobId) => {
+    const response = await apiClient.delete(`/schedule/${jobId}`);
+    return response.data;
+  }
+};
+
+// Employees API
+export const employeesAPI = {
+  getEmployees: async () => {
+    const response = await apiClient.get('/employees');
+    return response.data;
+  },
+  
+  createEmployee: async (employeeData) => {
+    const response = await apiClient.post('/employees', employeeData);
+    return response.data;
+  },
+  
+  getEmployee: async (employeeId) => {
+    const response = await apiClient.get(`/employees/${employeeId}`);
+    return response.data;
+  },
+  
+  updateEmployee: async (employeeId, employeeData) => {
+    const response = await apiClient.put(`/employees/${employeeId}`, employeeData);
+    return response.data;
+  },
+  
+  deleteEmployee: async (employeeId) => {
+    const response = await apiClient.delete(`/employees/${employeeId}`);
+    return response.data;
+  }
+};
+
 export default apiClient;
