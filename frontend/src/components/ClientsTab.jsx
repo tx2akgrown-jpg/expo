@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -6,11 +6,12 @@ import { Label } from './ui/label';
 import { Badge } from './ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { Users, Plus, Edit, Trash2, Calendar } from 'lucide-react';
-import { mockClients } from '../mock';
+import { Users, Plus, Edit, Trash2, Calendar, Loader2 } from 'lucide-react';
+import { clientsAPI } from '../services/api';
 
 const ClientsTab = () => {
-  const [clients, setClients] = useState(mockClients);
+  const [clients, setClients] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [isAddClientOpen, setIsAddClientOpen] = useState(false);
   const [newClient, setNewClient] = useState({
     name: '',
@@ -22,6 +23,23 @@ const ClientsTab = () => {
     rate: '',
     next_clean: ''
   });
+
+  // Fetch clients on mount
+  useEffect(() => {
+    fetchClients();
+  }, []);
+
+  const fetchClients = async () => {
+    try {
+      setLoading(true);
+      const data = await clientsAPI.getClients();
+      setClients(data);
+    } catch (error) {
+      console.error('Error fetching clients:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('en-US', {
