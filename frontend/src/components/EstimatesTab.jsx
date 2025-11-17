@@ -228,7 +228,7 @@ const EstimatesTab = () => {
                 <div className="flex items-center justify-between">
                   <span className="font-medium">Total Estimate:</span>
                   <span className="text-xl font-bold text-purple-600">
-                    {formatCurrency(newEstimate.estimatedCost)}
+                    {formatCurrency(newEstimate.estimated_cost)}
                   </span>
                 </div>
               </div>
