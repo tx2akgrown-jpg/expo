@@ -398,7 +398,8 @@ const AddCoachingTip = ({ user, onUpgrade }) => {
           <h2 className="text-2xl font-bold text-gray-900">My Pricing Tips & Tools</h2>
           <p className="text-gray-600">Share your personal experience and helpful resources</p>
         </div>
-        <Dialog open={isAddTipOpen} onOpenChange={setIsAddTipOpen}>
+        {/* Add button removed as per user request */}
+        {false && <Dialog open={isAddTipOpen} onOpenChange={setIsAddTipOpen}>
           <DialogTrigger asChild>
             <Button className="bg-purple-600 hover:bg-purple-700">
               <Plus className="mr-2 h-4 w-4" />
