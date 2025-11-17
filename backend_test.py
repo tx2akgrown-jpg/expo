@@ -133,8 +133,8 @@ class BackendTester:
                 error_msg += f", Response: {response.text}"
             self.log_result('invoices', 'Create Invoice', False, error_msg)
         
-        # 2. Get All Invoices (GET /api/invoices)
-        response = self.make_request('GET', '/invoices')
+        # 2. Get All Invoices (GET /api/invoices/)
+        response = self.make_request('GET', '/invoices/')
         if response and response.status_code == 200:
             invoices = response.json()
             if isinstance(invoices, list) and len(invoices) > 0:
