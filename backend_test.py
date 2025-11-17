@@ -286,9 +286,7 @@ class BackendTester:
                 self.log_result('schedule', 'Update Job', False, error_msg)
             
             # 5. Update Job Status (PATCH /api/schedule/{id}/status)
-            status_data = {"status": "in_progress"}
-            
-            response = self.make_request('PATCH', f'/schedule/{created_job_id}/status', status_data)
+            response = self.make_request('PATCH', f'/schedule/{created_job_id}/status?status=in_progress')
             if response and response.status_code == 200:
                 updated_job = response.json()
                 if updated_job.get('status') == 'in_progress':
