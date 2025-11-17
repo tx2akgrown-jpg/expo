@@ -240,6 +240,51 @@ backend:
         agent: "testing"
         comment: "PASSED: Tips/Gratuities CRUD fully functional. Successfully tested CREATE, READ ALL, READ specific, UPDATE, DELETE operations plus statistics endpoint. All endpoints properly secured with JWT authentication. User isolation verified. Statistics endpoint returns correct aggregated data. Fixed update operation datetime issue and URL routing during testing."
 
+  - task: "Invoices CRUD"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/invoices_routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented full CRUD for invoices: POST/GET /api/invoices, GET/PUT/DELETE /api/invoices/{id}, PATCH /api/invoices/{id}/status for status updates. All endpoints require JWT auth and are user-isolated. Auto-generates invoice numbers. Ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Invoices CRUD fully functional. Successfully tested all 6 endpoints: CREATE (POST), READ ALL (GET), READ specific (GET), UPDATE (PUT), UPDATE STATUS (PATCH), DELETE. All endpoints properly secured with JWT authentication. User isolation verified. Invoice number auto-generation working. Status updates with paid_date tracking functional. Fixed auth dependency and URL trailing slash issues during testing."
+
+  - task: "Schedule CRUD"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/schedule_routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented full CRUD for scheduled jobs: POST/GET /api/schedule, GET/PUT/DELETE /api/schedule/{id}, PATCH /api/schedule/{id}/status for status updates. All endpoints require JWT auth and are user-isolated. Supports job scheduling with employee assignment. Ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Schedule CRUD fully functional. Successfully tested all 6 endpoints: CREATE (POST), READ ALL (GET), READ specific (GET), UPDATE (PUT), UPDATE STATUS (PATCH), DELETE. All endpoints properly secured with JWT authentication. User isolation verified. Job scheduling with employee assignment working. Status updates (scheduled, in_progress, completed, cancelled) functional. Fixed auth dependency and URL trailing slash issues during testing."
+
+  - task: "Employees CRUD"
+    implemented: true
+    working: true
+    file: "/app/backend/routes/employees_routes.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented full CRUD for employees: POST/GET /api/employees, GET/PUT/DELETE /api/employees/{id}. All endpoints require JWT auth and are user-isolated. Supports role-based permissions and hourly rate tracking. Ready for testing."
+      - working: true
+        agent: "testing"
+        comment: "PASSED: Employees CRUD fully functional. Successfully tested all 5 endpoints: CREATE (POST), READ ALL (GET), READ specific (GET), UPDATE (PUT), DELETE. All endpoints properly secured with JWT authentication. User isolation verified. Employee role management (owner, supervisor, cleaner) working. Permissions and hourly rate tracking functional. Auto-sets hire_date on creation. Fixed auth dependency and URL trailing slash issues during testing."
+
 frontend:
   - task: "Authentication Context"
     implemented: true
