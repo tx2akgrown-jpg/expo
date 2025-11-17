@@ -179,9 +179,7 @@ class BackendTester:
                 self.log_result('invoices', 'Update Invoice', False, error_msg)
             
             # 5. Update Invoice Status (PATCH /api/invoices/{id}/status)
-            status_data = {"status": "paid", "paid_date": datetime.now().isoformat()}
-            
-            response = self.make_request('PATCH', f'/invoices/{created_invoice_id}/status', status_data)
+            response = self.make_request('PATCH', f'/invoices/{created_invoice_id}/status?status=paid&paid_date={datetime.now().isoformat()}')
             if response and response.status_code == 200:
                 updated_invoice = response.json()
                 if updated_invoice.get('status') == 'paid':
