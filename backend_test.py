@@ -118,8 +118,8 @@ class BackendTester:
         
         created_invoice_id = None
         
-        # 1. Create Invoice (POST /api/invoices)
-        response = self.make_request('POST', '/invoices', invoice_data)
+        # 1. Create Invoice (POST /api/invoices/)
+        response = self.make_request('POST', '/invoices/', invoice_data)
         if response and response.status_code == 200:
             created_invoice = response.json()
             created_invoice_id = created_invoice.get('id')
