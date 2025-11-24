@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
@@ -15,22 +15,42 @@ import {
   User,
   MapPin,
   CheckSquare,
-  AlertCircle
+  AlertCircle,
+  Loader2
 } from 'lucide-react';
-import { mockSchedule, mockClients, mockEmployees } from '../mock';
+import { scheduleAPI } from '../services/api';
 
 const ScheduleTab = () => {
-  const [schedule, setSchedule] = useState(mockSchedule);
+  const [schedule, setSchedule] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [isNewJobOpen, setIsNewJobOpen] = useState(false);
   const [newJob, setNewJob] = useState({
-    clientName: '',
-    assignedEmployee: '',
+    client_name: '',
+    address: '',
+    assigned_employee: '',
     date: '',
     time: '',
     duration: '',
-    services: ''
+    services: []
   });
+
+  // Fetch scheduled jobs on mount
+  useEffect(() => {
+    fetchScheduledJobs();
+  }, []);
+
+  const fetchScheduledJobs = async () => {
+    try {
+      setLoading(true);
+      const data = await scheduleAPI.getScheduledJobs();
+      setSchedule(data);
+    } catch (error) {
+      console.error('Error fetching scheduled jobs:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const formatDate = (date) => {
     return new Intl.DateTimeFormat('en-US', {
