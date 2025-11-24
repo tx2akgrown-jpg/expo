@@ -136,32 +136,54 @@ const InvoicesTab = () => {
     });
   };
 
-  const generateInvoiceNumber = () => {
-    const count = invoices.length;
-    return `INV-${String(count + 1).padStart(4, '0')}`;
+  const handleCreateInvoice = async () => {
+    try {
+      const invoiceData = {
+        client_name: newInvoice.client_name,
+        amount: parseFloat(newInvoice.amount),
+        due_date: new Date(newInvoice.due_date).toISOString(),
+        services: newInvoice.services,
+        payment_method: newInvoice.payment_method
+      };
+      
+      await invoicesAPI.createInvoice(invoiceData);
+      await fetchInvoices(); // Refresh the list
+      setIsNewInvoiceOpen(false);
+      setNewInvoice({
+        client_name: '',
+        amount: '',
+        due_date: '',
+        services: [],
+        payment_method: 'manual'
+      });
+    } catch (error) {
+      console.error('Error creating invoice:', error);
+      alert('Failed to create invoice. Please try again.');
+    }
   };
 
-  const handleCreateInvoice = () => {
-    const invoice = {
-      id: invoices.length + 1,
-      invoiceNumber: generateInvoiceNumber(),
-      clientName: newInvoice.client_name,
-      amount: parseFloat(newInvoice.amount),
-      status: 'pending',
-      dueDate: new Date(newInvoice.due_date),
-      services: newInvoice.services,
-      paymentMethod: newInvoice.payment_method
-    };
+  const handleMarkAsPaid = async (invoiceId) => {
+    try {
+      await invoicesAPI.updateInvoiceStatus(invoiceId, 'paid', new Date().toISOString());
+      await fetchInvoices(); // Refresh the list
+    } catch (error) {
+      console.error('Error updating invoice status:', error);
+      alert('Failed to update invoice status. Please try again.');
+    }
+  };
+
+  const handleDeleteInvoice = async (invoiceId) => {
+    if (!window.confirm('Are you sure you want to delete this invoice?')) {
+      return;
+    }
     
-    setInvoices([...invoices, invoice]);
-    setIsNewInvoiceOpen(false);
-    setNewInvoice({
-      client_name: '',
-      amount: '',
-      due_date: '',
-      services: [],
-      payment_method: 'manual'
-    });
+    try {
+      await invoicesAPI.deleteInvoice(invoiceId);
+      await fetchInvoices(); // Refresh the list
+    } catch (error) {
+      console.error('Error deleting invoice:', error);
+      alert('Failed to delete invoice. Please try again.');
+    }
   };
 
   return (
