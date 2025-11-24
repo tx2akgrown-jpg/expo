@@ -275,14 +275,6 @@ const TipsTab = () => {
           )}
         </CardContent>
       </Card>
-            <p className="text-gray-500 mb-4">Start tracking client gratuities and tips</p>
-            <Button className="bg-purple-600 hover:bg-purple-700">
-              <Plus className="mr-2 h-4 w-4" />
-              Record First Tip
-            </Button>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 };
