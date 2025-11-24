@@ -431,16 +431,16 @@ const InvoicesTab = () => {
                   <div>
                     <h4 className="font-medium text-gray-900 mb-2">Dates</h4>
                     <div className="text-sm text-gray-600 space-y-1">
-                      <p>Due: {formatDate(invoice.dueDate)}</p>
-                      {invoice.paidDate && (
-                        <p>Paid: {formatDate(invoice.paidDate)}</p>
+                      <p>Due: {formatDate(invoice.due_date)}</p>
+                      {invoice.paid_date && (
+                        <p>Paid: {formatDate(invoice.paid_date)}</p>
                       )}
                     </div>
                   </div>
                   <div>
                     <h4 className="font-medium text-gray-900 mb-2">Payment</h4>
                     <div className="text-sm text-gray-600 space-y-1">
-                      <p className="capitalize">{invoice.paymentMethod.replace('_', ' ')}</p>
+                      <p className="capitalize">{invoice.payment_method.replace('_', ' ')}</p>
                       {invoice.status === 'overdue' && (
                         <p className="text-red-600 font-medium">Overdue</p>
                       )}
