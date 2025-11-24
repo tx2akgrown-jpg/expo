@@ -332,13 +332,18 @@ const ScheduleTab = () => {
               <CardTitle>Today's Jobs ({todaysJobs.length})</CardTitle>
             </CardHeader>
             <CardContent>
-              {todaysJobs.length > 0 ? (
+              {loading ? (
+                <div className="text-center py-8">
+                  <Loader2 className="mx-auto h-8 w-8 text-purple-600 animate-spin" />
+                  <p className="mt-2 text-sm text-gray-500">Loading schedule...</p>
+                </div>
+              ) : todaysJobs.length > 0 ? (
                 <div className="space-y-4">
                   {todaysJobs.map((job) => (
                     <div key={job.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
                       <div className="flex-1">
                         <div className="flex items-center space-x-3 mb-2">
-                          <h3 className="font-semibold text-gray-900">{job.clientName}</h3>
+                          <h3 className="font-semibold text-gray-900">{job.client_name}</h3>
                           <Badge className={getStatusColor(job.status)}>
                             <div className="flex items-center space-x-1">
                               {getStatusIcon(job.status)}
