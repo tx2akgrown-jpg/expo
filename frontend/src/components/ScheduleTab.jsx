@@ -362,7 +362,7 @@ const ScheduleTab = () => {
                           </div>
                           <div className="flex items-center space-x-1">
                             <User className="w-4 h-4" />
-                            <span>{job.assignedEmployee}</span>
+                            <span>{job.assigned_employee}</span>
                           </div>
                         </div>
                         <div className="mt-2">
@@ -418,7 +418,7 @@ const ScheduleTab = () => {
                           </div>
                           <div className="flex items-center space-x-1">
                             <User className="w-4 h-4" />
-                            <span>{job.assignedEmployee}</span>
+                            <span>{job.assigned_employee}</span>
                           </div>
                         </div>
                       </div>
