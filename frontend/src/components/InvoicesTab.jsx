@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
@@ -16,12 +16,14 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
-  X
+  X,
+  Loader2
 } from 'lucide-react';
-import { mockInvoices, mockClients } from '../mock';
+import { invoicesAPI } from '../services/api';
 
 const InvoicesTab = () => {
-  const [invoices, setInvoices] = useState(mockInvoices);
+  const [invoices, setInvoices] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [isNewInvoiceOpen, setIsNewInvoiceOpen] = useState(false);
   const [newInvoice, setNewInvoice] = useState({
     client_name: '',
@@ -31,6 +33,23 @@ const InvoicesTab = () => {
     payment_method: 'manual'
   });
   const [serviceInput, setServiceInput] = useState('');
+
+  // Fetch invoices on mount
+  useEffect(() => {
+    fetchInvoices();
+  }, []);
+
+  const fetchInvoices = async () => {
+    try {
+      setLoading(true);
+      const data = await invoicesAPI.getInvoices();
+      setInvoices(data);
+    } catch (error) {
+      console.error('Error fetching invoices:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('en-US', {
