@@ -289,12 +289,12 @@ const ScheduleTab = () => {
                   className="bg-purple-600 hover:bg-purple-700"
                   onClick={handleScheduleJob}
                   disabled={
-                    !newJob.clientName ||
-                    !newJob.assignedEmployee ||
+                    !newJob.client_name ||
+                    !newJob.address ||
+                    !newJob.assigned_employee ||
                     !newJob.date ||
                     !newJob.time ||
-                    !newJob.duration ||
-                    !newJob.services
+                    !newJob.duration
                   }
                 >
                   Schedule Job
