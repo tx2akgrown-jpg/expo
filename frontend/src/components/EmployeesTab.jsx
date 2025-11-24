@@ -262,8 +262,8 @@ const EmployeesTab = () => {
                 <div>
                   <h4 className="font-medium text-gray-900 mb-2">Employment</h4>
                   <div className="space-y-1 text-sm text-gray-600">
-                    <p>Rate: {formatCurrency(employee.hourlyRate)}/hr</p>
-                    <p>Hired: {formatDate(employee.hireDate)}</p>
+                    <p>Rate: {formatCurrency(employee.hourly_rate)}/hr</p>
+                    <p>Hired: {formatDate(employee.hire_date)}</p>
                   </div>
                 </div>
                 
