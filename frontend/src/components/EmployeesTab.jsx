@@ -205,7 +205,19 @@ const EmployeesTab = () => {
 
       {/* Employee Cards */}
       <div className="grid gap-4">
-        {employees.map((employee) => (
+        {loading ? (
+          <div className="text-center py-12">
+            <Loader2 className="mx-auto h-12 w-12 text-purple-600 animate-spin" />
+            <p className="mt-2 text-sm text-gray-500">Loading employees...</p>
+          </div>
+        ) : employees.length === 0 ? (
+          <div className="text-center py-12">
+            <User className="mx-auto h-12 w-12 text-gray-400" />
+            <h3 className="mt-2 text-sm font-semibold text-gray-900">No employees yet</h3>
+            <p className="mt-1 text-sm text-gray-500">Add your first team member to get started.</p>
+          </div>
+        ) : (
+          employees.map((employee) => (
           <Card key={employee.id}>
             <CardHeader>
               <div className="flex items-center justify-between">
