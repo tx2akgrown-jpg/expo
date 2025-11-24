@@ -189,44 +189,40 @@ const ScheduleTab = () => {
               <DialogTitle>Schedule New Job</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 py-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="clientName">Client *</Label>
-                  <Select
-                    value={newJob.clientName}
-                    onValueChange={(value) => handleSelectChange('clientName', value)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select client" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {mockClients.map((client) => (
-                        <SelectItem key={client.id} value={client.name}>
-                          {client.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="client_name">Client Name *</Label>
+                <Input
+                  id="client_name"
+                  name="client_name"
+                  value={newJob.client_name}
+                  onChange={handleInputChange}
+                  placeholder="Enter client name"
+                  required
+                />
+              </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="assignedEmployee">Assign to Employee *</Label>
-                  <Select
-                    value={newJob.assignedEmployee}
-                    onValueChange={(value) => handleSelectChange('assignedEmployee', value)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select employee" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {mockEmployees.map((employee) => (
-                        <SelectItem key={employee.id} value={employee.name}>
-                          {employee.name} ({employee.role})
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="address">Address *</Label>
+                <Input
+                  id="address"
+                  name="address"
+                  value={newJob.address}
+                  onChange={handleInputChange}
+                  placeholder="Enter property address"
+                  required
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="assigned_employee">Assigned Employee *</Label>
+                <Input
+                  id="assigned_employee"
+                  name="assigned_employee"
+                  value={newJob.assigned_employee}
+                  onChange={handleInputChange}
+                  placeholder="Enter employee name"
+                  required
+                />
               </div>
 
               <div className="grid grid-cols-3 gap-4">
