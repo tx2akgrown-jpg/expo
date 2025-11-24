@@ -230,6 +230,18 @@ const TipsTab = () => {
           <CardTitle>Recent Tips</CardTitle>
         </CardHeader>
         <CardContent>
+          {loading ? (
+            <div className="text-center py-8">
+              <Loader2 className="mx-auto h-8 w-8 text-purple-600 animate-spin" />
+              <p className="mt-2 text-sm text-gray-500">Loading tips...</p>
+            </div>
+          ) : tips.length === 0 ? (
+            <div className="text-center py-12">
+              <Gift className="mx-auto h-12 w-12 text-gray-400" />
+              <h3 className="mt-2 text-sm font-semibold text-gray-900">No tips recorded yet</h3>
+              <p className="mt-1 text-sm text-gray-500">Start tracking client gratuities.</p>
+            </div>
+          ) : (
           <div className="space-y-4">
             {tips.map((tip) => (
               <div key={tip.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
@@ -238,10 +250,10 @@ const TipsTab = () => {
                     <Gift className="w-5 h-5 text-emerald-600" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">{tip.clientName}</h3>
+                    <h3 className="font-semibold text-gray-900">{tip.client_name}</h3>
                     <div className="flex items-center space-x-2 text-sm text-gray-600">
                       <User className="w-3 h-3" />
-                      <span>{tip.employeeName}</span>
+                      <span>{tip.employee_name}</span>
                       <span>•</span>
                       <Calendar className="w-3 h-3" />
                       <span>{formatDate(tip.date)}</span>
