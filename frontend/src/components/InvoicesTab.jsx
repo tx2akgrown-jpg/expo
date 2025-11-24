@@ -376,7 +376,7 @@ const InvoicesTab = () => {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {invoices.filter(inv => inv.paymentMethod === 'auto_payment').length}
+              {invoices.filter(inv => inv.payment_method === 'auto_payment').length}
             </div>
             <p className="text-xs text-muted-foreground">Automated billing</p>
           </CardContent>
@@ -385,7 +385,19 @@ const InvoicesTab = () => {
 
       {/* Invoices List */}
       <div className="grid gap-4">
-        {invoices.map((invoice) => {
+        {loading ? (
+          <div className="text-center py-12">
+            <Loader2 className="mx-auto h-12 w-12 text-purple-600 animate-spin" />
+            <p className="mt-2 text-sm text-gray-500">Loading invoices...</p>
+          </div>
+        ) : invoices.length === 0 ? (
+          <div className="text-center py-12">
+            <FileText className="mx-auto h-12 w-12 text-gray-400" />
+            <h3 className="mt-2 text-sm font-semibold text-gray-900">No invoices yet</h3>
+            <p className="mt-1 text-sm text-gray-500">Create your first invoice to get started.</p>
+          </div>
+        ) : (
+          invoices.map((invoice) => {
           const statusConfig = getStatusConfig(invoice.status);
           return (
             <Card key={invoice.id}>
