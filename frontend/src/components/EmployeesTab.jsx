@@ -311,7 +311,12 @@ const EmployeesTab = () => {
                       Edit
                     </Button>
                     {employee.role !== 'owner' && (
-                      <Button size="sm" variant="outline" className="text-red-600 hover:text-red-700">
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="text-red-600 hover:text-red-700"
+                        onClick={() => handleDeleteEmployee(employee.id)}
+                      >
                         <Trash2 className="h-3 w-3" />
                       </Button>
                     )}
