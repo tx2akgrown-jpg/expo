@@ -325,7 +325,8 @@ const EmployeesTab = () => {
               </div>
             </CardContent>
           </Card>
-        ))}
+        ))
+        )}
       </div>
 
       {/* Permissions Dialog */}
