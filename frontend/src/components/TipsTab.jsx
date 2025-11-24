@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
@@ -12,43 +12,38 @@ import {
   User,
   Calendar,
   Gift,
-  TrendingUp
+  TrendingUp,
+  Loader2
 } from 'lucide-react';
+import { tipsAPI } from '../services/api';
 
 const TipsTab = () => {
-  const [tips, setTips] = useState([
-    {
-      id: 1,
-      clientName: 'Johnson Family',
-      employeeName: 'Sarah Johnson',
-      amount: 20,
-      date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
-      note: 'Extra tip for deep cleaning'
-    },
-    {
-      id: 2,
-      clientName: 'Miller Residence',
-      employeeName: 'Mike Rodriguez',
-      amount: 15,
-      date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-      note: 'Holiday bonus'
-    },
-    {
-      id: 3,
-      clientName: 'Green Office Building',
-      employeeName: 'Sarah Johnson',
-      amount: 25,
-      date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
-      note: 'Excellent window cleaning job'
-    }
-  ]);
+  const [tips, setTips] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [isNewTipOpen, setIsNewTipOpen] = useState(false);
   const [newTip, setNewTip] = useState({
-    clientName: '',
-    employeeName: '',
+    client_name: '',
+    employee_name: '',
     amount: '',
     note: ''
   });
+
+  // Fetch tips on mount
+  useEffect(() => {
+    fetchTips();
+  }, []);
+
+  const fetchTips = async () => {
+    try {
+      setLoading(true);
+      const data = await tipsAPI.getTips();
+      setTips(data);
+    } catch (error) {
+      console.error('Error fetching tips:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const formatDate = (date) => {
     return new Intl.DateTimeFormat('en-US', {
