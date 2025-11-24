@@ -114,31 +114,60 @@ const ScheduleTab = () => {
     });
   };
 
-  const handleScheduleJob = () => {
-    const selectedClient = mockClients.find(c => c.name === newJob.clientName);
+  const handleScheduleJob = async () => {
+    try {
+      const jobData = {
+        client_name: newJob.client_name,
+        address: newJob.address,
+        date: new Date(newJob.date).toISOString(),
+        time: newJob.time,
+        duration: parseInt(newJob.duration),
+        assigned_employee: newJob.assigned_employee,
+        services: typeof newJob.services === 'string' 
+          ? newJob.services.split(',').map(s => s.trim())
+          : newJob.services
+      };
+      
+      await scheduleAPI.createScheduledJob(jobData);
+      await fetchScheduledJobs(); // Refresh the list
+      setIsNewJobOpen(false);
+      setNewJob({
+        client_name: '',
+        address: '',
+        assigned_employee: '',
+        date: '',
+        time: '',
+        duration: '',
+        services: []
+      });
+    } catch (error) {
+      console.error('Error scheduling job:', error);
+      alert('Failed to schedule job. Please try again.');
+    }
+  };
+
+  const handleUpdateJobStatus = async (jobId, status) => {
+    try {
+      await scheduleAPI.updateJobStatus(jobId, status);
+      await fetchScheduledJobs(); // Refresh the list
+    } catch (error) {
+      console.error('Error updating job status:', error);
+      alert('Failed to update job status. Please try again.');
+    }
+  };
+
+  const handleDeleteJob = async (jobId) => {
+    if (!window.confirm('Are you sure you want to delete this scheduled job?')) {
+      return;
+    }
     
-    const job = {
-      id: schedule.length + 1,
-      clientName: newJob.clientName,
-      address: selectedClient?.address || 'Address not available',
-      date: new Date(newJob.date),
-      time: newJob.time,
-      duration: parseFloat(newJob.duration),
-      services: newJob.services.split(',').map(s => s.trim()),
-      assignedEmployee: newJob.assignedEmployee,
-      status: 'scheduled'
-    };
-    
-    setSchedule([...schedule, job]);
-    setIsNewJobOpen(false);
-    setNewJob({
-      clientName: '',
-      assignedEmployee: '',
-      date: '',
-      time: '',
-      duration: '',
-      services: ''
-    });
+    try {
+      await scheduleAPI.deleteScheduledJob(jobId);
+      await fetchScheduledJobs(); // Refresh the list
+    } catch (error) {
+      console.error('Error deleting job:', error);
+      alert('Failed to delete job. Please try again.');
+    }
   };
 
   return (
