@@ -174,6 +174,7 @@ const TipsTab = () => {
                 <Button 
                   className="flex-1 bg-purple-600 hover:bg-purple-700"
                   onClick={handleSubmitTip}
+                  disabled={!newTip.client_name || !newTip.employee_name || !newTip.amount}
                 >
                   <Gift className="mr-2 h-4 w-4" />
                   Record Tip
