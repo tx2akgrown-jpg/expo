@@ -472,22 +472,9 @@ const InvoicesTab = () => {
               </CardContent>
             </Card>
           );
-        })}
+        })
+        )}
       </div>
-
-      {invoices.length === 0 && (
-        <Card>
-          <CardContent className="text-center py-12">
-            <FileText className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No invoices yet</h3>
-            <p className="text-gray-500 mb-4">Create your first invoice to get started</p>
-            <Button className="bg-purple-600 hover:bg-purple-700">
-              <Plus className="mr-2 h-4 w-4" />
-              Create Invoice
-            </Button>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 };
