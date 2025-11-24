@@ -272,14 +272,9 @@ const TipsTab = () => {
               </div>
             ))}
           </div>
+          )}
         </CardContent>
       </Card>
-
-      {tips.length === 0 && (
-        <Card>
-          <CardContent className="text-center py-12">
-            <Gift className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No tips recorded yet</h3>
             <p className="text-gray-500 mb-4">Start tracking client gratuities and tips</p>
             <Button className="bg-purple-600 hover:bg-purple-700">
               <Plus className="mr-2 h-4 w-4" />
