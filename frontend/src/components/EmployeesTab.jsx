@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
@@ -16,15 +16,84 @@ import {
   Eye,
   Edit,
   Trash2,
-  Crown
+  Crown,
+  Loader2
 } from 'lucide-react';
-import { mockEmployees } from '../mock';
+import { employeesAPI } from '../services/api';
 
 const EmployeesTab = () => {
-  const [employees] = useState(mockEmployees);
+  const [employees, setEmployees] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [isNewEmployeeOpen, setIsNewEmployeeOpen] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState(null);
   const [isPermissionsOpen, setIsPermissionsOpen] = useState(false);
+  const [newEmployee, setNewEmployee] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    role: 'cleaner',
+    hourly_rate: '',
+    permissions: []
+  });
+
+  // Fetch employees on mount
+  useEffect(() => {
+    fetchEmployees();
+  }, []);
+
+  const fetchEmployees = async () => {
+    try {
+      setLoading(true);
+      const data = await employeesAPI.getEmployees();
+      setEmployees(data);
+    } catch (error) {
+      console.error('Error fetching employees:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCreateEmployee = async () => {
+    try {
+      const employeeData = {
+        name: newEmployee.name,
+        email: newEmployee.email,
+        phone: newEmployee.phone,
+        role: newEmployee.role,
+        hourly_rate: parseFloat(newEmployee.hourly_rate),
+        permissions: newEmployee.permissions
+      };
+      
+      await employeesAPI.createEmployee(employeeData);
+      await fetchEmployees(); // Refresh the list
+      setIsNewEmployeeOpen(false);
+      setNewEmployee({
+        name: '',
+        email: '',
+        phone: '',
+        role: 'cleaner',
+        hourly_rate: '',
+        permissions: []
+      });
+    } catch (error) {
+      console.error('Error creating employee:', error);
+      alert('Failed to create employee. Please try again.');
+    }
+  };
+
+  const handleDeleteEmployee = async (employeeId) => {
+    if (!window.confirm('Are you sure you want to delete this employee?')) {
+      return;
+    }
+    
+    try {
+      await employeesAPI.deleteEmployee(employeeId);
+      await fetchEmployees(); // Refresh the list
+    } catch (error) {
+      console.error('Error deleting employee:', error);
+      alert('Failed to delete employee. Please try again.');
+    }
+  };
 
   const formatDate = (date) => {
     return new Intl.DateTimeFormat('en-US', {
