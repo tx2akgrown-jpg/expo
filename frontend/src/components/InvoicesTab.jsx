@@ -404,11 +404,11 @@ const InvoicesTab = () => {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div>
-                    <CardTitle className="text-lg">{invoice.invoiceNumber}</CardTitle>
-                    <p className="text-gray-600">{invoice.clientName}</p>
+                    <CardTitle className="text-lg">{invoice.invoice_number}</CardTitle>
+                    <p className="text-gray-600">{invoice.client_name}</p>
                   </div>
                   <div className="flex items-center space-x-3">
-                    {getPaymentMethodIcon(invoice.paymentMethod)}
+                    {getPaymentMethodIcon(invoice.payment_method)}
                     <Badge className={statusConfig.color}>
                       <div className="flex items-center space-x-1">
                         {statusConfig.icon}
