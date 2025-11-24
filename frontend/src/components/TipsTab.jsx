@@ -129,27 +129,23 @@ const TipsTab = () => {
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="clientName">Client Name</Label>
+                <Label htmlFor="client_name">Client Name</Label>
                 <Input
-                  id="clientName"
-                  value={newTip.clientName}
-                  onChange={(e) => handleInputChange('clientName', e.target.value)}
+                  id="client_name"
+                  value={newTip.client_name}
+                  onChange={(e) => handleInputChange('client_name', e.target.value)}
                   placeholder="e.g., Johnson Family"
                 />
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="employeeName">Employee Who Received Tip</Label>
-                <Select value={newTip.employeeName} onValueChange={(value) => handleInputChange('employeeName', value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select employee" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Sarah Johnson">Sarah Johnson</SelectItem>
-                    <SelectItem value="Mike Rodriguez">Mike Rodriguez</SelectItem>
-                    <SelectItem value="Lisa Chen">Lisa Chen</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Label htmlFor="employee_name">Employee Who Received Tip</Label>
+                <Input
+                  id="employee_name"
+                  value={newTip.employee_name}
+                  onChange={(e) => handleInputChange('employee_name', e.target.value)}
+                  placeholder="e.g., Sarah Johnson"
+                />
               </div>
               
               <div className="space-y-2">
