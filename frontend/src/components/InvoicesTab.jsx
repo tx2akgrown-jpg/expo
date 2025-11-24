@@ -457,9 +457,13 @@ const InvoicesTab = () => {
                         PDF
                       </Button>
                       {invoice.status !== 'paid' && (
-                        <Button size="sm" className="bg-purple-600 hover:bg-purple-700">
-                          <Send className="mr-1 h-3 w-3" />
-                          Send
+                        <Button 
+                          size="sm" 
+                          className="bg-green-600 hover:bg-green-700"
+                          onClick={() => handleMarkAsPaid(invoice.id)}
+                        >
+                          <CheckCircle2 className="mr-1 h-3 w-3" />
+                          Mark Paid
                         </Button>
                       )}
                     </div>
