@@ -67,17 +67,36 @@ const TipsTab = () => {
     }));
   };
 
-  const handleSubmitTip = () => {
-    if (newTip.clientName && newTip.employeeName && newTip.amount) {
-      const tip = {
-        id: Date.now(),
-        ...newTip,
+  const handleSubmitTip = async () => {
+    try {
+      const tipData = {
+        client_name: newTip.client_name,
+        employee_name: newTip.employee_name,
         amount: parseFloat(newTip.amount),
-        date: new Date()
+        note: newTip.note || ''
       };
-      setTips([tip, ...tips]);
-      setNewTip({ clientName: '', employeeName: '', amount: '', note: '' });
+      
+      await tipsAPI.createTip(tipData);
+      await fetchTips(); // Refresh the list
+      setNewTip({ client_name: '', employee_name: '', amount: '', note: '' });
       setIsNewTipOpen(false);
+    } catch (error) {
+      console.error('Error creating tip:', error);
+      alert('Failed to add tip. Please try again.');
+    }
+  };
+
+  const handleDeleteTip = async (tipId) => {
+    if (!window.confirm('Are you sure you want to delete this tip record?')) {
+      return;
+    }
+    
+    try {
+      await tipsAPI.deleteTip(tipId);
+      await fetchTips(); // Refresh the list
+    } catch (error) {
+      console.error('Error deleting tip:', error);
+      alert('Failed to delete tip. Please try again.');
     }
   };
 
@@ -86,7 +105,7 @@ const TipsTab = () => {
   };
 
   const getEmployeeTips = (employeeName) => {
-    return tips.filter(tip => tip.employeeName === employeeName)
+    return tips.filter(tip => tip.employee_name === employeeName)
                 .reduce((sum, tip) => sum + tip.amount, 0);
   };
 
