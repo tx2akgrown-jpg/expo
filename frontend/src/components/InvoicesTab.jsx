@@ -208,21 +208,14 @@ const InvoicesTab = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="client_name">Client Name *</Label>
-                  <Select
+                  <Input
+                    id="client_name"
+                    name="client_name"
                     value={newInvoice.client_name}
-                    onValueChange={(value) => handleSelectChange('client_name', value)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select client" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {mockClients.map((client) => (
-                        <SelectItem key={client.id} value={client.name}>
-                          {client.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    onChange={handleInputChange}
+                    placeholder="Enter client name"
+                    required
+                  />
                 </div>
                 
                 <div className="space-y-2">
